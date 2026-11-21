@@ -14,6 +14,7 @@ import './review-form.css';
 import * as CM from '../logic/community.js';
 import { t, tp, fmt } from '../i18n/pregame.js';
 import { industryName } from './review-form.js';
+import { CHAPTER_SCENARIOS } from '../data/scenarios-expanded.js';
 
 const REASONS = ['spam', 'harassment', 'personal_information', 'irrelevant', 'manipulation', 'other'];
 
@@ -103,11 +104,35 @@ export class ReviewsSection {
 
     reload() { this.load(0); }
 
+    /** Empty state: lead with real gameplay (a Chapter 2 briefing from the scenario data) and the sample report, not a blank. */
+    _example() {
+        const sc = CHAPTER_SCENARIOS.bullwhip_effect?.[0];
+        const box = el('div', 'cm-example');
+        if (sc) {
+            box.appendChild(el('h3', 'pg-h3', t('cm.reviews.exampleH')));
+            box.appendChild(el('p', 'cm-example-title', sc.title));
+            box.appendChild(el('p', null, sc.text));
+            const ul = el('ul', 'pg-sample-options');
+            sc.options.forEach(o => ul.appendChild(el('li', null, o.label)));
+            box.appendChild(ul);
+            box.appendChild(el('p', 'pg-muted', t('cm.reviews.exampleNote')));
+        }
+        const row = el('div', 'pg-btn-row');
+        const rep = el('button', 'pg-btn pg-btn--secondary', t('cm.reviews.sample'));
+        rep.type = 'button';
+        rep.addEventListener('click', async () => { const m = await import('./sample-report.js'); m.openSampleReport({ returnFocus: rep }); });
+        row.appendChild(rep);
+        box.appendChild(row);
+        box.appendChild(el('p', 'pg-muted', t('cm.reviews.honest')));
+        return box;
+    }
+
     _summary(a) {
         const s = this.summary;
         s.textContent = '';
         if (!a?.count) {
             s.appendChild(el('p', 'cm-empty', t('cm.reviews.empty')));
+            s.appendChild(this._example());
             return;
         }
         const avg = el('div', 'cm-avg');

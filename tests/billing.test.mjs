@@ -22,6 +22,7 @@ const ENV = {
     LEMONSQUEEZY_WEBHOOK_SECRET: 'whsec_test', ENTITLEMENT_TOKEN_SECRET: 'tok_test', LEMONSQUEEZY_API_KEY: 'key_test',
     LEMONSQUEEZY_CORE_PRODUCT_ID: FIX.coreProduct, LEMONSQUEEZY_CORE_VARIANT_ID: FIX.core,
     LEMONSQUEEZY_CORE_CHECKOUT_URL: 'https://example-store.lemonsqueezy.com/checkout/buy/test-core',
+    LEMONSQUEEZY_CORE_VERIFIED_PRICE_CENTS: '799',
     LEMONSQUEEZY_STANDARD_VARIANT_ID: FIX.legacy,
     LEMONSQUEEZY_MEMBERSHIP_MONTHLY_VARIANT_ID: FIX.monthly, LEMONSQUEEZY_MEMBERSHIP_ANNUAL_VARIANT_ID: FIX.annual,
     LEMONSQUEEZY_MEMBERSHIP_MONTHLY_CHECKOUT_URL: 'https://example-store.lemonsqueezy.com/checkout/buy/test-monthly',
@@ -38,7 +39,8 @@ const cfgFor = (o = {}) => withEnv(o, (c) => c);
 const order = (id, { status = 'paid', variant = FIX.core, email = 'buyer@example.com', updated = '2026-10-20T10:00:00Z', store = FIX.store, test = true, refunded = false } = {}) => ({
     type: 'orders', id: String(id),
     attributes: { store_id: Number(store), user_email: email, status, refunded, test_mode: test, created_at: '2026-10-20T09:59:00Z', updated_at: updated,
-        first_order_item: { product_id: Number(FIX.coreProduct), variant_id: Number(variant), price: 1999 }, urls: { receipt: 'https://example/receipt' } },
+        first_order_item: { product_id: Number(FIX.coreProduct), variant_id: Number(variant), price: 799 }, urls: { receipt: 'https://example/receipt' },
+        subtotal: 799, total: 799, currency: 'USD' },
 });
 const sub = (id, { status = 'active', variant = FIX.monthly, endsAt = null, updated = '2026-10-20T10:00:00Z', email = 'buyer@example.com' } = {}) => ({
     type: 'subscriptions', id: String(id),
@@ -79,8 +81,8 @@ test('Core catalog is explicit and matches the published campaigns and chapters'
     for (const f of CORE_CATALOG.features) assert.equal(hasFeature(a, f), true);
 });
 
-test('Core offer is $19.99 USD one-time; membership is $5.99/month and $39/year', () => {
-    assert.deepEqual({ ...OFFERS.core }, { package: 'core', name: 'Core Game Pass', priceCents: 1999, currency: 'USD', billing: 'one_time' });
+test('Core offer is $7.99 USD one-time; membership is $5.99/month and $39/year', () => {
+    assert.deepEqual({ ...OFFERS.core }, { package: 'core', name: 'Core Game Pass', priceCents: 799, currency: 'USD', billing: 'one_time', version: 'core-2026-11-p799' });
     assert.equal(OFFERS.membership_monthly.priceCents, 599);
     assert.equal(OFFERS.membership_monthly.interval, 'month');
     assert.equal(OFFERS.membership_annual.priceCents, 3900);
@@ -175,6 +177,49 @@ test('checkout uses only the server-configured Core URL and attaches a claim', a
     assert.ok(u.searchParams.get('checkout[redirect_url]').startsWith('https://app.test/success'));
     assert.equal((await svc.createCheckout(deps, { offer: '9001' })).status, 400, 'raw variant IDs are not accepted');
     assert.equal((await svc.createCheckout(deps, { offer: 'core', price: 1 })).body.url.includes('price'), false);
+});
+
+test('checkout never opens at a price nobody confirmed: unset or different verified price → price_unverified, no fallback URL', async () => {
+    for (const verified of ['', '1999', '798', 'abc']) {
+        const deps = fresh({ LEMONSQUEEZY_CORE_VERIFIED_PRICE_CENTS: verified });
+        assert.equal(offerUnavailableReason(deps.cfg, 'core'), 'price_unverified', `verified=${verified}`);
+        const out = await svc.createCheckout(deps, { offer: 'core' });
+        assert.equal(out.status, 403);
+        assert.equal(out.body.error, 'price_unverified');
+        assert.equal(out.body.url, undefined);
+        assert.equal(svc.offerStatus(deps.cfg).core, 'unavailable');
+    }
+    const ok = fresh();
+    assert.equal(offerUnavailableReason(ok.cfg, 'core'), null, 'the confirmed price opens checkout');
+    // The membership prices are independent of the Core guard (and still disabled)
+    assert.equal(offerUnavailableReason(fresh({ LEMONSQUEEZY_CORE_VERIFIED_PRICE_CENTS: '' }).cfg, 'membership_monthly'), 'membership_disabled');
+});
+
+test('an earlier Core variant (price changed by a new variant) still grants Core and restores', async () => {
+    const OLD = '9555';
+    const deps = fresh({ LEMONSQUEEZY_CORE_PREVIOUS_VARIANT_IDS: `${OLD}, 9556` });
+    const legacyPriceOrder = order(40, { variant: OLD, email: 'early@example.com' });
+    legacyPriceOrder.attributes.subtotal = 1999;
+    assert.equal((await send(deps, 'order_created', legacyPriceOrder)).body.result, 'applied');
+    assert.equal((await accessOf(deps, 'early@example.com')).packages.includes(PACKAGE.CORE), true);
+    // email-verified restore reconciles from the provider and finds it too
+    const fetchFn = async (url) => ({ ok: true, status: 200, json: async () => ({ data: String(url).includes('/orders') ? [order(41, { variant: '9556', email: 'early2@example.com' })] : [] }) });
+    const withApi = { ...deps, fetchFn };
+    assert.equal(await svc.reconcileEmail(withApi, 'early2@example.com'), 'ok');
+    assert.equal((await accessOf(deps, 'early2@example.com')).packages.includes(PACKAGE.CORE), true);
+    // a variant that is neither current nor listed stays ignored
+    assert.equal((await send(deps, 'order_created', order(42, { variant: '9557' }))).body.result, 'ignored');
+});
+
+test('verified order facts (base amount, currency, mode) reach the claim; no email or order data beyond that', async () => {
+    const deps = fresh();
+    const { body } = await svc.createCheckout(deps, { offer: 'core' });
+    await send(deps, 'order_created', order(50), { claim_id: body.claimId });
+    const done = await svc.claimStatus(deps, { claimId: body.claimId });
+    assert.equal(done.body.state, 'active');
+    assert.equal(done.body.mode, 'test');
+    assert.deepEqual(done.body.paid, { cents: 799, currency: 'USD' });
+    assert.equal(JSON.stringify(done.body).includes('buyer@example.com'), false, 'claim responses never echo the buyer email');
 });
 
 test('membership checkout is blocked while disabled, even by direct request', async () => {

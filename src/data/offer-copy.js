@@ -5,7 +5,7 @@
  * safe to import in the browser too (no DOM, no network).
  */
 
-import { FREE_INTRO, CORE_CATALOG, OFFERS } from './packages.js';
+import { FREE_INTRO, CORE_CATALOG, OFFERS, CORE_PRICE_TEXT } from './packages.js';
 import { CHAPTERS } from './chapters.js';
 import { EXPANSION_CHAPTERS } from './expansion-chapters.js';
 import { INDUSTRIES } from '../logic/industries.js';
@@ -19,8 +19,7 @@ const TURNS = [...CHAPTERS, ...EXPANSION_CHAPTERS]
 export const industryName = (id) => INDUSTRY_BY_ID[id]?.name || '';
 const shortName = (id) => ({ fmcg: 'FMCG', pharma: 'Pharma', electronics: 'Electronics' }[id] || industryName(id));
 
-export const CORE_PRICE_TEXT = new Intl.NumberFormat('en-US', { style: 'currency', currency: OFFERS.core.currency })
-    .format(OFFERS.core.priceCents / 100);
+export { CORE_PRICE_TEXT };
 
 const list = (xs) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 

@@ -1,0 +1,350 @@
+{
+  "seed": 20261121,
+  "policy": "orders 1,000 units a quarter in Chapter 1, then 1.4 × the previous quarter’s demand in Chapter 2; standard supplier, shipping and inspection",
+  "industry": "fmcg",
+  "overall": {
+    "totalScore": 200,
+    "maxTotal": 800,
+    "percentage": 25,
+    "masteredCount": 2,
+    "totalConcepts": 8
+  },
+  "report": {
+    "industry": "fmcg",
+    "startChapterIndex": 0,
+    "initialCash": 410000,
+    "initialInventory": 975,
+    "startingArchetype": "active_disruption",
+    "expansionActive": true,
+    "isEndless": false,
+    "quarters": [
+      {
+        "quarter": 1,
+        "chapter": 1,
+        "playerOrder": 1000,
+        "optimalOrder": 525,
+        "orderDeviation": "+90.5%",
+        "inventoryLevel": 0,
+        "demandActual": 1074,
+        "demandForecast": 1000,
+        "serviceLevel": 0.908,
+        "cashPosition": 383485,
+        "supplierSelected": "SteadySupply Ltd.",
+        "qualityInspectionEnabled": true,
+        "inspectionTier": "Standard QC",
+        "shippingMethod": "Standard Shipping",
+        "pricingStrategy": "Market Price"
+      },
+      {
+        "quarter": 2,
+        "chapter": 1,
+        "playerOrder": 1000,
+        "optimalOrder": 528,
+        "orderDeviation": "+89.4%",
+        "inventoryLevel": 0,
+        "demandActual": 998,
+        "demandForecast": 1000,
+        "serviceLevel": 0,
+        "cashPosition": 251605,
+        "supplierSelected": "SteadySupply Ltd.",
+        "qualityInspectionEnabled": true,
+        "inspectionTier": "Standard QC",
+        "shippingMethod": "Standard Shipping",
+        "pricingStrategy": "Market Price"
+      },
+      {
+        "quarter": 3,
+        "chapter": 1,
+        "playerOrder": 1000,
+        "optimalOrder": 0,
+        "orderDeviation": "+0.0%",
+        "inventoryLevel": 0,
+        "demandActual": 823,
+        "demandForecast": 850,
+        "serviceLevel": 1,
+        "cashPosition": 233647,
+        "supplierSelected": "SteadySupply Ltd.",
+        "qualityInspectionEnabled": true,
+        "inspectionTier": "Standard QC",
+        "shippingMethod": "Standard Shipping",
+        "pricingStrategy": "Market Price"
+      },
+      {
+        "quarter": 4,
+        "chapter": 1,
+        "playerOrder": 1000,
+        "optimalOrder": 153,
+        "orderDeviation": "+553.6%",
+        "inventoryLevel": 0,
+        "demandActual": 1471,
+        "demandForecast": 1500,
+        "serviceLevel": 0.661,
+        "cashPosition": 200899,
+        "supplierSelected": "SteadySupply Ltd.",
+        "qualityInspectionEnabled": true,
+        "inspectionTier": "Standard QC",
+        "shippingMethod": "Standard Shipping",
+        "pricingStrategy": "Market Price"
+      },
+      {
+        "quarter": 5,
+        "chapter": 2,
+        "playerOrder": 2059,
+        "optimalOrder": 0,
+        "orderDeviation": "+0.0%",
+        "inventoryLevel": 0,
+        "demandActual": 954,
+        "demandForecast": 1000,
+        "serviceLevel": 0.917,
+        "cashPosition": 20613.900000000023,
+        "supplierSelected": "SteadySupply Ltd.",
+        "qualityInspectionEnabled": true,
+        "inspectionTier": "Standard QC",
+        "shippingMethod": "Standard Shipping",
+        "pricingStrategy": "Market Price"
+      },
+      {
+        "quarter": 6,
+        "chapter": 2,
+        "playerOrder": 1336,
+        "optimalOrder": 0,
+        "orderDeviation": "+0.0%",
+        "inventoryLevel": 0,
+        "demandActual": 1007,
+        "demandForecast": 1000,
+        "serviceLevel": 0.965,
+        "cashPosition": -71320.73999999998,
+        "supplierSelected": "SteadySupply Ltd.",
+        "qualityInspectionEnabled": true,
+        "inspectionTier": "Standard QC",
+        "shippingMethod": "Standard Shipping",
+        "pricingStrategy": "Market Price"
+      },
+      {
+        "quarter": 7,
+        "chapter": 2,
+        "playerOrder": 1410,
+        "optimalOrder": 0,
+        "orderDeviation": "+0.0%",
+        "inventoryLevel": 0,
+        "demandActual": 1163,
+        "demandForecast": 1100,
+        "serviceLevel": 1,
+        "cashPosition": -47386.740000000034,
+        "supplierSelected": "SteadySupply Ltd.",
+        "qualityInspectionEnabled": true,
+        "inspectionTier": "Standard QC",
+        "shippingMethod": "Standard Shipping",
+        "pricingStrategy": "Market Price"
+      },
+      {
+        "quarter": 8,
+        "chapter": 2,
+        "playerOrder": 1628,
+        "optimalOrder": 0,
+        "orderDeviation": "+0.0%",
+        "inventoryLevel": 0,
+        "demandActual": 931,
+        "demandForecast": 1000,
+        "serviceLevel": 1,
+        "cashPosition": -122536.94000000005,
+        "supplierSelected": "SteadySupply Ltd.",
+        "qualityInspectionEnabled": true,
+        "inspectionTier": "Standard QC",
+        "shippingMethod": "Standard Shipping",
+        "pricingStrategy": "Market Price"
+      }
+    ],
+    "storyDecisions": [
+      {
+        "turn": 1,
+        "chapter": 1,
+        "scenarioId": "ai_forecast_engine",
+        "scenarioTitle": "AI Demand Sensing",
+        "optionIndex": 0,
+        "optionLabel": "Deploy with Human Oversight (Hybrid)",
+        "optionText": "You deployed the AI with planners reviewing its forecasts. The aim: better accuracy, with people still checking for unusual events.",
+        "alignment": "optimal"
+      },
+      {
+        "turn": 2,
+        "chapter": 1,
+        "scenarioId": "steady_seas",
+        "scenarioTitle": "Steady Seas",
+        "optionIndex": 0,
+        "optionLabel": "Match Forecast Exactly (Lean Start)",
+        "optionText": "You chose to order close to the forecast. That keeps waste low but leaves little buffer if demand changes. You still set the actual quantity on the next screen.",
+        "alignment": "optimal"
+      },
+      {
+        "turn": 3,
+        "chapter": 1,
+        "scenarioId": "new_competitor",
+        "scenarioTitle": "New Competitor Enters Market",
+        "optionIndex": 0,
+        "optionLabel": "Reduce Forecast by 15% (Realistic Adjustment)",
+        "optionText": "You lowered your demand expectations to reflect the new competitor. Ordering for lower demand can keep stock lean — if demand really does fall.",
+        "alignment": "optimal"
+      },
+      {
+        "turn": 4,
+        "chapter": 1,
+        "scenarioId": "holiday_approaching",
+        "scenarioTitle": "Holiday Season Approaching",
+        "optionIndex": 0,
+        "optionLabel": "Scale Up Gradually (Data-Driven)",
+        "optionText": "You planned a measured increase based on past holiday data. Demand is expected to rise this quarter; how much to order is still your call.",
+        "alignment": "optimal"
+      },
+      {
+        "turn": 5,
+        "chapter": 2,
+        "scenarioId": "regional_bullwhip",
+        "scenarioTitle": "Regional Panic Buying",
+        "optionIndex": 0,
+        "optionLabel": "Isolate Regional Signals, Verify Before Propagating",
+        "optionText": "You paused automatic replenishment outside SE Asia and verified that demand elsewhere was normal. The regional spike was real; the global echo was phantom. Bullwhip contained.",
+        "alignment": "optimal"
+      },
+      {
+        "turn": 6,
+        "chapter": 2,
+        "scenarioId": "smoothing_the_wave",
+        "scenarioTitle": "Smoothing the Wave",
+        "optionIndex": 0,
+        "optionLabel": "Invest in Data Sharing (Long-term Fix)",
+        "optionText": "The investment paid off. Real-time demand visibility cut order variability by 40%. The bullwhip is finally under control.",
+        "alignment": "optimal"
+      },
+      {
+        "turn": 7,
+        "chapter": 2,
+        "scenarioId": "retailer_panic",
+        "scenarioTitle": "The Bullwhip Surge",
+        "optionIndex": 0,
+        "optionLabel": "Balanced Increase (Verify Demand)",
+        "optionText": "You increased production moderately and checked point-of-sale data. Real demand was only up 30%, not 300%. Smart move.",
+        "alignment": "optimal"
+      },
+      {
+        "turn": 8,
+        "chapter": 2,
+        "scenarioId": "control_tower_visibility",
+        "scenarioTitle": "Control Tower Visibility",
+        "optionIndex": 0,
+        "optionLabel": "Pilot with Willing Partners, Prove Value First",
+        "optionText": "You onboarded your three most collaborative partners. Real-time tracking cut information lag from days to minutes. Other partners saw the results and asked to join.",
+        "alignment": "optimal"
+      }
+    ],
+    "chapters": [
+      {
+        "chapter": 1,
+        "chapterId": "demand_forecasting",
+        "chapterTitle": "Demand Forecasting & Inventory Basics",
+        "industry": "fmcg",
+        "finalScore": 100,
+        "mastered": true,
+        "decisionsTotal": 4,
+        "decisionsOptimal": 4,
+        "decisionsCautious": 0,
+        "decisionsRisky": 0,
+        "avgServiceLevel": 0.647,
+        "totalStockouts": 3,
+        "totalOverstock": 0,
+        "cashStart": 410000,
+        "cashEnd": 200899,
+        "cashDelta": -209101,
+        "bullwhipRatio": 0,
+        "crisisEvents": [
+          {
+            "id": "logistics_crunch",
+            "name": "Logistics Network Crunch",
+            "ticker": "FREIGHT: Global container shortage — spot rates +38% on all major lanes this quarter",
+            "severity": "medium",
+            "effects": {
+              "shippingCostBoost": 1.38
+            },
+            "crisisInventoryLost": 0,
+            "turn": 2
+          },
+          {
+            "id": "supplier_quality_failure",
+            "name": "Supplier Batch Contamination",
+            "ticker": "QUALITY ALERT: Batch contamination at Tier-2 supplier — elevated defect rate this quarter",
+            "severity": "high",
+            "effects": {
+              "defectRateBoost": 0.14
+            },
+            "crisisInventoryLost": 0,
+            "turn": 3
+          }
+        ]
+      },
+      {
+        "chapter": 2,
+        "chapterId": "bullwhip_effect",
+        "chapterTitle": "The Bullwhip Effect",
+        "industry": "fmcg",
+        "finalScore": 100,
+        "mastered": true,
+        "decisionsTotal": 4,
+        "decisionsOptimal": 4,
+        "decisionsCautious": 0,
+        "decisionsRisky": 0,
+        "avgServiceLevel": 0.978,
+        "totalStockouts": 2,
+        "totalOverstock": 0,
+        "cashStart": 200899,
+        "cashEnd": -122536.94000000005,
+        "cashDelta": -323435.94000000006,
+        "bullwhipRatio": 9.68,
+        "crisisEvents": [
+          {
+            "id": "logistics_crunch",
+            "name": "Logistics Network Crunch",
+            "ticker": "FREIGHT: Global container shortage — spot rates +38% on all major lanes this quarter",
+            "severity": "medium",
+            "effects": {
+              "shippingCostBoost": 1.38
+            },
+            "crisisInventoryLost": 0,
+            "turn": 6
+          }
+        ]
+      }
+    ],
+    "crisisEvents": [
+      {
+        "turn": 2,
+        "chapter": 1,
+        "id": "logistics_crunch",
+        "name": "Logistics Network Crunch",
+        "severity": "medium",
+        "effects": {
+          "shippingCostBoost": 1.38
+        }
+      },
+      {
+        "turn": 3,
+        "chapter": 1,
+        "id": "supplier_quality_failure",
+        "name": "Supplier Batch Contamination",
+        "severity": "high",
+        "effects": {
+          "defectRateBoost": 0.14
+        }
+      },
+      {
+        "turn": 6,
+        "chapter": 2,
+        "id": "logistics_crunch",
+        "name": "Logistics Network Crunch",
+        "severity": "medium",
+        "effects": {
+          "shippingCostBoost": 1.38
+        }
+      }
+    ]
+  }
+}

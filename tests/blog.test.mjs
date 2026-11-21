@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { parse } from 'node-html-parser';
 import * as B from '../scripts/blog/transform.mjs';
-import { OFFER } from '../src/data/offer-copy.js';
+import { OFFER, CORE_PRICE_TEXT } from '../src/data/offer-copy.js';
 
 const catalog = B.buildCatalog('.');
 const PARSE = { comment: true };
@@ -145,7 +145,7 @@ test('game module: catalog-derived offer, contextual industry link, no stale off
         assert.doesNotMatch(root.querySelector('.article-content').text, banned, post.file);
         const mod = root.querySelector('.ab-module');
         if (!mod) { assert.equal(report.ctasReplaced, 0); continue; }
-        assert.ok(mod.text.includes(OFFER.free) && mod.text.includes('$19.99, one-time'), post.file);
+        assert.ok(mod.text.includes(OFFER.free) && mod.text.includes(`${CORE_PRICE_TEXT}, one-time`), post.file);
         const play = mod.querySelector('.ab-module-btn').getAttribute('href');
         assert.match(play, /^\/play\?start=1&industry=(fmcg|pharma|electronics)$/);
         assert.doesNotMatch(report.cta.paragraph, /\bfree\b|hours?\b|minutes?\b/i, `${post.file}: claim sentence kept`);

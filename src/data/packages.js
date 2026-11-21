@@ -52,11 +52,20 @@ export const CORE_CATALOG = Object.freeze({
     ]),
 });
 
-/** Public offer facts (prices are what checkout must charge — verified server-side). */
+/**
+ * Public offer facts — the ONE place a customer-facing price is defined.
+ * `priceCents` is the base price the Lemon Squeezy variant must charge (before
+ * any tax shown at checkout). The server refuses to open checkout unless the
+ * operator has confirmed that exact amount for the live variant
+ * (LEMONSQUEEZY_CORE_VERIFIED_PRICE_CENTS, see lib/billing/config.js), so the
+ * public offer and the real checkout can never silently disagree.
+ * `version` labels the price/scope in analytics (offer_version).
+ */
 export const OFFERS = Object.freeze({
     core: Object.freeze({
         package: PACKAGE.CORE, name: 'Core Game Pass',
-        priceCents: 1999, currency: 'USD', billing: 'one_time',
+        priceCents: 799, currency: 'USD', billing: 'one_time',
+        version: 'core-2026-11-p799',
     }),
     // Prepared, NOT launched — server flag CHALLENGE_MEMBERSHIP_ENABLED gates every path.
     membership_monthly: Object.freeze({
@@ -145,3 +154,25 @@ export function hasFeature(access, feature) {
 export function hasPaidAccess(access) {
     return access.packages.some(p => p !== PACKAGE.FREE_INTRO);
 }
+
+/** "$7.99" — the single formatter for every customer-facing price. */
+export function formatPriceCents(cents, currency = 'USD') {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency, minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
+}
+
+/** Core Game Pass price text, derived from the offer config. */
+export const CORE_PRICE_TEXT = formatPriceCents(OFFERS.core.priceCents, OFFERS.core.currency);
+
+/** Where an offer can be seen / a checkout can start (analytics `placement`). */
+export const PLACEMENT = Object.freeze({
+    PRICING:         'pricing',
+    DEBRIEF:         'chapter_1_debrief',
+    LOCKED_INDUSTRY: 'locked_industry',
+    INDUSTRY_PREVIEW:'industry_preview',
+    PLAY_ACCESS:     'play_access',
+    NAV:             'nav',
+    HUD:             'hud',
+    LOCKED_MODE:     'locked_mode',
+    RESUME:          'resume_locked',
+    CERTIFICATE:     'certificate',
+});

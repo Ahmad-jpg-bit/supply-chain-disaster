@@ -11,15 +11,15 @@
 
 import { PremiumManager } from '../logic/premium.js';
 import { Entitlements } from '../logic/entitlements.js';
-import { CORE_CATALOG, OFFERS } from '../data/packages.js';
+import { CORE_CATALOG, CORE_PRICE_TEXT } from '../data/packages.js';
+import { beginCheckout, checkoutErrorText } from '../logic/checkout-flow.js';
+import { offerParams, placementForSource } from '../logic/offer-context.js';
 import { INDUSTRIES } from '../logic/industries.js';
 import { track } from '../shared/track.js';
 
 const IS_TEST_MODE = import.meta.env.VITE_LS_TEST_MODE === 'true';
-const fmtPrice = (cents, currency) => new Intl.NumberFormat('en-US', { style: 'currency', currency, minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
-
-/** Display price for the Core Game Pass (single source for every surface). */
-export const CORE_PRICE = fmtPrice(OFFERS.core.priceCents, OFFERS.core.currency);
+/** Display price for the Core Game Pass (single source for every surface: the offer config). */
+export const CORE_PRICE = CORE_PRICE_TEXT;
 /** @deprecated kept for older imports — the Core price. */
 export const FULL_ACCESS_PRICE = CORE_PRICE;
 
@@ -41,8 +41,13 @@ export class Paywall {
         this.onSuccess = onSuccess;
         this._onBeforeCheckout = onBeforeCheckout ?? null;
         this._source = opts.source || 'game';
+        this._placement = opts.placement || placementForSource(this._source);
+        this._prelaunch = opts.prelaunch;
+        this._params = opts.params || {};
+        this._openRestore = Boolean(opts.openRestore);
         this._render();
-        track('core_offer_view', { source: this._source, owned: Entitlements.ownsCore() });
+        // The dialog is on screen as soon as _render() returns, so this is a real impression
+        track('core_offer_view', offerParams(this._placement, { source: this._source, owned: Entitlements.ownsCore(), prelaunch: this._prelaunch, ...this._params }));
     }
 
     hide() {
@@ -112,9 +117,9 @@ export class Paywall {
 
                 <div id="paywall-msg" class="paywall-msg hidden" role="status" aria-live="polite"></div>
 
-                <div class="paywall-restore-box">
-                    <p class="paywall-restore-box-title">Already bought it, or playing on a new device?</p>
-                    <p class="paywall-restore-box-desc">Enter the email you purchased with. We'll email you a 6-digit code to confirm it's you.</p>
+                <details class="paywall-restore-box paywall-restore-details" id="paywall-restore-details"${this._openRestore ? ' open' : ''}>
+                    <summary class="paywall-restore-box-title">Restore a purchase</summary>
+                    <p class="paywall-restore-box-desc">Already bought it, or playing on a new device? Enter the email you purchased with. We'll email you a 6-digit code to confirm it's you.</p>
                     <form class="paywall-restore-form" id="paywall-restore-form" novalidate>
                         <label class="pg-visually-hidden" for="paywall-restore-email">Purchase email</label>
                         <input id="paywall-restore-email" type="email" autocomplete="email" placeholder="you@example.com" class="paywall-promo-input">
@@ -125,7 +130,7 @@ export class Paywall {
                         <input id="paywall-restore-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" class="paywall-promo-input">
                         <button type="submit" class="paywall-restore-box-btn">Restore</button>
                     </form>
-                </div>
+                </details>
 
                 <details class="paywall-promo-details">
                     <summary class="paywall-promo-summary">Have a promo code?</summary>
@@ -149,7 +154,7 @@ export class Paywall {
         $('.paywall-close-btn').addEventListener('click', () => this.hide());
         this.overlay.addEventListener('click', (e) => { if (e.target === this.overlay) this.hide(); });
         this.overlay.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.hide(); });
-        ($('#paywall-buy-btn') || $('.paywall-close-btn')).focus();
+        (this._openRestore ? $('#paywall-restore-email') : ($('#paywall-buy-btn') || $('.paywall-close-btn'))).focus();
     }
 
     async _handleBuy() {
@@ -158,19 +163,14 @@ export class Paywall {
         btn.disabled = true;
         btn.textContent = 'Opening checkout…';
         this._setMsg(msg, '');
-        const result = await Entitlements.startCheckout('core', '/play');
-        if (result.url) {
-            track('checkout_start', { offer: 'core', source: this._source });
-            this._onBeforeCheckout?.();
-            document.dispatchEvent(new Event('scd:before-checkout'));   // the game saves its run first
-            window.location.href = result.url;
-            return;
-        }
+        const result = await beginCheckout({
+            placement: this._placement, prelaunch: this._prelaunch, params: { source: this._source, ...this._params },
+            onBefore: () => this._onBeforeCheckout?.(),
+        });
+        if (result.ok || result.error === 'busy') return;
         btn.disabled = false;
         btn.textContent = 'Continue to secure checkout';
-        this._setMsg(msg, result.error === 'not_configured' || result.error === 'unavailable'
-            ? 'Purchases aren’t available yet. Your free intro and saved progress are unaffected — please check back soon.'
-            : 'Couldn’t open checkout. Check your connection and try again.', 'error');
+        this._setMsg(msg, checkoutErrorText(result.error), 'error');
     }
 
     async _sendCode() {

@@ -3,8 +3,8 @@ import './shared/pages.css';
 import './shared/base.css';
 import { createNav } from './shared/nav.js';
 import { Entitlements } from './logic/entitlements.js';
-import { CORE_PRICE } from './ui/paywall.js';
-import { track } from './shared/track.js';
+import { CORE_PRICE_TEXT as CORE_PRICE } from './data/packages.js';
+import { trackPurchaseOnce } from './logic/purchase-events.js';
 
 /*
  * Checkout return page. Visiting this URL proves nothing: access is shown
@@ -14,21 +14,15 @@ import { track } from './shared/track.js';
 
 const POLL_MS = 3000;
 const POLL_FOR_MS = 2 * 60 * 1000;
-const SENT_KEY = 'scd_purchase_events_sent';
 
 function returnPath() {
   const p = new URLSearchParams(window.location.search).get('return') || '/play';
   return /^\/[a-zA-Z0-9/_-]*$/.test(p) ? p : '/play';
 }
 
-/** Fire purchase_confirmed once per provider order ID (survives reloads). The ID is only used locally for de-duplication — it is never sent to analytics. */
-function trackPurchaseOnce(orderId) {
-  if (!orderId) return;
-  let sent = [];
-  try { sent = JSON.parse(localStorage.getItem(SENT_KEY) || '[]'); } catch { /* ignore */ }
-  if (sent.includes(orderId)) return;
-  track('purchase_confirmed', { offer: 'core' });
-  try { localStorage.setItem(SENT_KEY, JSON.stringify([...sent, orderId].slice(-20))); } catch { /* ignore */ }
+/** A campaign was saved just before checkout (the game sets this): /play offers it as the Continue card. */
+function resumeIntent() {
+  try { return Boolean(localStorage.getItem('scd_resume_intent')); } catch { return false; }
 }
 
 function render(el, html) { el.innerHTML = html; el.querySelector('h2')?.focus?.(); }
@@ -58,7 +52,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     const r = await Entitlements.checkClaim();
     if (r.state === 'active') {
       Entitlements.clearClaim();
-      trackPurchaseOnce(r.orderId);
+      trackPurchaseOnce(r, claim);
       document.title = 'Core Game Pass active — Supply Chain Disaster';
       render(el, `
         <div class="success-icon success-icon--ok">✓</div>
@@ -69,7 +63,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         ${r.orderId ? `<div class="success-order-box"><p class="success-order-label">Your order ID</p>
           <div class="success-order-row"><span class="success-order-id">${String(r.orderId).replace(/[^\w-]/g, '')}</span></div>
           <p class="success-order-hint">On another device, choose <strong>Core Game Pass → Restore a purchase</strong> and enter your purchase email.</p></div>` : ''}
-        <a href="${back}" class="btn-primary success-cta">Continue playing →</a>`);
+        <a href="${back}" class="btn-primary success-cta">${resumeIntent() ? 'Continue your campaign →' : 'Open the game →'}</a>`);
       return;
     }
     if (r.state === 'not_active') {
