@@ -62,6 +62,11 @@ test('the refund heading matches the actual (technical-issue) policy and promise
     assert.match(policy, /Game fails to load/);     // the eligibility list itself is unchanged
     assert.match(policy, /Duplicate purchase/);
     assert.match(policy, /Unauthorised charge/);
+    // one purchase window (7 days, decided in 96d6803); the only other deadline is the 48-hour response after a report
+    assert.doesNotMatch(policy, /14[- ](calendar )?days?/i);
+    assert.match(policy, /non-functional in your browser within 7 days of purchase/);
+    assert.match(policy, /More than 7 calendar days have passed/);
+    assert.doesNotMatch(policy, /within 48 hours of your purchase/);
 });
 
 test('pricing page keeps a no-JavaScript path and a restore route', () => {
