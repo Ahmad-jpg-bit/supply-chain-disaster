@@ -105,10 +105,10 @@ export class IntroComplete {
             const label = buy.textContent;
             buy.textContent = 'Opening secure checkout…';
             msg.hidden = true;
-            const r = await beginCheckout({ placement, prelaunch: o.prelaunch, params });
+            const reset = () => { buy.disabled = false; buy.textContent = label; };
+            const r = await beginCheckout({ placement, prelaunch: o.prelaunch, params, onReturn: reset });
             if (r.ok || r.error === 'busy') return;   // leaving for checkout (or already doing so)
-            buy.disabled = false;
-            buy.textContent = label;
+            reset();
             msg.textContent = checkoutErrorText(r.error);
             msg.hidden = false;
         });

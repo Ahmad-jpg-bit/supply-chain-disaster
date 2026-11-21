@@ -59,10 +59,10 @@ function initPricingOffer() {
     const label = btn.textContent;
     btn.textContent = 'Opening secure checkout…';
     if (msg) msg.hidden = true;
-    const r = await beginCheckout({ placement: PLACEMENT.PRICING, params: { source: 'pricing_page' } });
-    if (r.ok || r.error === 'busy') return;   // leaving for checkout
-    btn.removeAttribute('aria-disabled');
-    btn.textContent = label;
+    const reset = () => { btn.removeAttribute('aria-disabled'); btn.textContent = label; };
+    const r = await beginCheckout({ placement: PLACEMENT.PRICING, params: { source: 'pricing_page' }, onReturn: reset });
+    if (r.ok || r.error === 'busy') return;   // leaving for checkout (reset() runs if the player comes back)
+    reset();
     if (msg) { msg.textContent = checkoutErrorText(r.error); msg.hidden = false; }
   });
 }

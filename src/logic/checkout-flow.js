@@ -36,9 +36,11 @@ export const _test = { reset() { inFlight = false; }, setNavigate(fn) { nav.go =
  * @param {boolean} [o.prelaunch] the current run is grandfathered
  * @param {string} [o.returnPath] where /success sends the player afterwards
  * @param {Function} [o.onBefore] called after the handoff is recorded, just before leaving
+ * @param {Function} [o.onReturn] called if the player comes back (Back button / cancelled checkout) and the browser
+ *   restores this very page from its back/forward cache — the button must stop saying "Opening checkout…"
  * @returns {Promise<{ ok: true } | { ok: false, error: string }>} — `busy` when a checkout is already starting
  */
-export async function beginCheckout({ placement, params = {}, prelaunch, returnPath = '/play', onBefore } = {}) {
+export async function beginCheckout({ placement, params = {}, prelaunch, returnPath = '/play', onBefore, onReturn } = {}) {
     if (inFlight) return { ok: false, error: 'busy' };
     inFlight = true;
     let leaving = false;
@@ -52,6 +54,9 @@ export async function beginCheckout({ placement, params = {}, prelaunch, returnP
         onBefore?.();
         document.dispatchEvent(new Event('scd:before-checkout'));   // the game saves its run first
         leaving = true;
+        if (onReturn && typeof window !== 'undefined' && window.addEventListener) {
+            window.addEventListener('pageshow', (e) => { if (e.persisted) onReturn(); }, { once: true });
+        }
         nav.go(result.url);
         return { ok: true };
     } catch {

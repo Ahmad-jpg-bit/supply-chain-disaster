@@ -166,6 +166,7 @@ export class Paywall {
         const result = await beginCheckout({
             placement: this._placement, prelaunch: this._prelaunch, params: { source: this._source, ...this._params },
             onBefore: () => this._onBeforeCheckout?.(),
+            onReturn: () => { btn.disabled = false; btn.textContent = 'Continue to secure checkout'; },
         });
         if (result.ok || result.error === 'busy') return;
         btn.disabled = false;

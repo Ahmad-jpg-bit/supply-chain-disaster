@@ -98,10 +98,10 @@ export function mountElectronicsDemo(host, cb = {}) {
             const label = buy.textContent;
             buy.textContent = 'Opening secure checkout…';
             msg.hidden = true;
-            const r = await beginCheckout({ placement: PLACEMENT.INDUSTRY_PREVIEW, params });
+            const reset = () => { buy.disabled = false; buy.textContent = label; };
+            const r = await beginCheckout({ placement: PLACEMENT.INDUSTRY_PREVIEW, params, onReturn: reset });
             if (r.ok || r.error === 'busy') return;
-            buy.disabled = false;
-            buy.textContent = label;
+            reset();
             msg.textContent = checkoutErrorText(r.error);
             msg.hidden = false;
         });
