@@ -73,21 +73,21 @@ Each chapter flashcard includes: CSCP exam domain badge, exam-ready definition, 
 
 ## Competitor Comparison
 
-_Editorial summary. The Fresh Connection column was checked against Inchainge's published pages on 8 November 2026; other competitor columns are unverified editorial summaries that may be out of date, so check each provider._
+_Editorial summary. The Fresh Connection column was checked against Inchainge's published pages on 8 November 2026 and the Littlefield column against Responsive Learning Technology's Littlefield page on 15 November 2026 ("Not stated" means that page does not say); other competitor columns are unverified editorial summaries that may be out of date, so check each provider._
 
-| Feature | Supply Chain Disaster | Beer Game (Zensimu) | The Fresh Connection | Capsim SCM | Kinaxis SCM Game |
+| Feature | Supply Chain Disaster | Littlefield | The Fresh Connection | Capsim SCM | Kinaxis SCM Game |
 |---------|----------------------|--------------------|----------------------|------------|-----------------|
-| Price | Free Chapter 1 / $19.99 one-time Core Game Pass (all campaigns, report, certificate) | Free | Sold to universities and companies (see Inchainge) | ~$50–$200 | Free |
-| Solo play | ✅ Yes | ✅ Yes | ❌ Team simulation | ✅ Yes | ✅ Yes |
-| Browser-based | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
-| CSCP mapped | ✅ Yes | ❌ No | ❌ No | ❌ No | ❌ No |
-| Story-driven | ✅ Yes | ❌ No | ❌ No | ❌ No | ❌ No |
-| Free tier | ✅ Chapter 1 (complete scenario) | ✅ Full | Free-trial request form | ❌ No | ✅ Full |
-| Concepts covered | 10 CSCP topics | Bullwhip only | Cross-functional supply chain trade-offs | General business | Supply planning |
-| Real case studies | ✅ NVIDIA, P&G, Suez, Samsung | ❌ No | ❌ No | ❌ No | ❌ No |
-| APICS alignment | ✅ All 3 domains (SCD, SCPE, SCIBP) | ❌ No | ❌ No | Partial | ❌ No |
+| Price | Free Chapter 1 / $19.99 one-time Core Game Pass (all campaigns, report, certificate) | Course, instructor and trial accounts via the vendor; prices not stated | Sold to universities and companies (see Inchainge) | ~$50–$200 | Free |
+| Solo play | ✅ Yes | ❌ Team competition | ❌ Team simulation | ✅ Yes | ✅ Yes |
+| Browser-based | ✅ Yes | ✅ Online | ✅ Yes | ✅ Yes | ✅ Yes |
+| CSCP mapped | ✅ Yes | Not stated | ❌ No | ❌ No | ❌ No |
+| Story-driven | ✅ Yes | Not stated | ❌ No | ❌ No | ❌ No |
+| Free tier | ✅ Chapter 1 (complete scenario) | Trial accounts offered; see vendor | Free-trial request form | ❌ No | ✅ Full |
+| Concepts covered | 10 CSCP topics | Capacity, queueing, inventory control, lead time management | Cross-functional supply chain trade-offs | General business | Supply planning |
+| Real case studies | ✅ NVIDIA, P&G, Suez, Samsung | Not stated | ❌ No | ❌ No | ❌ No |
+| APICS alignment | ✅ All 3 domains (SCD, SCPE, SCIBP) | Not stated | ❌ No | Partial | ❌ No |
 
-**vs. MIT Beer Game / Zensimu:** The Beer Game (popularized online by Zensimu) teaches the bullwhip effect through a single-product, 4-tier supply chain exercise — one concept, one scenario. Supply Chain Disaster covers the bullwhip effect in Chapter 2 as part of a 10-chapter CSCP-aligned curriculum with narrative context, real case studies, and three industry variants.
+**vs. Littlefield (Responsive Learning Technology):** Littlefield is an online competitive simulation of a queueing network with an inventory point, set in a high-tech factory or a blood testing service. The vendor lists process analysis, capacity management, forecasting, production control, inventory control, queueing and lead time management among its topics, describes 2-hour in-class and 7-day out-of-class games in which teams compete on cash, and offers trial, instructor and course accounts. Supply Chain Disaster is a single-player game covering ten supply chain topics, including the bullwhip effect in Chapter 2, as part of a 10-chapter CSCP-aligned curriculum with narrative context, real case studies, and three industry variants.
 
 **vs. The Fresh Connection (Inchainge):** The Fresh Connection is a web-based team simulation in which players take executive roles (its student competitions use teams of four). Inchainge sells it to universities and companies, offers a free-trial request form, and delivers facilitation face to face or online. Supply Chain Disaster is a single-player game that runs in the browser, with FMCG Chapter 1 free and no account required; it does not provide team roles or facilitation.
 
@@ -169,7 +169,7 @@ A: Safety Stock = Z-score × Standard Deviation of Lead Time Demand. For 95% ser
 A: A 3PL (Third-Party Logistics provider) executes specific logistics activities — warehousing, transportation, fulfillment. A 4PL (Fourth-Party Logistics provider) designs, manages, and optimizes the entire logistics network, including managing 3PL providers. A 4PL acts as a single point of contact and accountability for the complete supply chain.
 
 **Q: What supply chain games are used in business schools?**
-A: Business schools use several supply chain simulations: The MIT Beer Game (free, teaches bullwhip effect), The Fresh Connection by Inchainge (team-based, used at IMD, INSEAD, Cranfield), Capsim SCM (general strategy focus), and Supply Chain Disaster (solo, CSCP-aligned, free to start). Supply Chain Disaster is the only one designed specifically for APICS CSCP exam preparation.
+A: Business schools use several supply chain simulations: Littlefield by Responsive Learning Technology (team-based operations simulation covering capacity, queues and lead times, arranged through instructors), The Fresh Connection by Inchainge (team-based, used at IMD, INSEAD, Cranfield), Capsim SCM (general strategy focus), and Supply Chain Disaster (solo, CSCP-aligned, free to start). Supply Chain Disaster is the only one designed specifically for APICS CSCP exam preparation.
 
 **Q: What is total cost of ownership (TCO) in procurement?**
 A: Total Cost of Ownership (TCO) in procurement is the full cost of a supplier relationship beyond unit price — including quality inspection costs, inbound logistics, supplier risk management, inventory carrying cost, and end-of-life disposal. A supplier 20% cheaper per unit can have 35–50% higher TCO when all factors are included. TCO analysis is a core APICS CSCP exam topic covered in Chapter 5 of Supply Chain Disaster.

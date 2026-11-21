@@ -136,7 +136,7 @@ test('edited articles: JSON-LD parses, dateModified is the edit date, FAQ questi
             const ld = JSON.parse(m[1]);
             if (ld['@type'] !== 'BlogPosting') continue;
             checked++;
-            assert.equal(ld.dateModified, '2026-11-08', `${f}: dateModified`);
+            assert.ok(ld.dateModified >= '2026-11-08', `${f}: dateModified must be the audit edit date or a later edit (got ${ld.dateModified})`);
             for (const q of ld.mainEntity || []) assert.ok(visible.includes(q.name.replace(/&amp;/g, '&')), `${f}: FAQ question not visible: ${q.name}`);
         }
         assert.equal(checked, 1, `${f}: expected one BlogPosting`);

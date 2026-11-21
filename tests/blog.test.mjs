@@ -7,6 +7,8 @@ import { parse } from 'node-html-parser';
 import * as B from '../scripts/blog/transform.mjs';
 import { OFFER } from '../src/data/offer-copy.js';
 
+// Staged releases are gated by the clock: tests always run with every release live so they never depend on the date
+process.env.SCD_RELEASE_ALL = '1';
 const catalog = B.buildCatalog('.');
 const PARSE = { comment: true };
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
@@ -32,14 +34,14 @@ const ldBlocks = (root) => root.querySelectorAll('script[type="application/ld+js
 const hrefs = (el) => el.querySelectorAll('a').map(a => a.getAttribute('href')).sort();
 
 const results = catalog.posts.map(post => {
-    const src = readFileSync(post.file, 'utf8');
+    const src = B.gateSource(readFileSync(post.file, 'utf8'), post.file);
     const { html, report } = B.transformArticle(src, post.file, catalog);
     return { post, src, html, report, root: parse(html, PARSE), srcRoot: parse(src, PARSE) };
 });
 
-test('catalog: all 58 articles, newest first, unique slugs and canonical URLs', () => {
-    assert.equal(catalog.posts.length, 58);
-    assert.equal(new Set(catalog.posts.map(p => p.slug)).size, 58);
+test('catalog: all 66 articles, newest first, unique slugs and canonical URLs', () => {
+    assert.equal(catalog.posts.length, 66);
+    assert.equal(new Set(catalog.posts.map(p => p.slug)).size, 66);
     for (let i = 1; i < catalog.posts.length; i++) assert.ok(catalog.posts[i - 1].published >= catalog.posts[i].published);
 });
 
@@ -169,7 +171,7 @@ test('alternate template (div header/content, two .article-cta blocks, hand-writ
     assert.equal(r.root.querySelector('.article-content').tagName, 'DIV');
 });
 
-test('blog index: 5 pages cover all 58 articles once; canonical/prev/next; structured data lists all posts', () => {
+test('blog index: 5 pages cover all 66 articles once; canonical/prev/next; structured data lists all posts', () => {
     const src = readFileSync('blog.html', 'utf8');
     const seen = [];
     let page1;
@@ -182,13 +184,13 @@ test('blog index: 5 pages cover all 58 articles once; canonical/prev/next; struc
         assert.equal(Boolean(root.querySelector('link[rel="next"]')), n < B.pageCount(catalog));
         seen.push(...root.querySelectorAll('.ab-listing .ab-card-title a').map(a => a.getAttribute('href')));
         const blog = ldBlocks(root).filter(d => d['@type'] === 'Blog');
-        if (n === 1) assert.equal(blog[0].blogPost.length, 58); else assert.equal(blog.length, 0);
+        if (n === 1) assert.equal(blog[0].blogPost.length, 66); else assert.equal(blog.length, 0);
         const cat = JSON.parse(root.querySelector('#ab-catalog').text);
-        assert.equal(cat.length, 58);
+        assert.equal(cat.length, 66);
         assert.doesNotMatch(root.querySelector('#ab-catalog').text, /</, 'catalog JSON cannot close its <script>');
     }
-    assert.equal(seen.length, 58);
-    assert.equal(new Set(seen).size, 58);
+    assert.equal(seen.length, 66);
+    assert.equal(new Set(seen).size, 66);
     assert.throws(() => B.transformIndex(page1, catalog, 1), B.BlogStructureError, 'refuses an already filled index');
 });
 

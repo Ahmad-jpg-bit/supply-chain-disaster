@@ -1,0 +1,122 @@
+{
+  "_comment": "All five releases were published together on 2026-11-15 (the staged one-per-day schedule was cancelled). A release is live once its instant has passed; times are kept so the gate, dates and verification stay consistent.",
+  "timezone": "Asia/Karachi",
+  "releases": [
+    {
+      "id": "day1-inventory-workbook",
+      "at": "2026-11-15T01:15:00+05:00",
+      "label": "Inventory workbook and instructions on the barcode scanner / Excel article",
+      "assets": [
+        {
+          "file": "supply-chain-disaster-inventory-workbook.xlsx",
+          "path": "downloads/supply-chain-disaster-inventory-workbook.xlsx",
+          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "sha256": "db8e3d59601249452d9850daba6f4fae855c47923c7e5b92e01b75b916e54de7"
+        }
+      ],
+      "modifies": [
+        "barcode-scanner-excel-inventory"
+      ],
+      "pageMarkers": [
+        {
+          "page": "barcode-scanner-excel-inventory",
+          "contains": "/downloads/supply-chain-disaster-inventory-workbook.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "day2-supplier-workbook",
+      "at": "2026-11-15T01:15:00+05:00",
+      "label": "Supplier comparison workbook and instructions on the supplier total-cost article",
+      "assets": [
+        {
+          "file": "supply-chain-disaster-supplier-cost-comparison.xlsx",
+          "path": "downloads/supply-chain-disaster-supplier-cost-comparison.xlsx",
+          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "sha256": "10c8c3bb714e30fc7b173480503d2d6d87e2c939e94afcafb4518ba75acffa4f"
+        }
+      ],
+      "modifies": [
+        "supplier-total-cost-comparison"
+      ],
+      "pageMarkers": [
+        {
+          "page": "supplier-total-cost-comparison",
+          "contains": "/downloads/supply-chain-disaster-supplier-cost-comparison.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "day3-classroom-pdfs",
+      "at": "2026-11-15T01:15:00+05:00",
+      "label": "Student and facilitator PDFs on the classroom activity",
+      "assets": [
+        {
+          "file": "supply-chain-disaster-inventory-workshop-student.pdf",
+          "path": "downloads/supply-chain-disaster-inventory-workshop-student.pdf",
+          "contentType": "application/pdf",
+          "sha256": "583333a0f7249cf591efaf77fbd840d0c3881fcd6edd233f6fbd65a00e48f455"
+        },
+        {
+          "file": "supply-chain-disaster-inventory-workshop-facilitator.pdf",
+          "path": "downloads/supply-chain-disaster-inventory-workshop-facilitator.pdf",
+          "contentType": "application/pdf",
+          "sha256": "e6fd17fcb74a046f2439f8aafc4635107030f5aeddcb9ef4a3f3902825c3e763"
+        }
+      ],
+      "modifies": [
+        "inventory-management-classroom-activity"
+      ],
+      "pageMarkers": [
+        {
+          "page": "inventory-management-classroom-activity",
+          "contains": "/downloads/supply-chain-disaster-inventory-workshop-student.pdf"
+        },
+        {
+          "page": "inventory-management-classroom-activity",
+          "contains": "/downloads/supply-chain-disaster-inventory-workshop-facilitator.pdf"
+        }
+      ]
+    },
+    {
+      "id": "day4-picking-guide",
+      "at": "2026-11-15T01:15:00+05:00",
+      "label": "New warehouse picking devices guide (article, index, sitemap)",
+      "publishes": [
+        "warehouse-picking-devices"
+      ],
+      "pageMarkers": [
+        {
+          "page": "warehouse-picking-devices",
+          "contains": "Warehouse Picking Devices: How to Choose the Right Setup"
+        },
+        {
+          "page": "blog",
+          "contains": "/warehouse-picking-devices"
+        }
+      ]
+    },
+    {
+      "id": "day5-reciprocal-links",
+      "at": "2026-11-15T01:15:00+05:00",
+      "dependsOn": [
+        "day4-picking-guide"
+      ],
+      "label": "Contextual links to the picking guide from the equipment hub and scanner guide",
+      "modifies": [
+        "supply-chain-gadgets",
+        "barcode-scanner-excel-inventory"
+      ],
+      "pageMarkers": [
+        {
+          "page": "supply-chain-gadgets",
+          "contains": "warehouse picking devices guide"
+        },
+        {
+          "page": "barcode-scanner-excel-inventory",
+          "contains": "warehouse picking devices guide"
+        }
+      ]
+    }
+  ]
+}

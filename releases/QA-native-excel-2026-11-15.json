@@ -1,0 +1,599 @@
+﻿{
+    "excelVersion":  "15.0",
+    "excelBuild":  4420,
+    "decimalSeparator":  ".",
+    "listSeparator":  ",",
+    "checks":  [
+                   {
+                       "name":  "Stock!A9 value",
+                       "actual":  "00123",
+                       "expected":  "00123",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!A9 is string (VarType 8)",
+                       "actual":  "String",
+                       "expected":  "String",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!A9 displayed text",
+                       "actual":  "00123",
+                       "expected":  "00123",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!A10 displayed text",
+                       "actual":  "00456",
+                       "expected":  "00456",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Movements!B8 displayed text",
+                       "actual":  "00123",
+                       "expected":  "00123",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Movements!B10 displayed text",
+                       "actual":  "00456",
+                       "expected":  "00456",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!A9 number format",
+                       "actual":  "@",
+                       "expected":  "@",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Movements!B8 number format",
+                       "actual":  "@",
+                       "expected":  "@",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!A11:A58 number format is text (A11)",
+                       "actual":  "@",
+                       "expected":  "@",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!A58 number format is text",
+                       "actual":  "@",
+                       "expected":  "@",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Movements!B12 number format is text",
+                       "actual":  "@",
+                       "expected":  "@",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Movements!B507 number format is text",
+                       "actual":  "@",
+                       "expected":  "@",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Movements!A12 (transaction ID) number format is text",
+                       "actual":  "@",
+                       "expected":  "@",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!D9 book 00123",
+                       "actual":  "25",
+                       "expected":  "25",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!D10 book 00456",
+                       "actual":  "12",
+                       "expected":  "12",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!F9 variance 00123",
+                       "actual":  "-1",
+                       "expected":  "-1",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!F10 variance 00456",
+                       "actual":  "0",
+                       "expected":  "0",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!G9 review",
+                       "actual":  "Investigate",
+                       "expected":  "Investigate",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!G10 review",
+                       "actual":  "Matched",
+                       "expected":  "Matched",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Movements!E8..E10 all Recorded",
+                       "actual":  "Recorded|Recorded|Recorded",
+                       "expected":  "Recorded|Recorded|Recorded",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "sample has 4 movement rows (T004 at row 11)",
+                       "actual":  "T004|-2",
+                       "expected":  "T004|-2",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "B11 kept leading zeros after assignment",
+                       "actual":  "00123",
+                       "expected":  "00123",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "added movement -\u003e book 26",
+                       "actual":  "26",
+                       "expected":  "26",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "added movement row status",
+                       "actual":  "Recorded",
+                       "expected":  "Recorded",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "duplicate ID warning (new row)",
+                       "actual":  "Duplicate ID",
+                       "expected":  "Duplicate ID",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "duplicate ID warning (original row T002)",
+                       "actual":  "Duplicate ID",
+                       "expected":  "Duplicate ID",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "duplicate ID does NOT remove the transaction from the total (book stays 26)",
+                       "actual":  "26",
+                       "expected":  "26",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "unknown SKU warning",
+                       "actual":  "Unknown/duplicate SKU",
+                       "expected":  "Unknown/duplicate SKU",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "unknown SKU not added to 00123 (book back to 25)",
+                       "actual":  "25",
+                       "expected":  "25",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "incomplete row warning (missing reference)",
+                       "actual":  "Incomplete row",
+                       "expected":  "Incomplete row",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "temporary row cleared -\u003e status blank",
+                       "actual":  "",
+                       "expected":  "",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "book back to 25 after clearing",
+                       "actual":  "25",
+                       "expected":  "25",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "blank count -\u003e variance blank",
+                       "actual":  "",
+                       "expected":  "",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "blank count -\u003e Not counted",
+                       "actual":  "Not counted",
+                       "expected":  "Not counted",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "zero count -\u003e variance -25",
+                       "actual":  "-25",
+                       "expected":  "-25",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "zero count -\u003e Investigate",
+                       "actual":  "Investigate",
+                       "expected":  "Investigate",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "restored count -\u003e -1",
+                       "actual":  "-1",
+                       "expected":  "-1",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "EDGE: Stock has 00123 and 0123 -\u003e G9 (00123)",
+                       "actual":  "Duplicate SKU",
+                       "expected":  "(recorded)",
+                       "pass":  null
+                   },
+                   {
+                       "name":  "EDGE: Stock has 00123 and 0123 -\u003e G11 (0123)",
+                       "actual":  "Duplicate SKU",
+                       "expected":  "(recorded)",
+                       "pass":  null
+                   },
+                   {
+                       "name":  "EDGE: Stock has 00123 and 0123 -\u003e C9 net movements for 00123",
+                       "actual":  "5",
+                       "expected":  "(recorded)",
+                       "pass":  null
+                   },
+                   {
+                       "name":  "EDGE: Stock has 00123 and 0123 -\u003e C11 net movements for 0123",
+                       "actual":  "5",
+                       "expected":  "(recorded)",
+                       "pass":  null
+                   },
+                   {
+                       "name":  "EDGE: 16-digit SKU displayed text",
+                       "actual":  "1234567890123456",
+                       "expected":  "(recorded)",
+                       "pass":  null
+                   },
+                   {
+                       "name":  "EDGE: two 16-digit SKUs differing only in last digit -\u003e G11",
+                       "actual":  "Duplicate SKU",
+                       "expected":  "(recorded)",
+                       "pass":  null
+                   },
+                   {
+                       "name":  "EDGE: two 16-digit SKUs differing only in last digit -\u003e G12",
+                       "actual":  "Duplicate SKU",
+                       "expected":  "(recorded)",
+                       "pass":  null
+                   },
+                   {
+                       "name":  "EDGE: movement for 16-digit SKU status",
+                       "actual":  "Unknown/duplicate SKU",
+                       "expected":  "(recorded)",
+                       "pass":  null
+                   },
+                   {
+                       "name":  "last item row (58) book units",
+                       "actual":  "6",
+                       "expected":  "6",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "last movement row (507) status",
+                       "actual":  "Recorded",
+                       "expected":  "Recorded",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "row 508 is outside the formulas: book stays 6 (documented capacity limit)",
+                       "actual":  "6",
+                       "expected":  "6",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "row 508 has no status formula",
+                       "actual":  "",
+                       "expected":  "",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!B9 validation type (1 = whole number)",
+                       "actual":  "1",
+                       "expected":  "1",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!E9 validation type",
+                       "actual":  "1",
+                       "expected":  "1",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Movements!C8 validation type",
+                       "actual":  "1",
+                       "expected":  "1",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "EDGE: COM assignment of text to a validated whole-number cell (validation is UI-only; pasting/COM bypasses it)",
+                       "actual":  "threw=False value=abc",
+                       "expected":  "(recorded)",
+                       "pass":  null
+                   },
+                   {
+                       "name":  "Stock freeze split row",
+                       "actual":  "8",
+                       "expected":  "8",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Movements freeze split row",
+                       "actual":  "7",
+                       "expected":  "7",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "Stock!A9 unlocked/editable amber input (Locked=false or sheet unprotected)",
+                       "actual":  "False",
+                       "expected":  "False",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "after clearing sample: Stock!C9 formula still present",
+                       "actual":  "True",
+                       "expected":  "True",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "after clearing sample: Stock!G9 shows blank",
+                       "actual":  "",
+                       "expected":  "",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "after clearing sample: Movements!E8 formula present",
+                       "actual":  "True",
+                       "expected":  "True",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "after clearing sample: A9 still text-formatted",
+                       "actual":  "@",
+                       "expected":  "@",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "after clearing sample: Movements!B8 still text-formatted",
+                       "actual":  "@",
+                       "expected":  "@",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "fresh data after clearing: SKU text",
+                       "actual":  "00777",
+                       "expected":  "00777",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "fresh data after clearing: book units",
+                       "actual":  "5",
+                       "expected":  "5",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "after Excel save+reopen: Stock!A9 text",
+                       "actual":  "00123",
+                       "expected":  "00123",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "after Excel save+reopen: Stock!A9 is string",
+                       "actual":  "String",
+                       "expected":  "String",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "after Excel save+reopen: Movements!B8 text",
+                       "actual":  "00123",
+                       "expected":  "00123",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "after Excel save+reopen: book 00123",
+                       "actual":  "25",
+                       "expected":  "25",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "A total (base)",
+                       "actual":  "10600",
+                       "expected":  "10600",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "B total (base)",
+                       "actual":  "10640",
+                       "expected":  "10640",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "A per usable unit",
+                       "actual":  "10.60",
+                       "expected":  "10.60",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "B per usable unit",
+                       "actual":  "10.64",
+                       "expected":  "10.64",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "A minus B (base)",
+                       "actual":  "-40",
+                       "expected":  "-40",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "A expected rework units",
+                       "actual":  "30",
+                       "expected":  "30",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "B expected rework units",
+                       "actual":  "10",
+                       "expected":  "10",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "A rework cost",
+                       "actual":  "180",
+                       "expected":  "180",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "B rework cost",
+                       "actual":  "60",
+                       "expected":  "60",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "inputs complete A",
+                       "actual":  "Complete",
+                       "expected":  "Complete",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "requirements start as Review (Unverified)",
+                       "actual":  "Review requirements",
+                       "expected":  "Review requirements",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "expediting +150: A total",
+                       "actual":  "10750",
+                       "expected":  "10750",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "expediting +150: A minus B",
+                       "actual":  "110",
+                       "expected":  "110",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "break-even rework 8: A total",
+                       "actual":  "10660",
+                       "expected":  "10660",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "break-even rework 8: B total",
+                       "actual":  "10660",
+                       "expected":  "10660",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "break-even rework 8: A minus B",
+                       "actual":  "0",
+                       "expected":  "0",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "rework 9 (above 8): B cheaper -\u003e A minus B positive",
+                       "actual":  "1",
+                       "expected":  "1",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "restored base",
+                       "actual":  "-40",
+                       "expected":  "-40",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "blank price: input check",
+                       "actual":  "Missing numeric input",
+                       "expected":  "Missing numeric input",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "blank price: total n.a.",
+                       "actual":  "n.a.",
+                       "expected":  "n.a.",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "blank price: A minus B n.a.",
+                       "actual":  "n.a.",
+                       "expected":  "n.a.",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "zero quantity: input check",
+                       "actual":  "Invalid numeric input",
+                       "expected":  "Invalid numeric input",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "zero quantity: per-unit n.a.",
+                       "actual":  "n.a.",
+                       "expected":  "n.a.",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "defect rate typed as 3 (=300%): invalid",
+                       "actual":  "Invalid numeric input",
+                       "expected":  "Invalid numeric input",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "defect rate typed as 3 (=300%): total n.a.",
+                       "actual":  "n.a.",
+                       "expected":  "n.a.",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "negative cost: invalid",
+                       "actual":  "Invalid numeric input",
+                       "expected":  "Invalid numeric input",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "both gates Yes -\u003e Meets stated gates",
+                       "actual":  "Meets stated gates",
+                       "expected":  "Meets stated gates",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "other supplier still Review requirements",
+                       "actual":  "Review requirements",
+                       "expected":  "Review requirements",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "dropdown validation type is list (3)",
+                       "actual":  "3",
+                       "expected":  "3",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "dropdown list items",
+                       "actual":  "Yes,No,Unverified",
+                       "expected":  "Yes,No,Unverified",
+                       "pass":  true
+                   },
+                   {
+                       "name":  "EDGE: empty-string in a cost cell (not truly blank)",
+                       "actual":  "Missing numeric input",
+                       "expected":  "(recorded)",
+                       "pass":  null
+                   }
+               ],
+    "passed":  88,
+    "failed":  0,
+    "recorded":  10
+}

@@ -21,6 +21,9 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 import { OFFER, industryName } from '../../src/data/offer-copy.js';
+import { releaseState, gateSource, isArticleReleased } from '../release/gate.mjs';
+
+export { gateSource };
 
 export const SITE = 'https://www.supplychaindisaster.com';
 export const WORDS_PER_MINUTE = 230;
@@ -91,10 +94,12 @@ export function readArticle(html, file) {
 }
 
 /** Every article in `dir`, newest first (ties: title). */
-export function buildCatalog(dir) {
+export function buildCatalog(dir, state = releaseState()) {
     const posts = [];
     for (const file of readdirSync(dir).filter(f => f.endsWith('.html')).sort()) {
-        const html = readFileSync(join(dir, file), 'utf8');
+        // Staged releases: a page that is not live yet is not in the catalog (index, related reading, structured data)
+        if (!isArticleReleased(file.replace(/\.html$/, ''), state)) continue;
+        const html = gateSource(readFileSync(join(dir, file), 'utf8'), file, state);
         if (isArticleSource(html)) posts.push(readArticle(html, file));
     }
     posts.sort((a, b) => b.published.localeCompare(a.published) || a.title.localeCompare(b.title));
@@ -107,7 +112,7 @@ export function catalogCache(dir) {
     let key = '', value = null;
     return () => {
         const k = readdirSync(dir).filter(f => f.endsWith('.html')).map(f => `${f}:${statSync(join(dir, f)).mtimeMs}`).join('|');
-        if (k !== key) { value = buildCatalog(dir); key = k; }
+        if (k !== key) { value = buildCatalog(dir, releaseState()); key = k; }
         return value;
     };
 }
@@ -290,6 +295,11 @@ export function transformArticle(html, file, catalog) {
         const cap = squash(t.querySelector('caption')?.text) || squash(t.querySelector('th')?.text);
         t.replaceWith(`<div class="ab-table" role="region" tabindex="0" aria-label="${esc(`Table ${i + 1}${cap ? `: ${cap}` : ''}`)} (scrolls sideways)">${t.outerHTML}</div>`);
         report.tables++;
+    });
+    // Code/formula blocks: keyboard-scrollable, labelled regions
+    content.querySelectorAll('pre').forEach((p, i) => {
+        p.setAttribute('tabindex', '0'); p.setAttribute('role', 'region');
+        p.setAttribute('aria-label', `Code ${i + 1} (scrolls sideways)`);
     });
     // Images: explicit dimensions required; lazy loading added
     for (const img of content.querySelectorAll('img')) {

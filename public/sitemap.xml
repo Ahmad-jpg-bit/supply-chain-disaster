@@ -96,7 +96,7 @@
 
   <url>
     <loc>https://www.supplychaindisaster.com/supply-chain-management-game</loc>
-    <lastmod>2026-03-30</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -429,7 +429,7 @@
 
   <url>
     <loc>https://www.supplychaindisaster.com/supply-chain-gadgets</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -444,25 +444,25 @@
   </url>
   <url>
     <loc>https://www.supplychaindisaster.com/business-simulation-games-for-students</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.supplychaindisaster.com/business-simulation-games-corporate-training</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.supplychaindisaster.com/operations-management-simulation-games</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.supplychaindisaster.com/online-business-simulation-games</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -478,4 +478,53 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://www.supplychaindisaster.com/supply-chain-books</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.supplychaindisaster.com/barcode-scanner-excel-inventory</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.supplychaindisaster.com/inventory-management-classroom-activity</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.supplychaindisaster.com/supplier-total-cost-comparison</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.supplychaindisaster.com/office-peripheral-procurement-checklist</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.supplychaindisaster.com/supply-chain-audiobooks</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.supplychaindisaster.com/small-business-purchasing-process</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>

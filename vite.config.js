@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import { resolve } from 'path'
 import { normalize } from 'path'
 import { blogPlugin } from './scripts/blog/vite-plugin.mjs'
+import { gatedArticleInputs, buildProcessState } from './scripts/release/gate.mjs'
 
 /**
  * Static nav links injected into every content page at build time.
@@ -33,7 +34,7 @@ const STATIC_SEO_NAV = `<noscript id="seo-nav">
 <a href="/bullwhip-effect-calculator">Bullwhip Effect Calculator</a>
 <a href="/automotive-supply-chain-resilience">Automotive Supply Chain Resilience</a>
 <a href="/excel-supply-chain-management">Excel for Supply Chain Management</a>
-<a href="/supply-chain-gadgets">Best Gadgets for Supply Chain Professionals</a>
+<a href="/supply-chain-gadgets">Supply Chain Equipment: 10 Practical Tools</a>
 </nav>
 </noscript>`;
 
@@ -112,6 +113,15 @@ export default defineConfig({
                 'supply-chain-job-search-strategies': resolve(__dirname, 'supply-chain-job-search-strategies.html'),
                 'supply-chain-talent-gap': resolve(__dirname, 'supply-chain-talent-gap.html'),
                 'supply-chain-gadgets': resolve(__dirname, 'supply-chain-gadgets.html'),
+                'supply-chain-books': resolve(__dirname, 'supply-chain-books.html'),
+                'barcode-scanner-excel-inventory': resolve(__dirname, 'barcode-scanner-excel-inventory.html'),
+                'inventory-management-classroom-activity': resolve(__dirname, 'inventory-management-classroom-activity.html'),
+                'supplier-total-cost-comparison': resolve(__dirname, 'supplier-total-cost-comparison.html'),
+                'office-peripheral-procurement-checklist': resolve(__dirname, 'office-peripheral-procurement-checklist.html'),
+                'supply-chain-audiobooks': resolve(__dirname, 'supply-chain-audiobooks.html'),
+                'small-business-purchasing-process': resolve(__dirname, 'small-business-purchasing-process.html'),
+                // staged releases: pages that are not live yet are not built (releases/calendar.json)
+                ...gatedArticleInputs(__dirname, resolve, buildProcessState()),
                 'business-simulation-games-for-students': resolve(__dirname, 'business-simulation-games-for-students.html'),
                 'business-simulation-games-corporate-training': resolve(__dirname, 'business-simulation-games-corporate-training.html'),
                 'operations-management-simulation-games': resolve(__dirname, 'operations-management-simulation-games.html'),

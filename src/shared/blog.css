@@ -78,6 +78,10 @@ body.ab-article .article-content a { color: var(--ab-link); text-decoration: und
 body.ab-article .article-content a:hover { color: var(--ab-link-hover); text-decoration-thickness: 2px; }
 body.ab-article .article-content hr { border-top-color: var(--ab-rule); }
 body.ab-article .article-content code { font-size: 0.92em; background: #F0EDE4; padding: 0.1em 0.35em; border-radius: 4px; }
+/* Formula/code blocks scroll sideways inside their own box (never widen the page) */
+body.ab-article .article-content pre { overflow-x: auto; max-width: 100%; margin: 0 0 1.5rem; padding: 0.9rem 1rem; background: #F0EDE4; border: 1px solid var(--ab-paper-edge); border-radius: 8px; }
+body.ab-article .article-content pre code { background: none; padding: 0; font-size: 0.9rem; white-space: pre; overflow-wrap: normal; }
+body.ab-article .article-content pre:focus-visible { outline: 3px solid var(--ab-focus); outline-offset: 2px; }
 
 /* Tables: the wrapper scrolls, the table stays a table */
 .ab-table { overflow-x: auto; margin: 0 0 1.75rem; border: 1px solid var(--ab-paper-edge); border-radius: 10px; background: #fff; }
@@ -181,3 +185,39 @@ body.ab-article .article-content .ab-correction { margin: 0; font-size: 0.9375re
   .ab-crumbs [aria-current="page"] { max-width: 22ch; }
   .ab-module { padding: 1.25rem 1rem 1rem; }
 }
+
+/* ── Classroom worksheet (body.ab-workshop): facilitator-only blocks and print ── */
+body.ab-article .ws-facilitator { margin: 0 0 1.5rem; padding: 1rem 1.25rem; background: #fff; border: 1px solid var(--ab-paper-edge); border-left: 4px solid var(--ab-accent); border-radius: 8px; }
+body.ab-article .ws-facilitator > :last-child { margin-bottom: 0; }
+body.ab-article .ws-label { margin: 0 0 0.75rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ab-accent); }
+body.ab-article details.ws-facilitator > summary { cursor: pointer; font-weight: 700; color: var(--ab-heading); }
+body.ab-article details.ws-facilitator > summary:focus-visible { outline: 3px solid var(--ab-focus); outline-offset: 2px; }
+body.ab-article details.ws-facilitator[open] > summary { margin-bottom: 1rem; }
+body.ab-article .ws-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+body.ab-article .ws-note { font-size: 0.9375rem; color: var(--ab-ink-2); }
+body.ab-article .ws-sheet td { height: 2.75rem; }
+@media print {
+  body.ab-workshop .site-nav, body.ab-workshop .ab-skip, body.ab-workshop .ab-crumbs, body.ab-workshop .article-back-link,
+  body.ab-workshop .ab-toc, body.ab-workshop .ab-related, body.ab-workshop .ab-module, body.ab-workshop .ab-endmatter,
+  body.ab-workshop .ai-cta, body.ab-workshop .page-footer, body.ab-workshop .ws-actions, body.ab-workshop .ws-note,
+  body.ab-workshop .article-meta, body.ab-workshop .article-subtitle, body.ab-workshop .article-tag,
+  body.ab-workshop #particles-canvas, body.ab-workshop canvas { display: none !important; }
+  body.ab-workshop .ws-facilitator { display: none !important; }
+  body.ab-workshop.ab-print-facilitator .ws-facilitator { display: block !important; }
+  body.ab-workshop, body.ab-workshop .page-wrapper, body.ab-workshop .page-content { background: #fff !important; }
+  body.ab-workshop .ab-layout { display: block !important; }
+  body.ab-workshop .article-content { border: 0 !important; box-shadow: none !important; padding: 0 !important; max-width: none !important; }
+  body.ab-workshop .article-content p, body.ab-workshop .article-content li { font-size: 11pt; line-height: 1.45; }
+  body.ab-workshop .ab-table { overflow: visible !important; border-color: #999; }
+  body.ab-workshop table { page-break-inside: avoid; }
+  body.ab-workshop h2, body.ab-workshop h3 { page-break-after: avoid; }
+  body.ab-workshop .ws-sheet td { height: 3rem; }
+}
+
+/* ── Free downloads (staged releases): button + format/size line ── */
+body.ab-article .article-content a.ab-btn { text-decoration: none; }
+body.ab-article .article-content a.ab-btn--solid { color: #fff; }
+body.ab-article .article-content a.ab-btn--solid:hover { color: #fff; }
+body.ab-article .article-content .ab-download { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 0 0 1rem; }
+body.ab-article .article-content .ab-download-meta { font-size: 0.9375rem; color: var(--ab-ink-2); }
+@media print { body.ab-workshop .ws-download { display: none !important; } }

@@ -15,6 +15,8 @@ const homeboundCtas = (root) => root.querySelectorAll('a')
     .filter(a => HOME.test((a.getAttribute('href') || '').trim()) && GAMEPLAY.test(label(a)))
     .map(a => label(a));
 
+// Staged releases are gated by the clock: tests always run with every release live so they never depend on the date
+process.env.SCD_RELEASE_ALL = '1';
 const catalog = B.buildCatalog('.');
 
 test('generated articles: no gameplay CTA points at the homepage; breadcrumb Home still does', () => {
