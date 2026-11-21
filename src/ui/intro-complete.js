@@ -70,8 +70,6 @@ export class IntroComplete {
                     <p class="ic-offer-kicker">${esc(next.kicker)}</p>
                     <h3 class="ic-offer-title" id="ic-offer-title">${esc(next.question)}</h3>
                     <p class="ic-offer-lead">${esc(next.lead)}</p>
-                    <p class="ic-offer-chapter"><strong>${esc(next.title)}</strong>${next.example ? ` — for example, in “${esc(next.example.title)}”, ${esc(next.example.gist)}.` : ''}</p>
-                    ${next.mechanic ? `<p class="ic-offer-mechanic">${esc(next.mechanic)}</p>` : ''}
                     <div class="ic-actions">
                         ${o.canContinue
                             ? `<button type="button" class="btn-primary" data-ic="continue">Continue to Chapter ${o.nextChapter.number}</button>`
@@ -79,6 +77,8 @@ export class IntroComplete {
                         ${o.isFreeIntro ? `<button type="button" class="btn-secondary" data-ic="replay">${esc(replayLabel)}</button>` : ''}
                     </div>
                     <p class="ic-msg" data-ic-msg role="status" aria-live="polite" hidden></p>
+                    <p class="ic-offer-chapter"><strong>${esc(next.title)}</strong>${next.example ? ` — for example, in “${esc(next.example.title)}”, ${esc(next.example.gist)}.` : ''}</p>
+                    ${next.mechanic ? `<p class="ic-offer-mechanic">${esc(next.mechanic)}</p>` : ''}
                     ${o.canContinue ? '' : `
                     <p class="ic-fine">One-time payment of ${CORE_PRICE} — not a subscription. Includes every chapter of the FMCG, Pharmaceuticals and Consumer Electronics campaigns, Endless Survival, the weekly challenge, the Advanced Report PDF and the certificate. Tax, where it applies, is shown at checkout. Your progress is saved in this browser, so you continue from here.</p>
                     <p class="ic-links"><button type="button" class="ic-link" data-ic="details">See what’s included</button> · <button type="button" class="ic-link" data-ic="sample">See a sample report</button> · <button type="button" class="ic-link" data-ic="restore">Restore a purchase</button></p>`}

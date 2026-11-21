@@ -6665,7 +6665,7 @@ body.play-bg::after {
 .ic-debrief p, .ic-next p { margin: 0 0 6px; line-height: 1.55; color: var(--text-secondary); }
 .ic-fine { font-size: 12px; }
 .ic-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.ic-actions button { flex: 1 1 auto; }
+.ic-actions button { flex: 1 1 auto; min-height: 44px; }
 
 /* One observation from the player's own run, then the next challenge directly under it */
 .ic-observation {
