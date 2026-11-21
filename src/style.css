@@ -6708,6 +6708,14 @@ body.play-bg::after {
 @media (max-width: 480px) {
   .ic-card { padding: 20px 16px; }
   .ic-actions { flex-direction: column; }
+  /* Phones: five result tiles as a compact 2-column grid so the offer isn't pushed three screens down */
+  .ic-title { margin-bottom: 12px; font-size: 1.2rem; }
+  .ic-stats { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+  .ic-stats > div { padding: 8px 10px; }
+  .ic-stats > div:last-child { grid-column: 1 / -1; }
+  .ic-stats dd { font-size: 1rem; }
+  .ic-observation { margin-bottom: 12px; padding: 10px 12px; }
+  .ic-offer { padding: 14px 12px; margin-bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ic-overlay { transition: none; }
