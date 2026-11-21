@@ -221,7 +221,7 @@ export class Dashboard {
         // Listen for nav upgrade button click
         document.addEventListener('scd:open-paywall', (e) => {
             track('paid_offer_open', { source: e.detail?.source || 'game' });
-            this.paywall.show(() => this._onAccessChanged(), null, { source: e.detail?.source || 'game' });
+            this.paywall.show(() => this._onAccessChanged(), null, { source: e.detail?.source || 'game', params: e.detail?.params });
         });
         Entitlements.onChange(() => this._onAccessChanged());
         // Re-validate cached access (refunds/expiry) and finish any checkout whose
@@ -318,10 +318,12 @@ export class Dashboard {
         });
 
         // Handle ?upgrade=1 query param (e.g. clicking Upgrade from another page)
-        if (new URLSearchParams(window.location.search).get('upgrade') === '1') {
+        const _qs = new URLSearchParams(window.location.search);
+        if (_qs.get('upgrade') === '1') {
             window.history.replaceState({}, '', '/');
             track('paid_offer_open', { source: 'upgrade_param' });
-            this.paywall.show(() => this._onAccessChanged(), null, { source: 'upgrade_param' });
+            // ?restore=1 (the "Restore a purchase" links) opens the same dialog with the restore form expanded
+            this.paywall.show(() => this._onAccessChanged(), null, { source: 'upgrade_param', openRestore: _qs.get('restore') === '1' });
         }
 
         // Owner dev bypass: ?dev=nxt2026&chapter=N&industry=electronics|fmcg|pharma
@@ -2687,6 +2689,10 @@ export class Dashboard {
         const isFreeIntro = Entitlements.isFreeIntro(s.industry?.id, chapter.number);
         if (isFreeIntro) track('free_scenario_complete', { industry_id: s.industry?.id, chapter: chapter.number });
         const screen = this._introComplete || (this._introComplete = new IntroComplete());
+        const afterAccess = () => {
+            this._onAccessChanged();
+            if (this._canContinueTo(nextChapter.number)) { screen.hide(); proceed(); }
+        };
         screen.show({
             isFreeIntro,
             chapter,
@@ -2701,10 +2707,14 @@ export class Dashboard {
                 mastered: summary.mastered,
             },
             diagnosis: this._computePlayerDiagnosis(chapter.number),
-            onUnlock: () => this.paywall.show(() => {
-                this._onAccessChanged();
-                if (this._canContinueTo(nextChapter.number)) { screen.hide(); proceed(); }
-            }, null, { source: 'intro_complete' }),
+            turns,
+            canContinue: this._canContinueTo(nextChapter.number),
+            prelaunch: Boolean(this._runGrant()),
+            params: { industry_id: s.industry?.id, chapter: chapter.number },
+            onContinue: () => { screen.hide(); proceed(); },
+            // Discovery / restore: the full offer dialog (a different action from the one-click purchase button)
+            onDetails: () => this.paywall.show(afterAccess, null, { source: 'intro_complete', prelaunch: Boolean(this._runGrant()), params: { industry_id: s.industry?.id, chapter: chapter.number } }),
+            onRestore: () => this.paywall.show(afterAccess, null, { source: 'intro_complete', openRestore: true, prelaunch: Boolean(this._runGrant()), params: { industry_id: s.industry?.id, chapter: chapter.number } }),
             onReplay: () => {
                 this.selectedIndustryId = FREE_INTRO.industryId;
                 this.startGame(FREE_INTRO.chapterNumber - 1, 'story');

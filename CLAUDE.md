@@ -28,7 +28,7 @@ Deploy command: `npx vercel --prod` from the project root.
 | Package | What it includes | Price | Status |
 |---|---|---|---|
 | Free introduction | FMCG Chapter 1 (complete 4-quarter scenario + summary, concept card, debrief), replayable, guest play | — | live in code |
-| **Core Game Pass** (`core`) | Catalog `core-2026-10` in `src/data/packages.js`: all 10 chapters of the FMCG, Pharma, Electronics campaigns; chapter jump; replay; Endless; weekly challenge (+ leaderboard posting); Advanced Report PDF; certificate. Content released later is NOT automatically included | USD $19.99 one-time | LS product 1460354 / variant 2278087 (live, store 295627) |
+| **Core Game Pass** (`core`) | Catalog `core-2026-10` in `src/data/packages.js`: all 10 chapters of the FMCG, Pharma, Electronics campaigns; chapter jump; replay; Endless; weekly challenge (+ leaderboard posting); Advanced Report PDF; certificate. Content released later is NOT automatically included | USD $7.99 one-time (code since 2026-11-21 on branch `feat/first-sale-799`; the LIVE checkout was still $19.99 when verified — see "First-sale conversion update") | LS product 1460354 / variant 2278087 (live, store 295627) |
 | Challenge Membership (`challenge_membership`) | $5.99/month, $39/year | — | prepared, **disabled** via `CHALLENGE_MEMBERSHIP_ENABLED=false` (server-enforced). Never surface it in copy until the user enables it |
 | Legacy Full Access / Standard / Expansion (`legacy_full_access`) | everything (honoured forever) | was $49.99 | no longer sold |
 | Legacy Starter (`legacy_starter`, fork) | chapters 1–5 | was $19.99 | fork only |
@@ -43,6 +43,13 @@ Deploy command: `npx vercel --prod` from the project root.
 - **Analytics (GA4 via `src/shared/track.js`):** `free_scenario_complete`, `core_offer_view`, `checkout_start`, `purchase_confirmed` (deduped by order ID locally; the ID is never sent), `paid_campaign_open`. No emails, order IDs or payment data in analytics.
 - Dev builds no longer auto-grant premium (`src/main.js`); owner bypass `?dev=nxt2026` works in DEV only.
 - **The Next.js fork** (`D:\supplychaindisaster-next`, play.supplychaindisaster.com) still has its own model (Ch 1–3 free, Starter $19.99, Full $49.99) — not changed here.
+
+## First-sale conversion update (branch `feat/first-sale-799`, 2026-11-21 — NOT deployed; see `docs/releases/2026-11-first-sale-799.md`)
+- **Price:** `OFFERS.core.priceCents = 799` (+ `version: 'core-2026-11-p799'`) is the only customer-facing price definition; static pages carry the same text and `tests/offer-copy.test.mjs` fails on any drift. The Lemon Squeezy variant (product 1460354 / variant 2278087) must be changed to $7.99 in the dashboard (the API cannot edit prices; the repo's API key is expired). Checkout is refused (`price_unverified`) unless `LEMONSQUEEZY_CORE_VERIFIED_PRICE_CENTS` equals the config price — set it only after `npm run verify:offer -- <checkout-url> 2278087` prints OK. `LEMONSQUEEZY_CORE_PREVIOUS_VARIANT_IDS` maps earlier Core variants (price change by a new variant) to Core.
+- **One purchase action:** `src/logic/checkout-flow.js` (`beginCheckout`) is used by every explicit buy button (pricing page, Chapter 1 debrief, Electronics preview, the offer dialog's button). `checkout_start` = server created a checkout and the browser is being handed off (once per claim; double clicks ignored). `purchase_confirmed` (`src/logic/purchase-events.js`) = verified LIVE order on `/success`, once per order ID in this browser; test-mode orders, restores, refreshes send nothing. Offer events carry `placement`, `offer_version`, `price`, `currency`, `eligibility` (`src/logic/offer-context.js`); `traffic_type=internal` marks `?stats=off`/automated browsers. Measurement guide: `docs/analytics/first-sale-funnel.md`.
+- **Debrief** (`src/ui/intro-complete.js`, `src/logic/offer-moment.js`): result → one observation from recorded quarters → next-challenge offer (buy + "Replay Chapter 1 free") → full debrief → navigation. Never claim a cause the history can't show; Chapter 2 copy is derived from `CHAPTERS`/scenario data (tests pin it).
+- **Demos (lazy chunks):** `src/ui/electronics-demo.js` (+ `src/logic/supplier-demo.js`, uses `GameEngine.estimateTurn` only, never initialises the engine or writes storage) and `src/ui/sample-report.js` (+ `src/data/sample-report.json` from `scripts/make-sample-report.mjs`; regenerate with `npm run make:sample-report` after engine changes — a test pins it). Report text builders live in `src/logic/report-content.js` (shared with the PDF).
+- **QA note:** headless/automation sets `navigator.webdriver`, which the app treats as internal traffic; patch it to false in tests that must see `eligibility=eligible`. A hidden browser pane never fires IntersectionObserver — use a visible Chrome.
 
 ## Saves & cloud saves (since 2026-10-22 — deployed)
 - **Runs, not slots.** Each campaign is a run; starting a new one never replaces another. Endless/weekly are never saved (unchanged policy).
@@ -262,7 +269,7 @@ Definitions live in `src/data/cscp-definitions.js`, keyed by chapter ID.
 The game has **10 chapters total**. Apex/vanilla packaging since 2026-10-19 (see "Packaging & Entitlements"). Always write:
 - "up to 10 chapters" when describing the game generically
 - "Chapter 1 free" / "FMCG Chapter 1 free" for the free introduction — never "all 10 chapters free" or "completely free"
-- "Core Game Pass — $19.99 one-time" (no subscription) for the paid package; list its contents explicitly and say content released later isn't automatically included; mention that tax is calculated at checkout where it applies
+- "Core Game Pass — $7.99 one-time" (price text comes from `OFFERS.core` in `src/data/packages.js`; no subscription) for the paid package; list its contents explicitly and say content released later isn't automatically included; mention that tax is calculated at checkout where it applies
 - Never mention the Challenge Membership in public copy while `CHALLENGE_MEMBERSHIP_ENABLED` is false; no classroom/team plans, discounts, crossed-out prices, countdowns, scarcity or testimonials
 - Fork copy (play.supplychaindisaster.com) keeps its own model: "Chapters 1–3 free", Starter $19.99, Full Access $49.99
 - "40 quarterly turns" for the full game

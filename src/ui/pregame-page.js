@@ -241,6 +241,12 @@ export class PregamePage {
                 <summary>${t('preview.case.h')}</summary>
                 <p>${esc(caseStudy)}</p>
             </details>` : ''}
+            ${p.id === 'electronics' && !canStart ? `
+            <details class="pg-details" data-section="decision_demo" id="pg-demo">
+                <summary>${t('preview.demo.summary')}</summary>
+                <p class="pg-muted">${t('preview.demo.note')}</p>
+                <div id="pg-demo-host"></div>
+            </details>` : ''}
             ${sample ? `
             <details class="pg-details" data-section="sample_briefing">
                 <summary>${t('preview.sample.summary')}</summary>
@@ -329,7 +335,8 @@ export class PregamePage {
                     <ul class="pg-list">${[1, 2, 3, 4, 5].map(i => `<li>${t(`access.paid.l${i}`, { n: CORE_CATALOG.chapters.length })}</li>`).join('')}</ul>
                     ${Entitlements.ownsCore()
                         ? `<p class="pg-owned">✓ ${t('access.paid.owned')}</p>`
-                        : `<button type="button" class="pg-btn pg-btn--secondary" data-action="paid">${t('access.paid.cta')}</button>`}
+                        : `<div class="pg-btn-row"><button type="button" class="pg-btn pg-btn--secondary" data-action="paid">${t('access.paid.cta')}</button>
+                           <button type="button" class="pg-btn pg-btn--ghost" data-action="sample-report">${t('access.paid.sample')}</button></div>`}
                     <p class="pg-muted">${t('access.paid.note')}</p>
                 </div>
             </div>
@@ -359,7 +366,29 @@ export class PregamePage {
         if (p) track('mission_preview_open', { industry_id: p.id, section: 'summary' }, `summary:${p.id}`);
         el.querySelectorAll('details[data-section]').forEach(d => d.addEventListener('toggle', () => {
             if (d.open) track('mission_preview_open', { industry_id: p.id, section: d.dataset.section }, `${d.dataset.section}:${p.id}`);
+            if (d.open && d.dataset.section === 'decision_demo') this._mountDemo(d.querySelector('#pg-demo-host'));
         }));
+    }
+
+    /** The Electronics decision preview loads only when someone opens it. It never starts, saves or counts a run. */
+    async _mountDemo(host) {
+        if (!host || host.dataset.ready) return;
+        host.dataset.ready = '1';
+        host.textContent = '…';
+        try {
+            const { mountElectronicsDemo } = await import('./electronics-demo.js');
+            host.textContent = '';
+            mountElectronicsDemo(host, {
+                onDetails: () => this._openPaid('industry_preview', { industry_id: 'electronics' }),
+                onFree: () => {
+                    const input = this.page.querySelector('input[name="pg-industry"][value="fmcg"]');
+                    if (input) { input.checked = true; this._select('fmcg'); this.page.querySelector('#pg-preview')?.scrollIntoView({ block: 'start', behavior: this._motion() }); }
+                },
+            });
+        } catch {
+            host.textContent = '';
+            delete host.dataset.ready;
+        }
     }
 
     /** Cloud saves section: explains device-only vs verified cloud saves. */
@@ -438,6 +467,7 @@ export class PregamePage {
             }
             else if (action === 'leaderboard') document.dispatchEvent(new CustomEvent('scd:show-leaderboard'));
             else if (action === 'paid') this._openPaid('pregame_access');
+            else if (action === 'sample-report') import('./sample-report.js').then(m => m.openSampleReport({ returnFocus: el }));
             else if (action === 'jump') {
                 const idx = parseInt(page.querySelector('#pg-jump-select').value, 10);
                 if (this._jumpLocked(CHAPTERS[idx].number)) this._openPaid('pregame_chapter_jump');
@@ -472,7 +502,7 @@ export class PregamePage {
     _start(industryId, chapterIndex, mode, source) {
         if (!industryId) { this._focusPicker(); return; }
         const allowed = mode === 'endless' ? Entitlements.has(FEATURE.ENDLESS) : Entitlements.canPlay(industryId, chapterIndex + 1);
-        if (!allowed) { this._openPaid(`pregame_${source}`); return; }
+        if (!allowed) { this._openPaid(`pregame_${source}`, { industry_id: industryId, chapter: chapterIndex + 1 }); return; }
         const runs = RS.visibleRuns(CS.ownerTag()).filter(r => r.status !== 'completed').length;
         track('start_click', { industry_id: industryId, mode, start_chapter: chapterIndex + 1, has_save: runs > 0, source });
         // A new campaign is a new run — existing runs are never replaced
@@ -525,7 +555,7 @@ export class PregamePage {
         return Boolean(this.selectedId) && !Entitlements.canPlay(this.selectedId, n);
     }
 
-    _openPaid(source) {
-        document.dispatchEvent(new CustomEvent('scd:open-paywall', { detail: { source } }));
+    _openPaid(source, params = {}) {
+        document.dispatchEvent(new CustomEvent('scd:open-paywall', { detail: { source, params } }));
     }
 }

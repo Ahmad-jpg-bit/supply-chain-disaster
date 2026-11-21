@@ -1210,3 +1210,22 @@ a.mission-btn:hover {
   color: #fff;
   white-space: nowrap;
 }
+
+/* Inline status under the pricing page's buy button */
+.pricing-buy-msg {
+  margin: 0.6rem 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.08);
+}
+.pricing-buy-msg[hidden] { display: none; }
+.pricing-buy-btn[aria-disabled="true"] { opacity: 0.7; cursor: progress; }
+
+/* Text-style button used for secondary offer actions (looks like the adjacent links) */
+.pricing-link-btn {
+  padding: 2px; font: inherit; color: var(--primary-text, #2563eb);
+  background: none; border: 0; text-decoration: underline; cursor: pointer;
+}
+.pricing-link-btn:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 3px; }

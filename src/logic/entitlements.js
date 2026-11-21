@@ -85,13 +85,15 @@ export const Entitlements = {
      * Ask the server for a checkout for an allowlisted offer key.
      * @returns {{ url } | { error }}
      */
-    async startCheckout(offer = 'core', returnPath = '/play') {
+    async startCheckout(offer = 'core', returnPath = '/play', meta = {}) {
         try {
             const res = await post('/api/create-checkout', { offer, returnPath });
             const body = await res.json().catch(() => ({}));
             if (!res.ok) return { error: body.error || 'unavailable' };
-            write(CLAIM_KEY, { claimId: body.claimId, offer, startedAt: Date.now(), returnPath });
-            return { url: body.url };
+            // `meta` (placement, offer version, eligibility) stays in this browser so the verified
+            // purchase can be attributed to where the checkout started. Never personal data.
+            write(CLAIM_KEY, { claimId: body.claimId, offer, startedAt: Date.now(), returnPath, ...meta });
+            return { url: body.url, claimId: body.claimId };
         } catch {
             return { error: 'network' };
         }

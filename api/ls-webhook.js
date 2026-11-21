@@ -2,7 +2,7 @@ import { Resend } from 'resend';
 import { billingConfig } from '../lib/billing/config.js';
 import { defaultStore } from '../lib/billing/store.js';
 import { handleWebhook } from '../lib/billing/service.js';
-import { PACKAGE } from '../src/data/packages.js';
+import { PACKAGE, formatPriceCents } from '../src/data/packages.js';
 
 /*
  * Lemon Squeezy webhook. Signature verification (timing-safe HMAC-SHA256 of
@@ -156,11 +156,12 @@ function orderIdBlock(orderId) {
     </table>`;
 }
 
-function buildCoreEmail(appUrl, orderId) {
+function buildCoreEmail(appUrl, orderId, amountText = '') {
   return emailHtml({
     eyebrow:    'Purchase Confirmed',
     heading:    'Your Core Game Pass is active.',
-    subheading: 'One-time $19.99 purchase &mdash; no subscription and no recurring charge.',
+    // The amount comes from the verified order itself (a buyer who paid an earlier price sees what they paid)
+    subheading: `One-time ${amountText ? `${amountText} ` : ''}purchase &mdash; no subscription and no recurring charge.`,
     bodyHtml: `
       <p style="margin:0 0 24px;">The Core Game Pass unlocks the full campaigns for all three industries in the browser where you bought it. Open the game to continue where you left off.</p>
       ${orderIdBlock(orderId)}
@@ -207,7 +208,7 @@ export default async function handler(req, res) {
         from:    'Supply Chain Disaster <hello@supplychaindisaster.com>',
         to:      paid.email,
         subject: 'Your Core Game Pass is active — Supply Chain Disaster',
-        html:    buildCoreEmail(cfg.appUrl, paid.orderId),
+        html:    buildCoreEmail(cfg.appUrl, paid.orderId, Number.isInteger(paid.subtotalCents) && paid.currency ? `${formatPriceCents(paid.subtotalCents, paid.currency)} ${paid.currency}` : ''),
       });
     } catch (err) {
       // Access is already granted; never fail the webhook over email

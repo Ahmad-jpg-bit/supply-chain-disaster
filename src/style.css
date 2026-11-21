@@ -2766,6 +2766,18 @@ input[type="number"] {
   line-height: 1.5;
 }
 
+/* Restore sits behind a disclosure so it never competes with the buy action */
+.paywall-restore-details > summary {
+  cursor: pointer;
+  list-style: none;
+  margin-bottom: 0;
+}
+.paywall-restore-details > summary::-webkit-details-marker { display: none; }
+.paywall-restore-details > summary::before { content: '▸ '; }
+.paywall-restore-details[open] > summary::before { content: '▾ '; }
+.paywall-restore-details[open] > summary { margin-bottom: 6px; }
+.paywall-restore-details > summary:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; border-radius: 4px; }
+
 .paywall-restore-box-btn {
   margin-left: auto;
   flex-shrink: 0;
@@ -6653,7 +6665,46 @@ body.play-bg::after {
 .ic-debrief p, .ic-next p { margin: 0 0 6px; line-height: 1.55; color: var(--text-secondary); }
 .ic-fine { font-size: 12px; }
 .ic-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.ic-actions button { flex: 1 1 auto; }
+.ic-actions button { flex: 1 1 auto; min-height: 44px; }
+
+/* One observation from the player's own run, then the next challenge directly under it */
+.ic-observation {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--primary-color);
+  border-radius: 0 10px 10px 0;
+  background: rgba(108, 99, 255, 0.07);
+}
+.ic-observation h3 { margin: 0 0 4px; font-size: 0.95rem; color: var(--text-main); }
+.ic-observation p { margin: 0 0 4px; line-height: 1.55; color: var(--text-main); }
+.ic-observation .ic-learn { color: var(--text-secondary); font-size: 0.92rem; }
+.ic-offer {
+  margin: 0 0 20px;
+  padding: 16px;
+  border: 1px solid rgba(108, 99, 255, 0.4);
+  border-radius: 12px;
+  background: rgba(108, 99, 255, 0.05);
+}
+.ic-offer-kicker { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary-color); }
+.ic-offer-title { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.3; color: var(--text-main); }
+.ic-offer-lead, .ic-offer-chapter, .ic-offer-mechanic { margin: 0 0 8px; line-height: 1.55; color: var(--text-secondary); }
+.ic-offer-chapter strong { color: var(--text-main); }
+.ic-offer .ic-actions { margin: 12px 0 8px; }
+.ic-msg { margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; font-size: 13px; color: var(--danger-color, #ef4444); background: rgba(239, 68, 68, 0.08); }
+.ic-msg[hidden] { display: none; }
+.ic-links, .ic-nav { margin: 6px 0 0; font-size: 13px; color: var(--text-secondary); }
+.ic-nav { margin-top: 4px; }
+.ic-link {
+  padding: 4px 2px;
+  font: inherit;
+  color: var(--primary-color);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ic-link:hover { text-decoration-thickness: 2px; }
+.ic-link:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 3px; }
 @media (max-width: 480px) {
   .ic-card { padding: 20px 16px; }
   .ic-actions { flex-direction: column; }

@@ -14,8 +14,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
 
-  <title>Pricing — Supply Chain Disaster: free intro, Core Game Pass $19.99 one-time</title>
-  <meta name="description" content="Play FMCG Chapter 1 free — a complete scenario with results and a debrief, no account or card. The Core Game Pass is a one-time $19.99 purchase: all 10 chapters of all 3 industry campaigns, Endless Survival, the weekly challenge, the Advanced Report PDF and the certificate." />
+  <title>Pricing — Supply Chain Disaster: free intro, Core Game Pass $7.99 one-time</title>
+  <meta name="description" content="Play FMCG Chapter 1 free — a complete scenario with results and a debrief, no account or card. The Core Game Pass is a one-time $7.99 purchase: all 10 chapters of all 3 industry campaigns, Endless Survival, the weekly challenge, the Advanced Report PDF and the certificate." />
   <link rel="canonical" href="https://www.supplychaindisaster.com/pricing" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Ahmad Faruqi" />
@@ -23,8 +23,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.supplychaindisaster.com/pricing" />
-  <meta property="og:title" content="Pricing — Supply Chain Disaster: free intro, Core Game Pass $19.99 one-time" />
-  <meta property="og:description" content="FMCG Chapter 1 free. Core Game Pass $19.99 one-time — all 3 industry campaigns (10 chapters each), Endless Survival, weekly challenge, Advanced Report PDF and certificate. No subscription." />
+  <meta property="og:title" content="Pricing — Supply Chain Disaster: free intro, Core Game Pass $7.99 one-time" />
+  <meta property="og:description" content="FMCG Chapter 1 free. Core Game Pass $7.99 one-time — all 3 industry campaigns (10 chapters each), Endless Survival, weekly challenge, Advanced Report PDF and certificate. No subscription." />
   <meta property="og:image" content="https://www.supplychaindisaster.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -33,8 +33,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pricing — Supply Chain Disaster: free intro, Core Game Pass $19.99 one-time" />
-  <meta name="twitter:description" content="FMCG Chapter 1 free. Core Game Pass $19.99 one-time — all 3 industry campaigns (10 chapters each), Endless Survival, weekly challenge, Advanced Report PDF and certificate. No subscription." />
+  <meta name="twitter:title" content="Pricing — Supply Chain Disaster: free intro, Core Game Pass $7.99 one-time" />
+  <meta name="twitter:description" content="FMCG Chapter 1 free. Core Game Pass $7.99 one-time — all 3 industry campaigns (10 chapters each), Endless Survival, weekly challenge, Advanced Report PDF and certificate. No subscription." />
   <meta name="twitter:image" content="https://www.supplychaindisaster.com/og-image.png" />
 
   <!-- JSON-LD: Organization -->
@@ -89,7 +89,7 @@
     "category": "Educational Simulation Game",
     "offers": {
       "@type": "Offer",
-      "price": "19.99",
+      "price": "7.99",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
       "url": "https://www.supplychaindisaster.com/pricing",
@@ -127,7 +127,7 @@
         "name": "Is this a subscription?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. The Core Game Pass is a one-time $19.99 purchase with no recurring charge."
+          "text": "No. The Core Game Pass is a one-time $7.99 purchase with no recurring charge."
         }
       },
       {
@@ -135,7 +135,7 @@
         "name": "Is tax included in the price?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Checkout is handled by Lemon Squeezy, our merchant of record. Where sales tax or VAT applies, it is calculated at checkout from your location and shown before you pay, so your total can differ from the $19.99 listed price."
+          "text": "Checkout is handled by Lemon Squeezy, our merchant of record. Where sales tax or VAT applies, it is calculated at checkout from your location and shown before you pay, so your total can differ from the $7.99 listed price."
         }
       },
       {
@@ -185,7 +185,7 @@
 
       <section class="hero-section">
         <h1>Try it free. Pay once for the full game.</h1>
-        <p class="hero-subtitle">Play Chapter 1 of the FMCG campaign free — a complete scenario with results and a debrief. The <strong>Core Game Pass — $19.99 one-time</strong> unlocks all three industry campaigns and every mode. No subscription.</p>
+        <p class="hero-subtitle">Play Chapter 1 of the FMCG campaign free — a complete scenario with results and a debrief. The <strong>Core Game Pass — $7.99 one-time</strong> unlocks all three industry campaigns and every mode. No subscription.</p>
       </section>
 
       <!-- Product cards -->
@@ -227,7 +227,7 @@
           <div class="pricing-card-header">
             <h3 class="pricing-card-name">Core Game Pass</h3>
             <div class="pricing-card-price">
-              <span class="pricing-price-amount">$19.99</span>
+              <span class="pricing-price-amount">$7.99</span>
               <span class="pricing-price-period">one-time</span>
             </div>
           </div>
@@ -257,9 +257,12 @@
               <span>Certificate of Completion</span>
             </li>
           </ul>
-          <a href="/play?upgrade=1" class="pricing-buy-btn pricing-buy-btn--featured" style="text-decoration:none; text-align:center;">
-            Get the Core Game Pass — $19.99
+          <!-- With JavaScript this button opens the secure checkout directly (src/pricing.js); without it, the link opens the offer in the game. -->
+          <a href="/play?upgrade=1" class="pricing-buy-btn pricing-buy-btn--featured" data-buy-core style="text-decoration:none; text-align:center;">
+            Get the Core Game Pass — $7.99
           </a>
+          <p class="pricing-buy-msg" data-buy-msg role="status" aria-live="polite" hidden></p>
+          <p style="margin-top: 0.5rem; font-size: 0.85rem; text-align: center;"><button type="button" class="pricing-link-btn" data-sample-report>See a sample report</button> · <a href="/play?upgrade=1&amp;restore=1">Restore a purchase</a> <span style="color: var(--text-muted);">(bought it before, or on another device)</span></p>
           <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.75rem;">Covers the campaigns and modes listed here; content released later isn't automatically included. Sales tax or VAT, where it applies, is calculated at checkout by Lemon Squeezy, our merchant of record.</p>
         </div>
 
@@ -268,8 +271,8 @@
       <!-- Guarantee badge -->
       <article class="content-card" style="text-align:center;">
         <p style="font-size: 1.5rem; margin-bottom: 0.5rem;">🛡️</p>
-        <h2 style="margin-bottom: 0.5rem;">7-Day Money-Back Guarantee</h2>
-        <p style="color: var(--text-muted);">If you experience a technical issue we can't resolve within 48 hours, we'll refund you in full — no questions asked. See our <a href="/refund" style="color: var(--primary-color);">full Refund Policy</a>.</p>
+        <h2 style="margin-bottom: 0.5rem;">7-day technical-issue refund</h2>
+        <p style="color: var(--text-muted);">If a technical issue stops the game from working and we can't resolve it within 48 hours, we'll refund you in full. Duplicate and unauthorised charges are covered too; the exact conditions are in our <a href="/refund" style="color: var(--primary-color);">full Refund Policy</a>.</p>
       </article>
 
       <!-- FAQ -->
@@ -288,12 +291,12 @@
 
         <div class="faq-item">
           <h3>Is this a subscription?</h3>
-          <p>No. The Core Game Pass is a one-time $19.99 purchase with no recurring charge.</p>
+          <p>No. The Core Game Pass is a one-time $7.99 purchase with no recurring charge.</p>
         </div>
 
         <div class="faq-item">
           <h3>Is tax included in the price?</h3>
-          <p>Checkout is handled by Lemon Squeezy, our merchant of record. Where sales tax or VAT applies, it is calculated at checkout from your location and shown before you pay, so your total can differ from the $19.99 listed price.</p>
+          <p>Checkout is handled by Lemon Squeezy, our merchant of record. Where sales tax or VAT applies, it is calculated at checkout from your location and shown before you pay, so your total can differ from the $7.99 listed price.</p>
         </div>
 
         <div class="faq-item">

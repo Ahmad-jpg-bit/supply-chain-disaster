@@ -69,7 +69,7 @@ export const TRANSFER_QUESTION = {
  * delays in-transit orders at the end of the crisis quarter, after that
  * quarter's deliveries were received).
  */
-function arrivalQuarter(order, turns) {
+export function arrivalQuarter(order, turns) {
     let due = order.arrivesOnTurn;
     for (const t of turns) {
         if (t.turn >= order.turn && t.turn < due && t.crisis?.effects?.transitDelay) due += t.crisis.effects.transitDelay;

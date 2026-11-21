@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { parse } from 'node-html-parser';
+import { CORE_PRICE_TEXT } from '../src/data/offer-copy.js';
 
 const read = (f) => readFileSync(f, 'utf8');
 const articles = readdirSync('.').filter(f => f.endsWith('.html') && /class="article-header"/.test(read(f)));
@@ -94,7 +95,7 @@ test('stochastic example: Python unit tests pass (skipped when Python is unavail
 test('corrected claims stay corrected', () => {
     const game = text(read('supply-chain-management-game.html'));
     assert.ok(!/Ch\. 1.{0,3}3|Chapters 1.{0,3}3 free|~10%|~70%|half-semester|AI-assisted demand sensing/.test(game));
-    assert.ok(/FMCG Chapter 1 free/.test(game) && /\$19\.99/.test(game));
+    assert.ok(/FMCG Chapter 1 free/.test(game) && game.includes(CORE_PRICE_TEXT));
     const pillars = text(read('scm-fundamentals-5-pillars.html'));
     for (const w of ['Orchestrate', 'Transform', 'Fulfill', 'SCOR Digital Standard', 'explanatory']) assert.ok(pillars.includes(w), w);
     const bayes = text(read('bayesian-inference-beats-traditional.html'));
