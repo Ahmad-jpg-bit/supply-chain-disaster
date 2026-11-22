@@ -957,7 +957,7 @@ body.scd-playing .story-sheet-btns { flex-wrap: wrap; }
 .pw-timing-in { color: var(--pw-text); margin-bottom: 4px; }
 .pw-timing-in[hidden] { display: none; }
 .pw-timing-out strong { font-variant-numeric: tabular-nums; }
-.pw-timing-out span { color: var(--pw-muted); }
+.pw-timing-out span { display: block; margin-top: 2px; color: var(--pw-muted); }
 .pw-replay-tag { margin: 0 0 8px; font-size: 0.8125rem; font-weight: 600; color: var(--pw-accent); }
 .tsc-timing {
   margin: 4px 0 8px;
