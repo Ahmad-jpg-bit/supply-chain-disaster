@@ -944,6 +944,32 @@ body.scd-playing .story-sheet-btns { flex-wrap: wrap; }
 .pw-flowfig-note { font-size: 0.75rem; color: var(--pw-muted); }
 .pw-flowfig-arrow { align-self: center; color: var(--pw-accent); font-weight: 700; }
 
+/* Delivery timing beside the order quantity (Guided FMCG Chapter 1) */
+.pw-timing {
+  margin: 8px 0 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid var(--pw-accent);
+  background: var(--pw-panel-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.pw-timing p { margin: 0; }
+.pw-timing-in { color: var(--pw-text); margin-bottom: 4px; }
+.pw-timing-in[hidden] { display: none; }
+.pw-timing-out strong { font-variant-numeric: tabular-nums; }
+.pw-timing-out span { display: block; margin-top: 2px; color: var(--pw-muted); }
+.pw-replay-tag { margin: 0 0 8px; font-size: 0.8125rem; font-weight: 600; color: var(--pw-accent); }
+.tsc-timing {
+  margin: 4px 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid var(--pw-accent);
+  background: var(--pw-panel-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
 .pw-opening {
   padding: 12px 14px;
   border-radius: var(--pw-radius);

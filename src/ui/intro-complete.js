@@ -34,6 +34,9 @@ export class IntroComplete {
      * @param {Object}  o.stats         — { cash, profit, missedSales, score, maxScore, mastered, quarters }
      * @param {Object|null} o.diagnosis — { headline, detail } from the chapter's play
      * @param {Object}  [o.params]      — analytics params (industry_id, chapter)
+     * @param {Object}  [o.comparison]  — { baseAttempt, attempt, rows } when this run is a same-conditions replay
+     * @param {Function} [o.onReplaySame] — present only when the finished run can be replayed under the same conditions
+     * @param {string}  [o.replayPurpose] — one-line purpose shown with that action
      * @param {Function} o.onContinue, o.onDetails, o.onRestore, o.onReplay, o.onMenu
      */
     show(o) {
@@ -60,6 +63,16 @@ export class IntroComplete {
                     <div><dt>Units short</dt><dd>${(s.missedSales || 0).toLocaleString()}</dd></div>
                     <div><dt>Concepts practised</dt><dd>${s.score} / ${s.maxScore} points from event responses</dd></div>
                 </dl>
+                ${o.comparison ? `
+                <section class="ic-compare" aria-labelledby="ic-compare-title">
+                    <h3 id="ic-compare-title">Attempt ${o.comparison.baseAttempt} vs attempt ${o.comparison.attempt} — same conditions</h3>
+                    <table>
+                        <caption class="pw-visually-hidden">Outcome of attempt ${o.comparison.baseAttempt} and attempt ${o.comparison.attempt}, and the difference</caption>
+                        <thead><tr><th scope="col"><span class="pw-visually-hidden">Measure</span></th><th scope="col">Attempt ${o.comparison.baseAttempt}</th><th scope="col">Attempt ${o.comparison.attempt} (this one)</th><th scope="col">Change</th></tr></thead>
+                        <tbody>${o.comparison.rows.map(r => `<tr data-tone="${r.tone}"><th scope="row">${esc(r.label)}${r.note ? `<small>${esc(r.note)}</small>` : ''}</th><td>${esc(r.before)}</td><td>${esc(r.after)}</td><td>${esc(r.change)}</td></tr>`).join('')}</tbody>
+                    </table>
+                    <p class="ic-compare-note">Same starting position, same events in the same order, same demand variation. Only your decisions differed; a result can improve one measure and cost another.</p>
+                </section>` : ''}
                 <div class="ic-observation" data-kind="${obs.kind}">
                     <h3>What your run shows</h3>
                     <p>${esc(obs.text)}</p>
@@ -76,6 +89,11 @@ export class IntroComplete {
                             : `<button type="button" class="btn-primary" data-ic="buy">${esc(buyLabel)}</button>`}
                         ${o.isFreeIntro ? `<button type="button" class="btn-secondary" data-ic="replay">${esc(replayLabel)}</button>` : ''}
                     </div>
+                    ${o.onReplaySame ? `
+                    <div class="ic-same">
+                        <button type="button" class="btn-secondary" data-ic="replay-same">Replay the same conditions</button>
+                        <p>${esc(o.replayPurpose)} Same start, same events, same demand variation — only your decisions change, and this result is kept.</p>
+                    </div>` : ''}
                     <p class="ic-msg" data-ic-msg role="status" aria-live="polite" hidden></p>
                     <p class="ic-offer-chapter"><strong>${esc(next.title)}</strong>${next.example ? ` — for example, in “${esc(next.example.title)}”, ${esc(next.example.gist)}.` : ''}</p>
                     ${next.mechanic ? `<p class="ic-offer-mechanic">${esc(next.mechanic)}</p>` : ''}
@@ -118,6 +136,7 @@ export class IntroComplete {
         sample?.addEventListener('click', () => { if (ready()) import('./sample-report.js').then(m => m.openSampleReport({ returnFocus: sample })); });
         el.querySelector('[data-ic="restore"]')?.addEventListener('click', () => { if (ready()) o.onRestore?.(); });
         el.querySelector('[data-ic="replay"]')?.addEventListener('click', () => { if (!ready()) return; this.hide(); o.onReplay?.(); });
+        el.querySelector('[data-ic="replay-same"]')?.addEventListener('click', () => { if (!ready()) return; this.hide(); o.onReplaySame?.(); });
         el.querySelector('[data-ic="menu"]').addEventListener('click', () => { if (!ready()) return; this.hide(); o.onMenu?.(); });
         this._release = holdModal(el, buy || el.querySelector('[data-ic="continue"]'));
         this._watchOfferView(buy, o, placement, params);

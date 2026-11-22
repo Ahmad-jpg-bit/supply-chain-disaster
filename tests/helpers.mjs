@@ -76,9 +76,10 @@ export function digest(engine) {
         cash: s.cash,
         inventory: s.inventory,
         backlog: s.backlog,
-        inTransit: s.inTransit,
+        // Order/receipt bookkeeping (added for the delivery-timing guidance) never feeds back into the rules
+        inTransit: s.inTransit.map(({ placedOnTurn, plannedArrival, orderedUnits, ...o }) => o),
         history: s.history.map(h => {
-            const { worldEchoes, ...rest } = h;
+            const { worldEchoes, receipts, demandVariance, ...rest } = h;
             return { ...rest, worldEchoes: (worldEchoes || []).map(e => e.title) };
         }),
     };

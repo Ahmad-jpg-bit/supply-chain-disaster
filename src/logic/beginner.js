@@ -98,7 +98,7 @@ export function buildChapterRecap(turns) {
         : `In Q${first.turn}, customers could only buy the ${n(first.sales + first.inventory)} units already in stock${first.backlog > 0 ? `; ${n(first.backlog)} had to wait` : ''}. `;
     const servedText = (t) => `customers wanted ${n(t.demand + (t.backlogBefore || 0))}: `
         + (t.backlog > 0 ? `${n(t.sales)} were served and ${n(t.backlog)} waited.` : `all were served and ${n(t.inventory)} units were left.`);
-    const endState = `By the end of Q${last.turn}, ${n(last.backlog)} customer orders were waiting and ${n(last.inventory)} units were in stock.`;
+    const endState = `By the end of Q${last.turn}, ${n(last.backlog)} units of customer demand were still unfilled and ${n(last.inventory)} units were in stock.`;
 
     let decision;
     let outcome;

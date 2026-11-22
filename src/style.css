@@ -6506,6 +6506,22 @@ body.play-bg::after {
   border-radius: 12px;
   background: rgba(108, 99, 255, 0.05);
 }
+/* Same-conditions replay: comparison table and the replay action */
+.ic-compare { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 10px; }
+.ic-compare h3 { margin: 0 0 8px; font-size: 0.95rem; color: var(--text-main); }
+.ic-compare table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.ic-compare th, .ic-compare td { padding: 6px 4px; text-align: right; border-top: 1px solid var(--border-color); font-variant-numeric: tabular-nums; color: var(--text-main); }
+.ic-compare thead th { border-top: 0; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.ic-compare tbody th { text-align: left; font-weight: 600; }
+.ic-compare th small { display: block; font-weight: 400; font-size: 11px; color: var(--text-secondary); }
+.ic-compare-note { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+.ic-same { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 8px; }
+.ic-same button { min-height: 44px; }
+.ic-same p { flex: 1 1 200px; margin: 0; font-size: 13px; line-height: 1.45; color: var(--text-secondary); }
+@media (max-width: 480px) {
+  .ic-compare table { font-size: 0.8rem; }
+  .ic-compare th, .ic-compare td { padding: 5px 2px; }
+}
 .ic-offer-kicker { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary-color); }
 .ic-offer-title { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.3; color: var(--text-main); }
 .ic-offer-lead, .ic-offer-chapter, .ic-offer-mechanic { margin: 0 0 8px; line-height: 1.55; color: var(--text-secondary); }

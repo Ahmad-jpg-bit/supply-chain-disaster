@@ -38,6 +38,8 @@ import { RECALL_QUESTIONS } from './data/recall-questions.js';
 import { getConceptInsight } from './logic/concept-insights.js';
 import { scenarioText, optionOutcome } from './logic/scenario-text.js';
 import { isBeginnerChapter, openingShortage, arrivesInTime, buildChapterRecap, TRANSFER_QUESTION } from './logic/beginner.js';
+import { orderOutlook, incomingNow, resultTiming } from './logic/order-timing.js';
+import { REPLAY_PURPOSE, chapterOutcome, compareOutcomes, replayStart } from './logic/replay-conditions.js';
 import { computeProjection } from './ui/planning-workbench.js';
 import { buildWorkspaceHTML, renderShipmentsHTML, renderProjectionRowsHTML, pickWarning, describeModifiers, turnGoal, turnNote, choicesSummary, flowRowsHTML, flowSummaryText, openingHTML, fmtMoney, fmtMoney2, fmtNum } from './ui/procurement-workspace.js';
 import { readGuide, writeGuide, isReturningPlayer, shouldAutoStart, currentStep, startGuide, nextGuide, skipGuide, finishGuide } from './logic/guide-state.js';
@@ -500,7 +502,8 @@ export class Dashboard {
      * @param {'story'|'endless'|'weekly'} mode
      * @param {Object|null} _statePatches — chapter-boundary state patch (legacy chapter-end saves)
      * @param {Object|null} savedGame — full v2 save (logic/save-game.js) to resume at the saved turn
-     * @param {{ runId?: string }} [opts] — resume this run (otherwise a story game starts a new run)
+     * @param {{ runId?: string, replay?: Object, kind?: string }} [opts] — resume this run (otherwise a story game starts a new run);
+     *        `replay` = replayStart() result for a same-conditions replay; `kind` = analytics label ('free_replay')
      */
     startGame(startChapterIndex = 0, mode = 'story', _statePatches = null, savedGame = null, opts = {}) {
         const resumeMeta = opts.runId ? RS.getMeta(opts.runId) : null;
@@ -520,7 +523,16 @@ export class Dashboard {
             this.engine.initEndless(this.selectedIndustryId);
         } else {
             if (!this.selectedIndustryId) return;
-            this.engine.init(this.selectedIndustryId, true, startChapterIndex);
+            // New Guided FMCG Chapter 1 runs get a conditions seed (their crisis and demand draws then depend only on
+            // the seed and the quarter), which is what lets "Replay the same conditions" reproduce them fairly.
+            // A same-conditions replay brings the earlier run's conditions; other runs and resumed saves are unchanged.
+            const fresh = !savedGame && !_statePatches;
+            const conditions = opts.replay
+                ? opts.replay.conditions
+                : (fresh && mode === 'story' && startChapterIndex === 0 && this.selectedIndustryId === 'fmcg' ? { seed: Math.floor(Math.random() * 4294967296) } : null);
+            this.engine.init(this.selectedIndustryId, true, startChapterIndex, conditions);
+            if (opts.replay) this.engine.state.replay = opts.replay.replay;
+            if (fresh) this.engine.state.runKind = opts.replay ? 'same_conditions' : (opts.kind || null);
         }
 
         // Restore financial/scenario state saved before a checkout redirect
@@ -619,12 +631,20 @@ export class Dashboard {
             mode,
             start_chapter: startChapterNumber,
             resumed:       Boolean(_statePatches || savedGame),
+            run_kind:      this._runKind(),
         });
         const isFreeContent = mode === 'story' && Entitlements.isFreeIntro(this.engine.state.industry?.id, startChapterNumber);
         if (!isFreeContent) {
             track('paid_campaign_open', { industry_id: this.engine.state.industry?.id, mode, start_chapter: startChapterNumber, grandfathered: Boolean(this.engine.state.grandfathered) });
         }
     }
+
+    /**
+     * Analytics label separating first-time runs from repeats: 'new' (started from the start page),
+     * 'free_replay' ("Replay Chapter 1 free") or 'same_conditions' ("Replay the same conditions").
+     * Stored in the run's save, so a resumed replay keeps its label.
+     */
+    _runKind() { return this.engine.state.runKind || 'new'; }
 
     /* ── Saving ──────────────────────────────────────────────────────────── */
 
@@ -657,7 +677,7 @@ export class Dashboard {
             });
             this.runId = meta?.runId || null;
             this._tabRev = meta ? 0 : undefined;
-            if (meta) track('run_started', { run_id: meta.runId, industry_id: s.industry.id, mode: 'story', start_chapter: (s.chapterIndex ?? 0) + 1, cloud: meta.cloud ? 'verified' : 'device' });
+            if (meta) track('run_started', { run_id: meta.runId, industry_id: s.industry.id, mode: 'story', start_chapter: (s.chapterIndex ?? 0) + 1, cloud: meta.cloud ? 'verified' : 'device', run_kind: this._runKind() });
         }
         s.packagingVersion = PACKAGING_VERSION;
         s.grandfathered = Boolean(this._runGrant());   // kept in saves for compatibility; never read for access
@@ -768,7 +788,7 @@ export class Dashboard {
         if (!RS.markOnce(this.runId, key)) return;
         const s = this.engine.state;
         const session = CS.getSession();
-        track(name, { run_id: this.runId, industry_id: s.industry?.id, mode: 'story', cloud: session.signedIn ? 'verified' : 'device', access: Entitlements.ownsCore() ? 'core' : (this._runGrant() ? 'pre_packaging' : 'free'), ...params });
+        track(name, { run_id: this.runId, industry_id: s.industry?.id, mode: 'story', cloud: session.signedIn ? 'verified' : 'device', access: Entitlements.ownsCore() ? 'core' : (this._runGrant() ? 'pre_packaging' : 'free'), run_kind: this._runKind(), ...params });
     }
 
     /* ── Guided start (logic/guide-state.js, ui/guide-coach.js) ─────────── */
@@ -2145,10 +2165,21 @@ export class Dashboard {
 
         // Turn brief, quantity hint and readable selections (all from the same estimate)
         const earliest = this._earliestArrival(choices);
-        setEl('pw-brief-goal', turnGoal({ state: s, est, rows, earliest }));
+        setEl('pw-brief-goal', turnGoal({ state: s, est, rows, earliest, units: Boolean(document.getElementById('pw-timing')) }));
         setEl('pw-brief-note', turnNote({ state: s, est, earliest }));
         setEl('pw-qty-hint', `Customers are expected to want about ${fmtNum(est.expectedDemand)} units a quarter at your current price${s.backlog > 0 ? `, plus ${fmtNum(s.backlog)} still waiting` : ''}.`);
         setEl('pw-choices-text', choicesSummary(est, choices.safetyStockTarget));
+
+        // Guided FMCG Chapter 1: this order's expected arrival beside the quantity, and what an earlier order means now
+        if (document.getElementById('pw-timing')) {
+            const out = orderOutlook(est, s);
+            const inc = incomingNow(s);
+            const put = (id, text) => { const el = document.getElementById(id); if (el && el.textContent !== text) el.textContent = text; };
+            put('pw-timing-head', out.headline);
+            put('pw-timing-detail', out.detail);
+            const incEl = document.getElementById('pw-timing-in');
+            if (incEl) { incEl.hidden = !inc; if (inc && incEl.textContent !== inc.text) incEl.textContent = inc.text; incEl.dataset.kind = inc?.kind || ''; }
+        }
         this._guideCtx = { state: s, est, rows, earliest };
         this._refreshGuideText();
 
@@ -2360,7 +2391,7 @@ export class Dashboard {
         }
         if (!this._firstTurnTracked) {
             this._firstTurnTracked = true;
-            track('first_turn_complete', { industry_id: this.engine.state.industry?.id, mode: this._gameMode, chapter: chapterOfTurn, guide: this._guideRun || 'none' });
+            track('first_turn_complete', { industry_id: this.engine.state.industry?.id, mode: this._gameMode, chapter: chapterOfTurn, guide: this._guideRun || 'none', run_kind: this._runKind() });
         }
 
         // Surface any micro-crisis that fired this turn into the live ticker
@@ -2406,6 +2437,8 @@ export class Dashboard {
             _storyEffects: storyEffects,
             _reflection: this._reflection || null,
             _firstQuarter: this.engine.state.history.length === 1,
+            // Guided FMCG Chapter 1: one recorded-facts line about this quarter's order and deliveries
+            _timing: isBeginnerChapter(this.engine.state, this._gameMode) ? resultTiming(result, chapter?.turnsRange?.[1]) : null,
         };
 
         // Crisis response record + human vignette for the summary card
@@ -2687,13 +2720,28 @@ export class Dashboard {
         const s = this.engine.state;
         const turns = s.history.filter(h => h.chapter === chapter.number);
         const isFreeIntro = Entitlements.isFreeIntro(s.industry?.id, chapter.number);
-        if (isFreeIntro) track('free_scenario_complete', { industry_id: s.industry?.id, chapter: chapter.number });
+        if (isFreeIntro) track('free_scenario_complete', { industry_id: s.industry?.id, chapter: chapter.number, run_kind: this._runKind() });
         const screen = this._introComplete || (this._introComplete = new IntroComplete());
         const afterAccess = () => {
             this._onAccessChanged();
             if (this._canContinueTo(nextChapter.number)) { screen.hide(); proceed(); }
         };
+        // Guided FMCG Chapter 1: compare with the earlier attempt (when this run is a same-conditions replay) and
+        // offer a replay under the same conditions (only runs that were started with a conditions seed can)
+        const guided = isFreeIntro && isBeginnerChapter(s, this._gameMode);
+        const again = guided ? replayStart(this.engine, chapter) : null;
+        const outcome = guided ? chapterOutcome(turns) : null;
+        const comparison = guided && s.replay?.baseline?.outcome && outcome
+            ? { baseAttempt: s.replay.baseline.attempt, attempt: s.replay.attempt, rows: compareOutcomes(s.replay.baseline.outcome, outcome) }
+            : null;
         screen.show({
+            comparison,
+            replayPurpose: REPLAY_PURPOSE,
+            onReplaySame: again ? () => {
+                track('replay_same_conditions_start', { industry_id: s.industry?.id, chapter: chapter.number, attempt: again.replay.attempt });
+                this.selectedIndustryId = FREE_INTRO.industryId;
+                this.startGame(FREE_INTRO.chapterNumber - 1, 'story', null, null, { replay: again });
+            } : null,
             isFreeIntro,
             chapter,
             nextChapter,
@@ -2717,7 +2765,7 @@ export class Dashboard {
             onRestore: () => this.paywall.show(afterAccess, null, { source: 'intro_complete', openRestore: true, prelaunch: Boolean(this._runGrant()), params: { industry_id: s.industry?.id, chapter: chapter.number } }),
             onReplay: () => {
                 this.selectedIndustryId = FREE_INTRO.industryId;
-                this.startGame(FREE_INTRO.chapterNumber - 1, 'story');
+                this.startGame(FREE_INTRO.chapterNumber - 1, 'story', null, null, { kind: 'free_replay' });
             },
             onMenu: () => { window.location.href = '/play'; },
         });
@@ -2887,7 +2935,7 @@ export class Dashboard {
         const fmtM = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
 
         set('cash-sub', s.cash < 0 ? 'Below zero' : s.cash < 80000 ? 'Low-cash alert level' : 'Available now');
-        set('inventory-sub', s.backlog > 0 ? `${fmtN(s.backlog)} customer orders still waiting` : 'Units customers can buy now');
+        set('inventory-sub', s.backlog > 0 ? `${fmtN(s.backlog)} ${isBeginnerChapter(s, this._gameMode) ? 'units of customer demand unfilled' : 'customer orders still waiting'}` : 'Units customers can buy now');
 
         // In-transit breakdown by arrival quarter
         const byTurn = new Map();

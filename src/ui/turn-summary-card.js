@@ -181,6 +181,7 @@ export class TurnSummaryCard {
                 <h3 class="tsc-h" id="tsc-h-what">What happened</h3>
                 <p class="tsc-lead">${story.happened}</p>
                 <p class="tsc-lead">${story.money}</p>
+                ${story.timing ? `<p class="tsc-timing"><strong>Orders and deliveries:</strong> ${story.timing}</p>` : ''}
                 ${story.reflection ? `<p class="tsc-reflection"><strong>Your quick check:</strong> ${story.reflection}</p>` : ''}
                 <table class="tsc-ba">
                     <caption class="pw-visually-hidden">Before and after this quarter</caption>

@@ -40,8 +40,10 @@ export function buildTurnStory(r) {
     const wanted = r.demand + (r.backlogBefore || 0);
     const waitingNote = r.backlogBefore > 0 ? ` (including ${n(r.backlogBefore)} still waiting from last quarter)` : '';
 
+    // Guided FMCG Chapter 1 (order-timing line present) counts waiting demand in units, which is what the engine counts
+    const timed = Boolean(r._timing);
     const happened = r.backlog > 0
-        ? `Customers wanted ${n(wanted)} units${waitingNote}. You had ${n(available)} to sell, so ${n(r.sales)} were served and ${n(r.backlog)} orders are still waiting.`
+        ? `Customers wanted ${n(wanted)} units${waitingNote}. You had ${n(available)} to sell, so ${n(r.sales)} were served and ${n(r.backlog)} ${timed ? 'units are still unfilled' : 'orders are still waiting'}.`
         : `Customers wanted ${n(wanted)} units${waitingNote} and you had ${n(available)} to sell, so every order was served. ${n(r.inventory)} units are left in stock.`;
     // The game's quarterly result counts every cost paid this quarter, including the whole new order
     let moneyLine = `Sales brought in ${money(r.revenue)} and this quarter's costs, including the new order, came to ${money(r.totalCost)}: `
@@ -65,7 +67,7 @@ export function buildTurnStory(r) {
     beforeAfter.push({ label: 'Stock', before: n(stockBefore), after: n(r.inventory), tone: r.inventory < stockBefore ? 'down' : r.inventory > stockBefore ? 'up' : 'same' });
     const waitBefore = b ? b.backlog : (r.backlogBefore || 0);
     if (waitBefore > 0 || r.backlog > 0) {
-        beforeAfter.push({ label: 'Customer orders waiting', before: n(waitBefore), after: n(r.backlog), tone: r.backlog > waitBefore ? 'bad' : r.backlog < waitBefore ? 'good' : 'same' });
+        beforeAfter.push({ label: timed ? 'Units of demand unfilled' : 'Customer orders waiting', before: n(waitBefore), after: n(r.backlog), tone: r.backlog > waitBefore ? 'bad' : r.backlog < waitBefore ? 'good' : 'same' });
     }
 
     const contributions = [];
@@ -80,10 +82,11 @@ export function buildTurnStory(r) {
     // Order costs (purchase, shipping, inspection, disposal, contract fee) = total cost minus storage
     const orderCosts = (r.totalCost || 0) - (r.holdingCost || 0);
     const due = r.arrivesOnTurn + (r.crisis?.effects?.transitDelay || 0);
+    // With the order-timing line (Guided FMCG Chapter 1) arrival facts are stated once, there
     add('choice', r.orderQuantity > 0
-        ? `You ordered ${n(r.orderQuantity)} units for ${money(orderCosts)}, counted in this quarter's costs. They're due in Q${due} and can only be sold once they arrive.`
+        ? `You ordered ${n(r.orderQuantity)} units for ${money(orderCosts)}, counted in this quarter's costs.${timed ? '' : ` They're due in Q${due} and can only be sold once they arrive.`}`
         : 'You didn\'t order anything this quarter.');
-    if (r.unitsReceived > 0) add('choice', `${n(r.unitsReceived)} units from earlier orders arrived in time to sell.`);
+    if (r.unitsReceived > 0 && !timed) add('choice', `${n(r.unitsReceived)} units from earlier orders arrived in time to sell.`);
 
     const pricing = PRICING_STRATEGIES.find(p => p.name === r.pricing);
     if (pricing && pricing.demandMultiplier !== 1) {
@@ -125,5 +128,5 @@ export function buildTurnStory(r) {
         ? { plain: PLAIN_CONCEPTS[insight.term] || null, term: insight.term, detail: insight.text }
         : null;
 
-    return { happened, money: moneyLine, beforeAfter, contributions, remember, reflection: reflectionLine(r._reflection, r) };
+    return { happened, money: moneyLine, timing: r._timing || null, beforeAfter, contributions, remember, reflection: reflectionLine(r._reflection, r) };
 }
