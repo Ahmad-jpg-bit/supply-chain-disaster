@@ -89,15 +89,16 @@ test('flow illustration uses live stock, estimated vs last demand, and the real 
         s.inTransit = [{ usableUnits: 600, passedDefects: 0, arrivesOnTurn: s.turn }];
         const est = engine.estimateTurn({ ...s.procurementChoices, orderQuantity: 1200 });
         let html = flowRowsHTML(s, est);
-        assert.match(html, /1,000 units/, 'stock now includes arrivals due this quarter');
-        assert.match(html, /incl\. 600 arriving now/);
+        assert.match(html, /On hand now<\/span><strong>400 units/, 'on hand is shown on its own');
+        assert.match(html, /Due this quarter<\/span><strong>600 units/, 'and so is what is due this quarter');
+        assert.doesNotMatch(html, /1,000 units/, 'the two are never merged into one figure that looks like stock on the shelf');
         assert.match(html, new RegExp(`about ${est.expectedDemand.toLocaleString('en-US')}`));
         assert.match(html, /expected \(estimate\)\. No quarter played yet\./);
         assert.match(html, new RegExp(`Q${est.arrivesOnTurn}`));
         s.lastTurnResult = { demand: 987 };
         html = flowRowsHTML(s, est);
         assert.match(html, /Last quarter's demand: 987\./);
-        assert.equal(flowSummaryText(s, est), `1,000 units for this quarter's customers · this order arrives Q${est.arrivesOnTurn}`);
+        assert.equal(flowSummaryText(s, est), `On hand now 400 + due this quarter 600 = 1,000 for this quarter's customers · new order expected Q${est.arrivesOnTurn}`);
 
         const base = { state: s, suppliers: SUPPLIERS.fmcg, draft: s.procurementChoices, openGroups: { supply: true, pricing: false, protection: false } };
         assert.ok(buildWorkspaceHTML({ ...base, beginner: { flowOpen: true } }).includes('id="pw-flowfig" open'));

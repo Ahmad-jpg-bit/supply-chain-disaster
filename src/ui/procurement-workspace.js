@@ -9,6 +9,7 @@
 
 import { SHIPPING_METHODS, PRICING_STRATEGIES, QUALITY_INSPECTIONS } from '../data/procurement-options.js';
 import { crisisText } from '../logic/turn-story.js';
+import { dueNow } from '../logic/order-timing.js';
 
 export const fmtMoney = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
 export const fmtMoney2 = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
@@ -386,22 +387,33 @@ export function buildWorkspaceHTML(ctx) {
  * the quarter it arrives. Quantities and timing from the engine estimate.
  */
 export function flowRowsHTML(state, est) {
-    const available = state.inventory + est.arrivingThisTurn;
-    const arriving = est.arrivingThisTurn > 0 ? ` (incl. ${fmtNum(est.arrivingThisTurn)} arriving now)` : '';
+    // On hand (state.inventory) never includes shipments due this quarter; they are added when the quarter resolves.
+    const due = dueNow(state);
+    const dueUnits = est.arrivingThisTurn;
     const last = state.lastTurnResult ? `Last quarter's demand: ${fmtNum(state.lastTurnResult.demand)}.` : 'No quarter played yet.';
     const box = (k, v, note = '') => `<span class="pw-flowfig-box"><span class="pw-k">${k}</span><strong>${v}</strong>${note ? `<span class="pw-flowfig-note">${note}</span>` : ''}</span>`;
     const arrow = '<span class="pw-flowfig-arrow" aria-hidden="true">→</span>';
+    const plus = '<span class="pw-flowfig-arrow" aria-hidden="true">+</span>';
+    const onHand = box('On hand now', `${fmtNum(state.inventory)} units`, dueUnits > 0 ? '' : 'nothing due this quarter');
+    const dueBox = dueUnits > 0
+        ? plus + box('Due this quarter', `${fmtNum(dueUnits)} units`, `${due.label ? `from ${due.label} · ` : ''}added before customers buy`)
+        : '';
     const order = est.orderQuantity > 0
-        ? box('Arrives', `Q${est.arrivesOnTurn}`, `in ${plural(est.leadTimeTurns, 'quarter')}, after this quarter's customers`)
-        : box('Arrives', '—', 'no order');
+        ? box('Expected arrival', `Q${est.arrivesOnTurn}`, `in ${plural(est.leadTimeTurns, 'quarter')}, after this quarter's customers`)
+        : box('Expected arrival', '—', 'no order');
     return `
-        <li class="pw-flowfig-row">${box('Stock available now', `${fmtNum(available)} units`, arriving)}${arrow}${box('Customers this quarter', `about ${fmtNum(est.expectedDemand)}`, `expected (estimate). ${last}`)}</li>
-        <li class="pw-flowfig-row">${box('This order', `${fmtNum(est.orderQuantity)} units`)}${arrow}${order}</li>`;
+        <li class="pw-flowfig-row">${onHand}${dueBox}${arrow}${box('Customers this quarter', `about ${fmtNum(est.expectedDemand)}`, `expected (estimate). ${last}`)}</li>
+        <li class="pw-flowfig-row">${box('New order', `${fmtNum(est.orderQuantity)} units`)}${arrow}${order}</li>`;
 }
 
+/** The always-visible line: on hand, what is due this quarter and the new order's expected arrival. */
 export function flowSummaryText(state, est) {
-    const available = state.inventory + est.arrivingThisTurn;
-    return `${fmtNum(available)} units for this quarter's customers · ${est.orderQuantity > 0 ? `this order arrives Q${est.arrivesOnTurn}` : 'no order'}`;
+    const due = dueNow(state);
+    const dueUnits = est.arrivingThisTurn;
+    const stock = dueUnits > 0
+        ? `On hand now ${fmtNum(state.inventory)} + due this quarter ${fmtNum(dueUnits)}${due.label ? ` (${due.label})` : ''} = ${fmtNum(state.inventory + dueUnits)} for this quarter's customers`
+        : `On hand now ${fmtNum(state.inventory)} for this quarter's customers · nothing due`;
+    return `${stock} · ${est.orderQuantity > 0 ? `new order expected Q${est.arrivesOnTurn}` : 'no new order'}`;
 }
 
 /** @param {ReturnType<import('../logic/beginner.js').openingShortage>} o */

@@ -99,6 +99,19 @@ export function resultTiming(r, lastTurn) {
 }
 
 /**
+ * Shipments due this quarter (not yet received: the engine receives them when the quarter resolves), with
+ * the originating quarters only when every shipment record identifies its order.
+ * `state.inventory` never includes these units, so on hand + due is a plain sum.
+ * @returns {{ units: number, quarters: number[], label: string|null }} label e.g. "your Q1 order", "your Q1 and Q2 orders"
+ */
+export function dueNow(state) {
+    const due = (Array.isArray(state.inTransit) ? state.inTransit : []).filter(o => o.arrivesOnTurn <= state.turn);
+    const units = due.reduce((s, o) => s + (o.usableUnits || 0) + (o.passedDefects || 0), 0);
+    const quarters = due.length && due.every(known) ? [...new Set(due.map(o => o.placedOnTurn))].sort((a, b) => a - b) : [];
+    return { units, quarters, label: quarters.length ? `your ${quarterList(quarters)} order${quarters.length > 1 ? 's' : ''}` : null };
+}
+
+/**
  * At the decision screen: what an earlier order means for THIS quarter's stock.
  * The engine receives due shipments when the quarter resolves, so a shipment
  * due now is labelled "due", never "arrived".

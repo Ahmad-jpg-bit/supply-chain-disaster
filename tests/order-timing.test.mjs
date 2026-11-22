@@ -465,3 +465,77 @@ test('comparison: the outcome is read from recorded quarters with the Units shor
         assert.equal(chapterOutcome([]), null);
     });
 });
+
+// ── "How stock flows": on hand vs due this quarter vs the new order ─────────
+import { flowRowsHTML, flowSummaryText } from '../src/ui/procurement-workspace.js';
+import { dueNow } from '../src/logic/order-timing.js';
+
+const flowState = (o = {}) => ({ turn: 2, inventory: 704, history: [{}], inTransit: [], lastTurnResult: { demand: 900 }, ...o });
+const flowEst = (o = {}) => ({ orderQuantity: 900, arrivesOnTurn: 3, leadTimeTurns: 1, expectedDemand: 850, arrivingThisTurn: 0, ...o });
+const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+test('stock flow: on hand and due-this-quarter are separate figures and the total adds them once', () => {
+    const s = flowState({ inTransit: [{ usableUnits: 960, passedDefects: 12, arrivesOnTurn: 2, placedOnTurn: 1, orderedUnits: 1000 }] });
+    const est = flowEst({ arrivingThisTurn: 972 });
+    assert.equal(flowSummaryText(s, est), 'On hand now 704 + due this quarter 972 (your Q1 order) = 1,676 for this quarter\'s customers · new order expected Q3');
+    const rows = strip(flowRowsHTML(s, est));
+    assert.match(rows, /On hand now 704 units/);
+    assert.match(rows, /Due this quarter 972 units from your Q1 order · added before customers buy/);
+    assert.match(rows, /New order 900 units/);
+    assert.match(rows, /Expected arrival Q3 in 1 quarter, after this quarter's customers/);
+    assert.doesNotMatch(rows + flowSummaryText(s, est), /received|arrived|Stock available now/i, 'a due shipment is never called received');
+    assert.doesNotMatch(rows, /1,676 units/, 'the total is not displayed as a stock-on-shelf figure');
+});
+
+test('stock flow: with nothing incoming the line stays short and accurate', () => {
+    const s = flowState();
+    assert.equal(flowSummaryText(s, flowEst()), 'On hand now 704 for this quarter\'s customers · nothing due · new order expected Q3');
+    const rows = strip(flowRowsHTML(s, flowEst()));
+    assert.match(rows, /On hand now 704 units nothing due this quarter/);
+    assert.doesNotMatch(rows, /Due this quarter \d/);
+    assert.equal(flowSummaryText(s, flowEst({ orderQuantity: 0 })), 'On hand now 704 for this quarter\'s customers · nothing due · no new order');
+});
+
+test('stock flow: the originating quarter is named only when every shipment record identifies it', () => {
+    const ship = (o) => ({ usableUnits: 400, passedDefects: 0, arrivesOnTurn: 3, ...o });
+    const est = flowEst({ arrivingThisTurn: 800 });
+    const two = flowState({ turn: 3, inTransit: [ship({ placedOnTurn: 1 }), ship({ placedOnTurn: 2 })] });
+    assert.match(flowSummaryText(two, est), /due this quarter 800 \(your Q1 and Q2 orders\) = 1,504/);
+    const old = flowState({ turn: 3, inTransit: [ship({}), ship({ placedOnTurn: 2 })] });   // an older save: one shipment has no record of its order
+    assert.match(flowSummaryText(old, est), /due this quarter 800 = 1,504/);
+    assert.doesNotMatch(flowSummaryText(old, est), /your Q\d/);
+    assert.doesNotMatch(strip(flowRowsHTML(old, est)), /from your Q\d/);
+    assert.deepEqual(dueNow(old).quarters, []);
+    assert.equal(dueNow(flowState()).units, 0);
+});
+
+test('stock flow: a shipment due later is not counted now, and a delayed one is still due only when its date is reached', () => {
+    const later = flowState({ inTransit: [{ usableUnits: 500, passedDefects: 0, arrivesOnTurn: 4, placedOnTurn: 1 }] });
+    assert.equal(dueNow(later).units, 0);
+    assert.match(flowSummaryText(later, flowEst()), /nothing due/);
+    const delayed = flowState({ inTransit: [{ usableUnits: 500, passedDefects: 0, arrivesOnTurn: 2, plannedArrival: 1, placedOnTurn: 1 }] });
+    assert.equal(dueNow(delayed).units, 500);
+});
+
+test('stock flow: figures come from the engine (real order in Q1, then the Q2 decision) and match the quarter\'s receipt', () => {
+    withSeed(55, () => {
+        const e = start({ seed: 77 });
+        e.prepareTurnCrisis();
+        e.processTurn({ ...base, orderQuantity: 1000, supplierId: 'standard', shippingId: 'standard' });
+        e.makeDecision(0);
+        const s = e.state;
+        const est = e.estimateTurn({ ...base, orderQuantity: 800 });
+        const due = s.inTransit.filter(o => o.arrivesOnTurn <= s.turn).reduce((n, o) => n + o.usableUnits + o.passedDefects, 0);
+        assert.equal(est.arrivingThisTurn, due);
+        const summary = flowSummaryText(s, est);
+        assert.ok(summary.includes(`On hand now ${s.inventory.toLocaleString('en-US')}`), summary);
+        if (due > 0) assert.ok(summary.includes(`= ${(s.inventory + due).toLocaleString('en-US')} for this quarter's customers`), summary);
+        // After the quarter resolves, the recorded receipt equals what was shown as due (and nothing is added twice)
+        const before = s.inventory;
+        e.prepareTurnCrisis();
+        e.processTurn({ ...base, orderQuantity: 800 });
+        const r = e.state.lastTurnResult;
+        assert.equal(r.unitsReceived, due);
+        assert.equal(r.sales + r.inventory, before + due, 'stock customers could buy = on hand + due');
+    });
+});
