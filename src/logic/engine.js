@@ -5,7 +5,7 @@ import { CHAPTERS } from '../data/chapters.js';
 import { EXPANSION_CHAPTERS } from '../data/expansion-chapters.js';
 import { MasteryTracker } from './mastery.js';
 import { SUPPLIERS, SHIPPING_METHODS, PRICING_STRATEGIES, QUALITY_INSPECTIONS } from '../data/procurement-options.js';
-import { CrisisEngine } from './crisis-engine.js';
+import { CrisisEngine, STARTING_ARCHETYPES } from './crisis-engine.js';
 import { DebriefCollector } from '../game/debrief-collector.js';
 import { createWorldMemory, computeWorldEchoes, updateWorldMemory } from './world-memory.js';
 import { evaluateContract, contractTerms } from './negotiation.js';
@@ -36,6 +36,22 @@ export const DEMAND_PROFILES = {
     pharma:      { swing: 0.05, spikeChance: 0.15, spikeMin: 0.4, spikeRange: 0.2 },
 };
 
+/**
+ * Seeded per-quarter random streams (opt-in, see state.conditionsSeed). Each
+ * external draw is keyed by (seed, quarter, channel) instead of consumed from
+ * one shared stream, so what the player does can never change which random
+ * numbers a later quarter gets.
+ */
+const STREAM = { crisis: 0, demand: 1 };
+function streamSeed(seed, turn, channel) {
+    let h = seed >>> 0;
+    h = Math.imul(h ^ ((turn + 0x9E3779B9) | 0), 0x85EBCA6B);
+    h ^= h >>> 13;
+    h = Math.imul(h ^ ((channel + 0xC2B2AE35) | 0), 0xC2B2AE35);
+    h ^= h >>> 16;
+    return h >>> 0;
+}
+
 export function getDefaultProcurementChoices() {
     return {
         supplierId: 'standard',
@@ -65,7 +81,8 @@ export class GameEngine {
             inventory: 0,
             backlog: 0,
             // In-transit pipeline: orders placed but not yet arrived
-            // Each entry: { usableUnits, passedDefects, orderQuantity, arrivesOnTurn, supplierName, shippingName }
+            // Each entry: { usableUnits, passedDefects, orderQuantity, arrivesOnTurn, supplierName, shippingName,
+            //               placedOnTurn, plannedArrival, orderedUnits }  (last three: bookkeeping, absent in older saves)
             inTransit: [],
 
             // Global Modifiers
@@ -111,8 +128,12 @@ export class GameEngine {
     /**
      * @param {string} industryId
      * @param {boolean} [expansionActive=false] - true if the user has the Expansion Bundle.
+     * @param {number} [startChapterIndex=0]
+     * @param {{ seed?: number, archetypeId?: string, scenarioOrder?: Object }} [conditions] — external conditions
+     *        (random draws, starting position, event order) to use instead of fresh random ones. `seed` makes
+     *        crisis/demand draws per-quarter streams (see conditionsSeed); the rest reproduces an earlier run's start.
      */
-    init(industryId, expansionActive = false, startChapterIndex = 0) {
+    init(industryId, expansionActive = false, startChapterIndex = 0, conditions = null) {
         const industry = Object.values(INDUSTRIES).find(i => i.id === industryId);
         if (!industry) throw new Error('Invalid Industry');
 
@@ -131,9 +152,10 @@ export class GameEngine {
 
         // Roll a starting archetype (only for a fresh game from chapter 1;
         // mid-game chapter jumps get a balanced baseline scaled for chapter depth).
-        const archetype = clampedStart === 0
+        const given = conditions?.archetypeId && STARTING_ARCHETYPES.find(a => a.id === conditions.archetypeId);
+        const archetype = given || (clampedStart === 0
             ? CrisisEngine.rollStartingConditions()
-            : { id: 'balanced', cashMultiplier: 1.0, inventoryMultiplier: 1.0, modifiers: {} };
+            : { id: 'balanced', cashMultiplier: 1.0, inventoryMultiplier: 1.0, modifiers: {} });
 
         // Base capital + inventory scales for mid-game chapter unlocks
         const baseCash      = Math.round(industry.metrics.initialCapital * (1 + clampedStart * 0.2));
@@ -163,6 +185,12 @@ export class GameEngine {
 
         // Shuffle scenarios for this playthrough to ensure uniqueness
         this._shuffleScenarios();
+
+        // Opt-in fixed external conditions (same-conditions replay; new Guided FMCG Chapter 1 runs)
+        this.state.conditionsSeed = Number.isInteger(conditions?.seed) ? conditions.seed >>> 0 : null;
+        this.state.replay = null;
+        this.state.runKind = null;   // 'free_replay' | 'same_conditions' | null (a run started from the start page); analytics only
+        if (conditions?.scenarioOrder) this._applyScenarioOrder(conditions.scenarioOrder);
 
         this.mastery = new MasteryTracker();
 
@@ -229,6 +257,9 @@ export class GameEngine {
         this.state.endlessScore       = 0;
         this.state.endlessDeathCause  = null;
 
+        this.state.conditionsSeed     = null;
+        this.state.replay             = null;
+        this.state.runKind            = null;
         this.state.startingArchetype  = archetype;
         this.state.archetypeModifiers = { ...archetype.modifiers };
         this.state.cash               = Math.round(baseCash      * archetype.cashMultiplier);
@@ -295,6 +326,38 @@ export class GameEngine {
             }
             this.state.shuffledScenarios[chapterId] = shuffled;
         }
+    }
+
+    /** Put the listed chapters' scenarios in the given id order (unknown ids are ignored; the rest follow). */
+    _applyScenarioOrder(order) {
+        const all = this._expansionActivated ? { ...CHAPTER_SCENARIOS, ...EXPANSION_CHAPTER_SCENARIOS } : CHAPTER_SCENARIOS;
+        for (const [chapterId, ids] of Object.entries(order)) {
+            const pool = all[chapterId];
+            if (!pool || !Array.isArray(ids)) continue;
+            const picked = ids.map(id => pool.find(sc => sc.id === id)).filter(Boolean);
+            if (picked.length !== ids.length) continue;   // data changed since the order was recorded: keep the shuffle
+            this.state.shuffledScenarios[chapterId] = [...picked, ...pool.filter(sc => !ids.includes(sc.id))];
+        }
+    }
+
+    /**
+     * The external conditions of this run — everything a same-conditions replay
+     * must reproduce: the seed behind crisis/demand draws, the starting
+     * position and the order of this chapter's events. Null when the run was
+     * not started with a seed (older saves, other modes).
+     */
+    conditionsSpec() {
+        const s = this.state;
+        if (s.conditionsSeed == null || !s.startingArchetype || !s.currentChapter) return null;
+        const chapterId = s.currentChapter.id;
+        const order = (s.shuffledScenarios?.[chapterId] || []).map(sc => sc.id);
+        return { seed: s.conditionsSeed, archetypeId: s.startingArchetype.id, scenarioOrder: { [chapterId]: order } };
+    }
+
+    /** Random source for one external draw: this quarter's own seeded stream when the run has a seed, else the shared one. */
+    _externalRng(channel) {
+        const seed = this.state.conditionsSeed;
+        return seed == null ? (this._rng || Math.random) : mulberry32(streamSeed(seed, this.state.turn, STREAM[channel]));
     }
 
     // --- Internal chapter lookup (uses _allChapters to support expansion) ---
@@ -400,7 +463,7 @@ export class GameEngine {
      * Pharma:      ±5%   baseline, but 15% chance of +40–60% regulatory demand spike
      */
     _generateDemandVariance(industryId) {
-        const rng = this._rng || Math.random;
+        const rng = this._externalRng('demand');
         const p = DEMAND_PROFILES[industryId] || { swing: 0.1 };
         if (p.spikeChance && rng() < p.spikeChance) {
             // Regulatory/emergency demand spike: +40% to +60%
@@ -439,7 +502,7 @@ export class GameEngine {
         const depth = this.state.isEndless
             ? Math.max(0, this.state.endlessWave - 1)
             : this.state.chapterIndex;
-        const event = CrisisEngine.rollMicroCrisis(this.state, depth, this._rng || Math.random);
+        const event = CrisisEngine.rollMicroCrisis(this.state, depth, this._externalRng('crisis'));
         this.state.pendingCrisis = event
             ? { ...event, effects: { ...event.effects } }
             : null;
@@ -605,6 +668,13 @@ export class GameEngine {
         const arrivingOrders = this.state.inTransit.filter(o => o.arrivesOnTurn <= this.state.turn);
         this.state.inTransit = this.state.inTransit.filter(o => o.arrivesOnTurn > this.state.turn);
         const unitsReceived = arrivingOrders.reduce((sum, o) => sum + o.usableUnits + o.passedDefects, 0);
+        // Which orders these units came from (bookkeeping fields are absent on orders from older saves)
+        const receipts = arrivingOrders.map(o => ({
+            placedOnTurn:   o.placedOnTurn ?? null,
+            ordered:        o.orderedUnits ?? null,
+            units:          o.usableUnits + o.passedDefects,
+            plannedArrival: o.plannedArrival ?? null,
+        }));
         this.state.inventory = Math.max(0, this.state.inventory + unitsReceived);
 
         // Active supply contract: volume-commitment discount or shortfall fee
@@ -702,7 +772,10 @@ export class GameEngine {
                 orderQuantity: effectiveOrderQty,
                 arrivesOnTurn,
                 supplierName: supplier.name,
-                shippingName: shippingMethod.name
+                shippingName: shippingMethod.name,
+                placedOnTurn: this.state.turn,
+                plannedArrival: arrivesOnTurn,
+                orderedUnits: orderQuantity,
             });
         }
 
@@ -756,6 +829,8 @@ export class GameEngine {
             leadTimeTurns,
             arrivesOnTurn,
             unitsReceived,
+            receipts,
+            demandVariance: demVolMult,
             unitsInTransit: this.state.inTransit.reduce((sum, o) => sum + o.usableUnits + o.passedDefects, 0),
             // Choices made
             supplier: supplier.name,

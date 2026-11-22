@@ -20,7 +20,7 @@ test('a shortage followed by an arrival is reported as two facts, not as a cause
     const turns = [q(1, { backlog: 300, missedSales: 300, inventory: 0, orderQuantity: 1000, arrivesOnTurn: 2 }), q(2), q(3), q(4)];
     const o = chapterObservation(turns);
     assert.equal(o.kind, 'shortage_then_arrival');
-    assert.match(o.text, /In Q1, 300 customer orders went unfilled\./);
+    assert.match(o.text, /In Q1, 300 units of customer demand went unfilled\./);
     assert.match(o.text, /1,000 units you ordered in Q1 reached you in Q2 — after that shortage\./);
     assert.doesNotMatch(o.text, /because|caused|your mistake|should have/i);
     assert.match(o.learn, /at least a quarter/);
@@ -41,7 +41,7 @@ test('a shortage with no later arrival states only the outcome', () => {
     const turns = [q(1, { backlog: 50, inventory: 0 }), q(2, { backlog: 40, inventory: 0 }), q(3, { backlog: 30, inventory: 0 }), q(4, { backlog: 20, inventory: 0 })];
     const o = chapterObservation(turns);
     assert.equal(o.kind, 'shortage');
-    assert.match(o.text, /In Q1, 50 customer orders went unfilled, and 20 were still waiting at the end of Q4\./);
+    assert.match(o.text, /In Q1, 50 units of customer demand went unfilled, and 20 were still waiting at the end of Q4\./);
     assert.doesNotMatch(o.text, /ordered/);
 });
 

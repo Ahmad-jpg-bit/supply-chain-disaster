@@ -37,7 +37,7 @@ export function chapterObservation(turns) {
     const short = turns.find(t => t.backlog > 0);
 
     if (short) {
-        const waiting = `In Q${short.turn}, ${n(short.backlog)} customer orders went unfilled`;
+        const waiting = `In Q${short.turn}, ${n(short.backlog)} units of customer demand went unfilled`;
         // An order placed in or before the short quarter that only reached the warehouse afterwards
         const late = turns
             .filter(t => t.orderQuantity > 0 && t.turn <= short.turn)

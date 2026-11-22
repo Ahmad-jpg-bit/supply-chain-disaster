@@ -74,6 +74,7 @@ function turnBriefHTML(s, archetypeChips) {
                 <h2 class="pw-eyebrow" id="pw-brief-title">Quarter ${s.turn} at a glance</h2>
                 ${viewBriefing}
             </div>
+            ${s.replay ? `<p class="pw-replay-tag">Replay of the same conditions · Attempt ${s.replay.attempt} (compared with attempt ${s.replay.baseline?.attempt ?? s.replay.attempt - 1} at the end)</p>` : ''}
             <dl class="pw-brief-list">
                 <div class="pw-brief-row"><dt>What happened</dt><dd>${happened}</dd></div>
                 <div class="pw-brief-row pw-brief-row--goal"><dt>What to decide</dt><dd id="pw-brief-goal"></dd></div>
@@ -90,10 +91,10 @@ function turnBriefHTML(s, archetypeChips) {
  * engine's expected demand. Never recommends a quantity.
  * @param {Object} p — { state, est, rows, earliest }
  */
-export function turnGoal({ state: s, est, rows, earliest }) {
+export function turnGoal({ state: s, est, rows, earliest, units = false }) {
     const available = s.inventory + est.arrivingThisTurn;
     if (s.backlog > 0) {
-        return `<strong>${fmtNum(s.backlog)} customer orders are still waiting</strong> from last quarter. They get served first from this quarter's ${fmtNum(available)} units. `
+        return `<strong>${fmtNum(s.backlog)} ${units ? 'units of customer demand are still unfilled' : 'customer orders are still waiting'}</strong> from last quarter. They get served first from this quarter's ${fmtNum(available)} units. `
             + `Decide how much to order — a new order can arrive in Q${earliest} at the earliest.`;
     }
     if (rows[0]?.stockout) {
@@ -122,7 +123,7 @@ export function choicesSummary(est, safetyStockTarget) {
 
 // ── Situation alerts (from the last resolved quarter) ─────────────────────
 
-function alertsHTML(last) {
+function alertsHTML(last, units = false) {
     if (!last) return '';
     const items = [];
     if (last.crisis) {
@@ -130,7 +131,7 @@ function alertsHTML(last) {
         items.push({ tone: good ? 'good' : 'warn', title: `Last quarter's event: ${last.crisis.name}`, text: crisisText(last.crisis) });
     }
     if (last.backlog > 0) {
-        items.push({ tone: 'critical', title: `${fmtNum(last.backlog)} customer orders still waiting (backlog)`, text: 'They are served first from this quarter\'s stock, before new customers.' });
+        items.push({ tone: 'critical', title: `${fmtNum(last.backlog)} ${units ? 'units of customer demand still unfilled' : 'customer orders still waiting'} (backlog)`, text: 'They are served first from this quarter\'s stock, before new customers.' });
     } else if (last.missedSales > 0) {
         items.push({ tone: 'warn', title: `Ran short last quarter: ${fmtNum(last.missedSales)} units`, text: 'Customers wanted more than the stock you had.' });
     }
@@ -272,10 +273,15 @@ export function buildWorkspaceHTML(ctx) {
                 <div class="pw-qty">
                     <button type="button" class="pw-qty-btn" data-qty-add="-500" aria-label="Remove 500 units">−500</button>
                     <button type="button" class="pw-qty-btn" data-qty-add="-100" aria-label="Remove 100 units">−100</button>
-                    <input type="number" id="order-input" inputmode="numeric" min="0" step="100" value="${draft.orderQuantity}" aria-describedby="pw-qty-hint order-help order-error">
+                    <input type="number" id="order-input" inputmode="numeric" min="0" step="100" value="${draft.orderQuantity}" aria-describedby="pw-qty-hint order-help order-error${beginner ? ' pw-timing' : ''}">
                     <button type="button" class="pw-qty-btn" data-qty-add="100" aria-label="Add 100 units">+100</button>
                     <button type="button" class="pw-qty-btn" data-qty-add="500" aria-label="Add 500 units">+500</button>
                 </div>
+                ${beginner ? `
+                <div class="pw-timing" id="pw-timing" role="status" aria-live="polite" aria-atomic="true">
+                    <p class="pw-timing-in" id="pw-timing-in" hidden></p>
+                    <p class="pw-timing-out"><strong id="pw-timing-head"></strong> <span id="pw-timing-detail"></span></p>
+                </div>` : ''}
                 <p class="pw-help pw-qty-hint" id="pw-qty-hint"></p>
                 <p class="pw-help" id="order-help">Use the buttons to add or remove units, or type a number.</p>
                 <p class="pw-error" id="order-error" role="alert" hidden></p>
@@ -289,7 +295,7 @@ export function buildWorkspaceHTML(ctx) {
         <div class="pw-grid">
             <section class="pw-situation" aria-label="Situation">
                 ${turnBriefHTML(s, archetypeChips)}
-                ${alertsHTML(s.lastTurnResult)}
+                ${alertsHTML(s.lastTurnResult, Boolean(beginner))}
             </section>
 
 

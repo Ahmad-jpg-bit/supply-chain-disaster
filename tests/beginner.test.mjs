@@ -178,7 +178,7 @@ test('chapter recap: zero first order, undelivered order, shared arrivals, defec
     // No orders at all: observed state only
     recap = buildChapterRecap([q({ orderQuantity: 0 }), q({ turn: 2, orderQuantity: 0, backlog: 900, inventory: 0 })]);
     assert.equal(recap.decision, "You didn't place any orders this chapter.");
-    assert.match(recap.outcome, /By the end of Q2, 900 customer orders were waiting and 0 units were in stock\.$/);
+    assert.match(recap.outcome, /By the end of Q2, 900 units of customer demand were still unfilled and 0 units were in stock\.$/);
 
     // Delivery not arrived by chapter end (lead time 4 quarters)
     recap = buildChapterRecap([q({ arrivesOnTurn: 5 }), q({ turn: 2, orderQuantity: 0 }), q({ turn: 3, orderQuantity: 0 }), q({ turn: 4, orderQuantity: 0 })]);
