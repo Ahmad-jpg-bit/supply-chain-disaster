@@ -376,6 +376,28 @@ Lemon Squeezy: **Orders**, filter by product and date range, export CSV.
   unconfirmed quarter-2 stop in CLAUDE.md), keyboard focus stuck behind an
   overlay, or an overlay that doesn't close.
 
+## Order timing and same-conditions replay (live since 2026-11-22, `dpl_FjUN6KjuAPmVKuBBeY7GrP8hpAF4`)
+
+New parameter **`run_kind`** — `new` (started from the start page), `free_replay` ("Replay Chapter 1 free"),
+`same_conditions` ("Replay the same conditions") — on `game_start`, `run_started`, `first_turn_complete`,
+`free_scenario_complete` and every run progress event (`turn_completed`, `chapter_completed`, …). New event
+`replay_same_conditions_start` (`attempt`). It is stored in the run's save, so a resumed replay keeps its label.
+
+**Comparing first-time Guided FMCG players through Q1, Q2 and Chapter 1** (campaign-level, BigQuery):
+
+1. Cohort: `run_started` with `industry_id = 'fmcg'`, `start_chapter = 1`, `run_kind = 'new'`.
+2. Steps on the same `run_id`: `turn_completed` `turn = 1`, `turn = 2`, then `chapter_completed` `chapter = 1`.
+3. First-time players only: add `guide = 'guided'` on the `turn = 1` event (the guide auto-starts only for a new
+   player's first campaign quarter).
+4. Compare cohorts before and after the release time (not variants — there is no A/B split). Replays are excluded by
+   `run_kind`; use `free_scenario_complete` + `run_kind` to see how many completions are repeats.
+
+**Missing segmentation, stated plainly:** `run_kind` must be registered as an event-scoped custom dimension in GA4
+(not done here; not retroactive, BigQuery export keeps it for events after the export was linked). `run_kind = 'new'`
+still includes returning players who start a fresh run from the start page — there is no per-user "first ever run"
+flag; `guide = 'guided'` is the closest proxy. Runs started before the release have no `run_kind` (treat NULL as
+`new`). No post-release data exists yet; do not claim improvement. GA4 Explorations count users, not runs.
+
 ## GA4 setup (one-time)
 
 In **Admin → Custom definitions → Create custom dimension**, scope **Event**,
