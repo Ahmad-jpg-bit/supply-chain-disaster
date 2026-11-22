@@ -5,16 +5,17 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 .pg-page {
-  --pg-panel:       #111a2c;
-  --pg-panel-2:     #0d1524;
-  --pg-raise:       #17233a;
-  --pg-border:      rgba(148, 163, 184, 0.20);
-  --pg-border-2:    rgba(148, 163, 184, 0.34);
-  --pg-text:        #e6ebf4;
-  --pg-muted:       #a7b2c6;
-  --pg-accent:      #38bdf8;
-  --pg-accent-soft: rgba(56, 189, 248, 0.12);
-  --pg-ok:          #4ade80;
+  --pg-panel:       #142033;
+  --pg-panel-2:     #0B1220;
+  --pg-raise:       #1D2C40;
+  --pg-border:      rgba(180, 194, 211, 0.22);
+  --pg-border-2:    rgba(180, 194, 211, 0.42);
+  --pg-text:        #F1F5F9;
+  --pg-muted:       #B4C2D3;
+  --pg-accent:      #2DD4BF;   /* selection and primary action: turquoise */
+  --pg-info:        #7DD3FC;
+  --pg-accent-soft: rgba(45, 212, 191, 0.12);
+  --pg-ok:          #4ADE80;
   --pg-radius:      12px;
   display: flex;
   flex-direction: column;
@@ -62,8 +63,8 @@
   border: 1px solid transparent;
   transition: background-color 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
 }
-.pg-btn--primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
-.pg-btn--primary:hover { filter: brightness(1.08); }
+.pg-btn--primary { background: #2DD4BF; color: #082521; }
+.pg-btn--primary:hover:not(:disabled) { background: #5EEAD4; }
 .pg-btn--secondary { background: var(--pg-panel-2); color: var(--pg-text); border-color: var(--pg-border-2); }
 .pg-btn--secondary:hover:not(:disabled) { border-color: var(--pg-accent); background: var(--pg-raise); }
 .pg-btn--ghost { background: transparent; color: var(--pg-accent); border-color: transparent; padding-inline: 6px; text-decoration: underline; text-underline-offset: 3px; }
@@ -139,7 +140,7 @@
 .pg-card:has(.pg-card-input:checked) {
   border: 2px solid var(--pg-accent);
   padding: 15px 17px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(37, 99, 235, 0.05)), var(--pg-panel);
+  background: var(--pg-raise);
 }
 .pg-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
 .pg-card-name { font-size: 1.125rem; font-weight: 700; }
@@ -154,9 +155,10 @@
   font-weight: 600;
   color: var(--pg-muted);
 }
-.pg-tag--free { color: var(--pg-ok); border-color: rgba(74, 222, 128, 0.4); }
-.pg-tag--rec, .pg-tag--saved { color: var(--pg-accent); border-color: rgba(56, 189, 248, 0.45); }
-.pg-card-desc { color: #cbd3e1; font-size: 0.9375rem; }
+/* Access is explicit (Free / Core Game Pass); difficulty and suggestions are quieter */
+.pg-tag--free { color: var(--pg-ok); border-color: rgba(74, 222, 128, 0.5); }
+.pg-tag--rec, .pg-tag--saved { color: var(--pg-info); border-color: transparent; background: rgba(125, 211, 252, 0.10); }
+.pg-card-desc { color: #B4C2D3; font-size: 0.9375rem; }
 .pg-card-themes { display: flex; flex-direction: column; gap: 4px; padding: 0; }
 .pg-theme { position: relative; padding-left: 16px; font-size: 0.875rem; color: var(--pg-muted); }
 .pg-theme::before { content: '▸'; position: absolute; left: 0; color: var(--pg-accent); }
@@ -265,7 +267,7 @@
 .pg-static ul { margin: 12px 0; padding-left: 20px; }
 
 /* Core Game Pass tags + owned state */
-.pg-tag--core { color: #fbbf24; border-color: rgba(251, 191, 36, 0.45); }
+.pg-tag--core { color: #F1F5F9; border-color: rgba(180, 194, 211, 0.5); background: rgba(180, 194, 211, 0.08); }
 .pg-h3 .pg-tag { margin-left: 6px; vertical-align: middle; font-size: 11px; }
 .pg-owned { margin: 12px 0 4px; font-weight: 700; color: var(--pg-ok); }
 
@@ -290,3 +292,10 @@
   .pg-run-actions { width: 100%; }
   .pg-run-actions .pg-btn--secondary, .pg-run-actions .pg-btn--primary { flex: 1 1 auto; }
 }
+
+/* Difficulty is secondary information: no outline */
+.pg-tag:not(.pg-tag--free):not(.pg-tag--core):not(.pg-tag--rec):not(.pg-tag--saved) { border-color: transparent; background: rgba(180, 194, 211, 0.08); font-weight: 500; }
+/* Selection: a filled marker plus a heavier border (not colour alone: the check and the word "Selected" are shown too) */
+.pg-card:has(.pg-card-input:checked) { box-shadow: 0 0 0 1px var(--pg-accent) inset; }
+.pg-card:has(.pg-card-input:checked) .pg-card-name::before { content: ''; }
+.pg-page .pg-resume-card, .pg-page .pg-preview, .pg-page .pg-panel { background: var(--pg-panel); }

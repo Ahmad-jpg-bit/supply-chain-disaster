@@ -1,0 +1,430 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   SHARED NAVY THEME — the homepage identity carried into the game and the
+   purchase flow. Loaded LAST by the /play and /pricing entries only; every
+   rule is scoped to `body.play-bg` (the game and its dialogs) or
+   `body.theme-navy` (/pricing), so blog, legal and calculator pages are
+   untouched. The homepage keeps its own inline tokens (same palette).
+
+   Colours are assigned by MEANING, not by the class name that happens to
+   carry them:
+     primary action ........ turquoise fill, dark text
+     information / timing .. sky blue  (expected arrival, shipments, links)
+     warning / projection .. amber     (projected shortage, urgent disruption)
+     recorded loss / error . coral     (actual shortage, negative result)
+     success / fulfilment .. green     (demand served, chapter complete)
+     achievement ........... gold      (earned badges only)
+   Status colour is always paired with a word or icon, never colour alone.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ui-bg: #0B1220;
+  --ui-panel: #142033;
+  --ui-raised: #1D2C40;
+  --ui-text: #F1F5F9;
+  --ui-text-2: #B4C2D3;
+  --ui-cream: #F3F5F2;               /* homepage editorial headline */
+
+  --ui-primary: #2DD4BF;
+  --ui-primary-hover: #5EEAD4;
+  --ui-primary-active: #14B8A6;
+  --ui-on-primary: #082521;
+
+  --ui-info: #7DD3FC;
+  --ui-warn: #FBBF24;
+  --ui-loss: #FB7185;
+  --ui-success: #4ADE80;
+  --ui-gold: #E9C46A;
+
+  --ui-info-bg: rgba(125, 211, 252, 0.10);
+  --ui-warn-bg: rgba(251, 191, 36, 0.11);
+  --ui-loss-bg: rgba(251, 113, 133, 0.11);
+  --ui-success-bg: rgba(74, 222, 128, 0.10);
+
+  --ui-line: rgba(180, 194, 211, 0.22);
+  --ui-line-strong: rgba(180, 194, 211, 0.42);
+  --ui-disabled-bg: #223249;
+  --ui-disabled-text: #9FB0C5;
+  --ui-focus: #7DD3FC;
+  --ui-num: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Shared tokens re-pointed at the palette (existing var names keep working) ── */
+body.play-bg,
+body.theme-navy {
+  color-scheme: dark;
+  --bg-color: var(--ui-bg);
+  --bg-secondary: var(--ui-panel);
+  --surface-color: var(--ui-panel);
+  --surface-hover: var(--ui-raised);
+  --surface-elevated: var(--ui-raised);
+  --primary-color: var(--ui-primary);
+  --primary-hover: var(--ui-primary-hover);
+  --primary-dark: var(--ui-primary-active);
+  --primary-text: var(--ui-info);
+  --primary-glow: rgba(45, 212, 191, 0.28);
+  --accent-color: var(--ui-warn);
+  --text-main: var(--ui-text);
+  --text-secondary: var(--ui-text-2);
+  --text-muted: var(--ui-text-2);
+  --text-subtle: var(--ui-text-2);
+  --text-inverse: var(--ui-on-primary);
+  --success-color: var(--ui-success);
+  --success-text: var(--ui-success);
+  --danger-color: var(--ui-loss);
+  --danger-text: var(--ui-loss);
+  --border-color: var(--ui-line);
+  --border-color-strong: var(--ui-line-strong);
+  --brand: var(--ui-primary);
+  --brand-hover: var(--ui-primary-hover);
+  --brand-accent: var(--ui-primary);
+  --action: var(--ui-primary);
+  --action-hover: var(--ui-primary-hover);
+  --dark-text: var(--ui-text);
+  --accent-electronics: var(--ui-info);
+  --accent-fmcg: var(--ui-primary);
+  --accent-pharma: var(--ui-success);
+  --grade-s: var(--ui-gold);
+  --grade-a: var(--ui-success);
+  --grade-b: var(--ui-info);
+  --grade-c: var(--ui-text-2);
+  --grade-d: var(--ui-loss);
+  --glass-bg: var(--ui-panel);
+  --glass-border: 1px solid var(--ui-line);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  background-color: var(--ui-bg);
+  color: var(--ui-text);
+}
+body.theme-navy { --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35); --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35); }
+body.play-bg .glass-panel,
+body.theme-navy .glass-panel { background: var(--ui-panel); }
+@media (max-width: 768px) {
+  body.play-bg .glass-panel { background: var(--ui-panel); }
+}
+
+/* Comparable numbers line up: tabular numerals for money, quantities and quarter metrics */
+body.play-bg :is(.metric-value, .pw-v, .pw-stat dd, .pw-proj td, .pw-proj th, .tsc-ops dd, .tsc-ba td, .tsc-row-value, .ic-stats dd, .pricing-price-amount, .sr-pills dd, .od-table td, .pg-stats dd, .pw-ship-units, input[type="number"]),
+body.theme-navy :is(.pricing-price-amount) {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ── Links and focus ───────────────────────────────────────────────── */
+body.play-bg a:not([class]), body.theme-navy .content-card a:not([class]) { color: var(--ui-info); text-decoration: underline; text-underline-offset: 2px; }
+body.play-bg :is(button, a, input, select, textarea, summary, [tabindex], label):focus-visible,
+body.theme-navy :is(button, a, input, select, textarea, summary, [tabindex], label):focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ═══ PRIMARY ACTION — one solid turquoise treatment everywhere ═══════════ */
+body.play-bg :is(.btn-primary, .pg-btn--primary, .pw-confirm, .pricing-buy-btn--featured, .paywall-upgrade-btn),
+body.theme-navy :is(.btn-primary, .pricing-buy-btn--featured) {
+  background: var(--ui-primary);
+  background-image: none;
+  color: var(--ui-on-primary);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: none;
+  filter: none;
+  text-shadow: none;
+}
+body.play-bg :is(.btn-primary, .pg-btn--primary, .pw-confirm, .pricing-buy-btn--featured, .paywall-upgrade-btn):hover:not(:disabled):not([aria-disabled="true"]),
+body.theme-navy :is(.btn-primary, .pricing-buy-btn--featured):hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--ui-primary-hover);
+  color: var(--ui-on-primary);
+  box-shadow: 0 0 0 1px var(--ui-primary-hover), 0 6px 18px rgba(45, 212, 191, 0.22);
+  filter: none;
+  opacity: 1;
+}
+body.play-bg :is(.btn-primary, .pg-btn--primary, .pw-confirm, .pricing-buy-btn--featured, .paywall-upgrade-btn):active:not(:disabled),
+body.theme-navy :is(.btn-primary, .pricing-buy-btn--featured):active:not(:disabled) {
+  background: var(--ui-primary-active);
+  transform: translateY(1px);
+  box-shadow: none;
+}
+body.play-bg :is(.btn-primary, .pg-btn--primary, .pw-confirm, .pricing-buy-btn--featured, .paywall-upgrade-btn):disabled,
+body.play-bg :is(.btn-primary, .pricing-buy-btn--featured)[aria-disabled="true"],
+body.theme-navy :is(.btn-primary, .pricing-buy-btn--featured):disabled {
+  background: var(--ui-disabled-bg);
+  color: var(--ui-disabled-text);
+  border-color: var(--ui-line);
+  opacity: 1;
+  filter: none;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+body.play-bg .btn-primary::after { display: none; }   /* the sheen sweep reads as a glare on solid fills */
+
+/* ═══ SECONDARY ACTION — clearly enabled, quieter than the primary ═══════ */
+body.play-bg :is(.btn-secondary, .pg-btn--secondary, .pricing-buy-btn:not(.pricing-buy-btn--featured), .sr-done, .od-option),
+body.theme-navy :is(.btn-secondary, .pricing-buy-btn:not(.pricing-buy-btn--featured)) {
+  background: var(--ui-raised);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-line-strong);
+  border-radius: 10px;
+  font-weight: 600;
+  opacity: 1;
+}
+body.play-bg :is(.btn-secondary, .pg-btn--secondary, .pricing-buy-btn:not(.pricing-buy-btn--featured), .sr-done):hover:not(:disabled),
+body.theme-navy :is(.btn-secondary, .pricing-buy-btn:not(.pricing-buy-btn--featured)):hover:not(:disabled) {
+  background: #263A53;
+  border-color: var(--ui-text-2);
+  color: var(--ui-text);
+}
+body.play-bg :is(.btn-secondary, .pg-btn--secondary, .sr-done):active:not(:disabled),
+body.theme-navy :is(.btn-secondary):active:not(:disabled) { background: #182739; }
+body.play-bg :is(.btn-secondary, .pg-btn--secondary, .sr-done):disabled {
+  background: var(--ui-disabled-bg); color: var(--ui-disabled-text); border-color: var(--ui-line); cursor: not-allowed;
+}
+body.play-bg .pricing-buy-btn--featured, body.theme-navy .pricing-buy-btn--featured { border: 1px solid transparent; }
+
+/* ═══ PRICING CARDS — /pricing page and the in-game pass dialog ══════════
+   (Previously defined in style.css, which /pricing never loads — so the page
+   rendered unstyled lists and link-looking buttons.) */
+.pricing-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0 0.75rem; }
+.pricing-cards-grid--solo { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 520px) { .pricing-cards-grid { grid-template-columns: 1fr; } }
+
+.pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.5rem 1.35rem 1.35rem;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
+  color: var(--ui-text);
+}
+.pricing-card--featured {
+  border-color: var(--ui-primary);
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.45), 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.pricing-card-badge,
+.paywall-badge {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-primary);
+  background: rgba(45, 212, 191, 0.10);
+  border: 1px solid rgba(45, 212, 191, 0.55);
+  border-radius: 999px;
+}
+.pricing-card-header { display: flex; flex-direction: column; gap: 0.35rem; }
+.pricing-card-name { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--ui-text); }
+.pricing-card-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
+.pricing-price-amount { font-size: 2.25rem; font-weight: 800; line-height: 1; color: var(--ui-text); font-family: var(--ui-num); font-variant-numeric: tabular-nums; }
+.pricing-price-period { font-size: 0.9rem; color: var(--ui-text-2); }
+.paywall-included-label { margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ui-text-2); }
+
+.pricing-features { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+.pricing-feature { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.975rem; line-height: 1.45; color: var(--ui-text); }
+.pricing-feature::marker { content: ''; }
+.pricing-feature-check { flex: none; min-width: 1.1rem; margin-top: 0.1rem; font-weight: 800; color: var(--ui-success); }
+.pricing-feature--inherited { color: var(--ui-text-2); }
+
+.pricing-buy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.8rem 1.1rem;
+  margin-top: auto;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;            /* the price wraps with the label instead of clipping */
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+.pricing-buy-btn--featured { font-size: 1.1rem; }
+body.theme-navy a.pricing-buy-btn, body.play-bg a.pricing-buy-btn { text-decoration: none; }
+
+/* ═══ /PRICING PAGE SHELL ════════════════════════════════════════════════ */
+body.theme-navy { background: var(--ui-bg); }
+body.theme-navy .site-nav { background: rgba(11, 18, 32, 0.92); border-bottom: 1px solid var(--ui-line); box-shadow: none; --nav-hover: rgba(255, 255, 255, 0.06); --nav-hover-strong: rgba(255, 255, 255, 0.1); }
+body.theme-navy .hero-section h1 {
+  font-family: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  background: none;
+  -webkit-text-fill-color: var(--ui-cream);
+  color: var(--ui-cream);
+}
+body.theme-navy .hero-section .hero-subtitle { color: var(--ui-text-2); }
+body.theme-navy .hero-section .hero-subtitle strong { color: var(--ui-text); }
+body.theme-navy .content-card, body.theme-navy .pricing-page-faq { background: var(--ui-panel); border: 1px solid var(--ui-line); box-shadow: none; color: var(--ui-text); }
+body.theme-navy .content-card h2, body.theme-navy .content-card h3 { color: var(--ui-text); }
+body.theme-navy .content-card p { color: var(--ui-text-2); }
+body.theme-navy .pricing-link-btn { color: var(--ui-info); background: none; border: 0; text-decoration: underline; text-underline-offset: 2px; font: inherit; cursor: pointer; }
+body.theme-navy .pricing-buy-msg { color: var(--ui-loss); }
+body.theme-navy .pricing-card [style*="color: var(--text-muted)"], body.theme-navy .pricing-card p { color: var(--ui-text-2); }
+body.theme-navy .pricing-page-grid { align-items: stretch; margin-bottom: 1.5rem; }
+
+/* ═══ IN-GAME PASS DIALOG — the single offer uses the dialog's width ═════ */
+body.play-bg .paywall-overlay { background: rgba(5, 9, 18, 0.86); }
+body.play-bg .paywall-modal { max-width: 640px; background: var(--ui-raised); border: 1px solid var(--ui-line-strong); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+body.play-bg .paywall-header { text-align: left; }
+body.play-bg .paywall-title {
+  background: none; -webkit-text-fill-color: var(--ui-text); color: var(--ui-text);
+  font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 1.75rem; line-height: 1.2;
+}
+body.play-bg .paywall-subtitle { color: var(--ui-text-2); }
+body.play-bg .paywall-modal .pricing-card { background: var(--ui-panel); }
+body.play-bg .paywall-list { columns: 1; }
+@media (min-width: 640px) { body.play-bg .paywall-modal .paywall-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.25rem; } }
+body.play-bg .paywall-fine, body.play-bg .paywall-owned { color: var(--ui-text-2); font-size: 0.85rem; line-height: 1.5; }
+body.play-bg .paywall-owned { color: var(--ui-success); font-weight: 700; }
+body.play-bg .paywall-close-btn { border-color: var(--ui-line-strong); color: var(--ui-text); background: var(--ui-panel); }
+body.play-bg .paywall-close-btn:hover { background: #263A53; }
+body.play-bg .paywall-restore-details, body.play-bg .paywall-promo-details { border-color: var(--ui-line); }
+body.play-bg .paywall-restore-box-btn, body.play-bg .paywall-promo-btn { background: var(--ui-panel); color: var(--ui-text); border: 1px solid var(--ui-line-strong); }
+body.play-bg .paywall-promo-input { background: var(--ui-bg); color: var(--ui-text); border: 1px solid var(--ui-line-strong); }
+body.play-bg .paywall-msg--error { color: var(--ui-loss); }
+body.play-bg .paywall-msg--success { color: var(--ui-success); }
+
+/* ═══ SAMPLE REPORT — same slate surface as the game ═════════════════════ */
+body.play-bg .sr-overlay, body.theme-navy .sr-overlay { background: rgba(5, 9, 18, 0.86); }
+body.play-bg .sr-card, body.theme-navy .sr-card { background: var(--ui-raised); color: var(--ui-text); border: 1px solid var(--ui-line-strong); }
+body.play-bg .sr-close, body.theme-navy .sr-close { color: var(--ui-text); background: var(--ui-panel); border: 1px solid var(--ui-line-strong); width: 40px; height: 40px; top: 12px; right: 12px; }
+body.play-bg .sr-badge, body.theme-navy .sr-badge { color: var(--ui-on-primary); background: var(--ui-primary); }
+body.play-bg .sr-title, body.theme-navy .sr-title { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; color: var(--ui-text); }
+body.play-bg .sr-intro, body.play-bg .sr-fine, body.theme-navy .sr-intro, body.theme-navy .sr-fine { color: var(--ui-text-2); }
+body.play-bg .sr-card .od-table, body.theme-navy .sr-card .od-table { color: var(--ui-text); }
+body.play-bg .sr-card .od-table thead th, body.theme-navy .sr-card .od-table thead th { color: var(--ui-text-2); opacity: 1; background: var(--ui-panel); border-bottom: 1px solid var(--ui-line-strong); }
+body.play-bg .sr-card .od-table td, body.play-bg .sr-card .od-table th, body.theme-navy .sr-card .od-table td, body.theme-navy .sr-card .od-table th { border-bottom-color: var(--ui-line); opacity: 1; }
+body.play-bg .sr-pills > div, body.theme-navy .sr-pills > div { background: var(--ui-panel); border-color: var(--ui-line); }
+body.play-bg .sr-pills dt, body.theme-navy .sr-pills dt { color: var(--ui-text-2); }
+body.play-bg .sr-takeaway, body.theme-navy .sr-takeaway { background: var(--ui-panel); border-left-color: var(--ui-info); }
+body.play-bg .sr-takeaway--red, body.theme-navy .sr-takeaway--red { border-left-color: var(--ui-loss); }
+body.play-bg .sr-takeaway--amber, body.theme-navy .sr-takeaway--amber { border-left-color: var(--ui-warn); }
+body.play-bg .sr-takeaway--green, body.theme-navy .sr-takeaway--green { border-left-color: var(--ui-success); }
+body.play-bg .od-option, body.theme-navy .od-option { background: var(--ui-panel); color: var(--ui-text); }
+body.play-bg .od-option--on { border-color: var(--ui-primary); box-shadow: 0 0 0 2px var(--ui-primary) inset; }
+body.play-bg .od-link, body.theme-navy .od-link { color: var(--ui-info); }
+body.play-bg .od-offer { border-color: rgba(45, 212, 191, 0.55); }
+
+/* ═══ CHAPTER-1 DEBRIEF (free-intro completion) ══════════════════════════ */
+body.play-bg .ic-overlay { background: rgba(5, 9, 18, 0.86); }
+body.play-bg .ic-card { background: var(--ui-raised); border: 1px solid var(--ui-line-strong); }
+body.play-bg .ic-eyebrow { color: var(--ui-success); }
+body.play-bg .ic-stats > div { background: var(--ui-panel); border-color: var(--ui-line); }
+body.play-bg .ic-stats dt { color: var(--ui-text-2); }
+body.play-bg .ic-stats dd { color: var(--ui-text); }
+body.play-bg .ic-observation { background: var(--ui-info-bg); border-left-color: var(--ui-info); }
+body.play-bg .ic-offer { background: var(--ui-panel); border-color: rgba(45, 212, 191, 0.5); }
+body.play-bg .ic-offer-kicker { color: var(--ui-primary); }
+body.play-bg .ic-actions button { white-space: normal; line-height: 1.3; text-align: center; }
+body.play-bg .ic-actions .btn-primary { flex: 1 1 100%; min-height: 52px; }
+body.play-bg .ic-actions .btn-secondary { flex: 1 1 100%; min-height: 48px; }
+@media (min-width: 720px) { body.play-bg .ic-actions .btn-primary { flex: 2 1 340px; } body.play-bg .ic-actions .btn-secondary { flex: 1 1 200px; } }
+body.play-bg .ic-link { color: var(--ui-info); }
+body.play-bg .ic-compare { background: var(--ui-panel); }
+body.play-bg .ic-msg { color: var(--ui-loss); background: var(--ui-loss-bg); }
+
+/* ═══ GAME DIALOGS AND CARDS — one raised slate surface ══════════════════ */
+body.play-bg :is(.tsc-card, .pp-card, .bq-card, .alloc-card, .ci-card, .nego-card, .career-card, .route-card, .lb-card, .defcard, .concept-card, .chapter-transition, .story-sheet, .cert-card, .debrief-card, .help-card, .pw-dialog) {
+  background: var(--ui-raised);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-line-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+body.play-bg :is(.tsc-overlay, .pp-overlay, .bq-overlay, .alloc-overlay, .ci-overlay, .nego-overlay, .career-overlay, .route-overlay, .lb-overlay, .defcard-overlay, .concept-card-overlay, .chapter-transition-overlay, .cert-overlay) { background: rgba(5, 9, 18, 0.86); }
+body.play-bg .tsc-card::before { background: var(--ui-info); }              /* neutral: a quarter is not "good" or "bad" as a whole */
+body.play-bg .tsc-eyebrow, body.play-bg .tsc-section-label { color: var(--ui-text-2); }
+body.play-bg .tsc-title { color: var(--ui-text); }
+body.play-bg .tsc-header { border-bottom-color: var(--ui-line); }
+
+/* Recorded outcomes, each styled by its own value (a quarter can serve everyone and still lose money) */
+.tsc-outcomes { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; padding: 0; list-style: none; }
+.tsc-out { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; border: 1px solid; }
+.tsc-out--ok   { color: var(--ui-success); background: var(--ui-success-bg); border-color: rgba(74, 222, 128, 0.45); }
+.tsc-out--loss { color: var(--ui-loss);    background: var(--ui-loss-bg);    border-color: rgba(251, 113, 133, 0.5); }
+body.play-bg .tsc-profit--positive .tsc-profit-value { color: var(--ui-success); }
+body.play-bg .tsc-profit--negative .tsc-profit-value { color: var(--ui-loss); }
+body.play-bg .tsc-ops--bad dd { color: var(--ui-loss); }
+body.play-bg .tsc-driver--warn { background: var(--ui-warn-bg); border-color: rgba(251, 191, 36, 0.35); }
+body.play-bg .tsc-driver--good { background: var(--ui-success-bg); border-color: rgba(74, 222, 128, 0.35); }
+body.play-bg .tsc-driver--info { background: var(--ui-info-bg); border-color: rgba(125, 211, 252, 0.35); }
+body.play-bg .tsc-prediction--hit { color: var(--ui-success); background: var(--ui-success-bg); border-color: rgba(74, 222, 128, 0.4); }
+body.play-bg .tsc-prediction--miss { color: var(--ui-text); background: var(--ui-warn-bg); border-color: rgba(251, 191, 36, 0.4); }
+body.play-bg .tsc-timing, body.play-bg .tsc-reflection { background: var(--ui-bg); border-left-color: var(--ui-info); }
+body.play-bg .tsc-echoes, body.play-bg .tsc-vignette, body.play-bg .tsc-replay-panel { background: var(--ui-panel); }
+body.play-bg .tsc-contract--ok { color: var(--ui-success); } body.play-bg .tsc-contract--miss { color: var(--ui-warn); }
+body.play-bg .tsc-replay-delta--good { color: var(--ui-success) !important; } body.play-bg .tsc-replay-delta--bad { color: var(--ui-loss) !important; }
+
+/* ── Chapter intro, scenario briefing and response ─────────────────────── */
+body.play-bg .story-card { background: var(--ui-panel); border: 1px solid var(--ui-line); }
+body.play-bg .story-chapter-label { color: var(--ui-info); }
+body.play-bg .story-sender-avatar { background: var(--ui-raised); color: var(--ui-text); border: 1px solid var(--ui-line-strong); }
+body.play-bg .story-sheet-btn { background: transparent; border: 1px solid var(--ui-line-strong); color: var(--ui-text); }
+/* Competing answers carry equal weight until one is chosen: same surface, same neutral risk label */
+body.play-bg .story-option-btn { background: var(--ui-raised); border: 1px solid var(--ui-line-strong); color: var(--ui-text); }
+body.play-bg .story-option-btn:hover { background: #263A53; border-color: var(--ui-text-2); transform: none; }
+body.play-bg .story-option-btn:active { background: #182739; }
+body.play-bg .story-option-btn:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
+body.play-bg .risk-tag { color: var(--ui-text-2); border-color: var(--ui-line-strong); background: transparent; opacity: 1; font-family: var(--font-main); font-size: 0.72rem; letter-spacing: 0.04em; }
+body.play-bg .impact-overlay { background: var(--ui-bg); border-color: var(--ui-line-strong); }
+body.play-bg #continue-btn { min-height: 48px; }
+
+/* ── Concept card, chapter transition, concept definition ─────────────── */
+body.play-bg .concept-card, body.play-bg .chapter-transition, body.play-bg .defcard { color: var(--ui-text); }
+body.play-bg .concept-card p, body.play-bg .chapter-transition p, body.play-bg .defcard p { color: var(--ui-text-2); }
+body.play-bg :is(.concept-card, .chapter-transition, .defcard) :is(h1, h2, h3) { color: var(--ui-text); }
+body.play-bg .chapter-key-stats, body.play-bg .chapter-next-teaser, body.play-bg .concept-example p { background: var(--ui-panel); border: 1px solid var(--ui-line); }
+body.play-bg .defcard-recap { background: var(--ui-panel); border-color: var(--ui-line); }
+body.play-bg .defcard-transfer-btn { background: var(--ui-raised); color: var(--ui-text); border: 1px solid var(--ui-line-strong); }
+body.play-bg .defcard-transfer-btn:hover { background: #263A53; }
+body.play-bg .concept-skip-checkbox + *, body.play-bg .concept-skip { color: var(--ui-text-2); }
+
+/* ── Forecast prompt ─────────────────────────────────────────────────── */
+body.play-bg .pp-card { color: var(--ui-text); }
+body.play-bg .pp-choice, body.play-bg .pp-btn { background: var(--ui-raised); color: var(--ui-text); border: 1px solid var(--ui-line-strong); }
+body.play-bg .pp-choice:hover, body.play-bg .pp-btn:hover { background: #263A53; border-color: var(--ui-text-2); }
+body.play-bg .pp-skip { color: var(--ui-text-2); }
+body.play-bg .pp-card input[type="range"] { accent-color: var(--ui-primary); }
+body.play-bg .pp-confirm-btn { min-height: 48px; }
+
+/* ── Genuine disruption keeps the amber URGENT treatment ─────────────── */
+body.play-bg .ci-card { border-color: rgba(251, 191, 36, 0.45); }
+body.play-bg .ci-topbar-label, body.play-bg .ci-sev { color: var(--ui-warn); }
+body.play-bg .ci-sev--positive { color: var(--ui-success); background: var(--ui-success-bg); }
+body.play-bg .ci-option { background: var(--ui-panel); color: var(--ui-text); border: 1px solid var(--ui-line-strong); }
+body.play-bg .ci-option:hover:not(:disabled) { background: #263A53; border-color: var(--ui-text-2); }
+body.play-bg .ci-option--mitigate { border-color: rgba(251, 191, 36, 0.55); }
+body.play-bg .ci-option:disabled { background: var(--ui-disabled-bg); color: var(--ui-disabled-text); }
+body.play-bg .alloc-card { color: var(--ui-text); }
+body.play-bg .alloc-eyebrow { color: var(--ui-warn); }
+
+/* ── Fit and finish ──────────────────────────────────────────────────── */
+body.play-bg .pw-status { white-space: normal; text-align: left; line-height: 1.3; }
+body.play-bg .ic-actions button { font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+body.play-bg .ic-actions .btn-secondary { font-weight: 600; }
+body.play-bg .ic-stat--loss dd { color: var(--ui-loss); }
+body.play-bg .ic-stat--ok dd { color: var(--ui-success); }
+body.play-bg .turn-indicator { color: var(--ui-text-2); }
+
+body.play-bg .sr-neg dd, body.theme-navy .sr-neg dd { color: var(--ui-loss); }
+
+/* ── Contrast fixes found by the rendered-text scan (AA: 4.5:1 normal, 3:1 large) ── */
+body.play-bg .pp-slider-scale { color: var(--ui-text-2); font-size: 0.8125rem; font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; margin-top: 6px; }
+body.play-bg .pp-slider-scale span { color: var(--ui-text-2); font-size: 0.8125rem; }
+body.play-bg .pp-note { color: var(--ui-text-2); font-size: 0.8125rem; line-height: 1.5; }
+body.play-bg .pp-value, body.play-bg #pp-forecast-value { color: var(--ui-text); font-variant-numeric: tabular-nums; }
+body.play-bg .ci-sender-role, body.play-bg .ci-option-note { color: var(--ui-text-2); font-size: 0.8125rem; }
+body.play-bg .cks-value.positive { color: var(--ui-success); }
+body.play-bg .cks-value.negative { color: var(--ui-loss); }
+body.play-bg .board-conf-label { color: var(--ui-text-2); font-size: 0.6875rem; }
+body.play-bg .turn-indicator, body.play-bg .turn-indicator span { color: var(--ui-text-2) !important; }

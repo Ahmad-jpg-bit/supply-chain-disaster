@@ -157,6 +157,21 @@ export class TurnSummaryCard {
                           : driver.type === 'warn' ? 'tsc-driver--warn'
                           :                          'tsc-driver--info';
 
+        // Two independent recorded outcomes: were customers served, and did the quarter make money?
+        // A quarter can serve every customer and still lose money, so each is styled by its own value.
+        const nFmt = (x) => (x || 0).toLocaleString();
+        const unfilled = result.backlog || 0;
+        const fulfilment = unfilled > 0
+            ? { tone: 'loss', icon: '▲', text: `Shortage: ${nFmt(unfilled)} units of demand unfilled` }
+            : { tone: 'ok', icon: '✓', text: `Demand served: all ${nFmt(result.demand + (result.backlogBefore || 0))} units` };
+        const moneyOutcome = result.profit >= 0
+            ? { tone: 'ok', icon: '▲', text: `Profit: +${fmt(result.profit)}` }
+            : { tone: 'loss', icon: '▼', text: `Loss: −${fmt(-result.profit)}` };
+        const outcomesHtml = result.endlessWave ? '' : `
+            <ul class="tsc-outcomes" aria-label="Recorded outcome of this quarter">
+                ${[fulfilment, moneyOutcome].map(o => `<li class="tsc-out tsc-out--${o.tone}"><span aria-hidden="true">${o.icon}</span> ${o.text}</li>`).join('')}
+            </ul>`;
+
         // Plain-language story — what happened, what contributed, one thing to remember
         const story = buildTurnStory(result);
         const KIND = { choice: 'Your choice', start: 'Starting position', event: 'Event', uncertainty: 'Uncertainty' };
@@ -300,6 +315,8 @@ export class TurnSummaryCard {
                 </div>
 
                 <div class="tsc-body">
+
+                    ${outcomesHtml}
 
                     ${storyHtml}
 

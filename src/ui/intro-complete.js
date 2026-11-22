@@ -56,7 +56,7 @@ export class IntroComplete {
                 <dl class="ic-stats">
                     <div><dt>Quarters played</dt><dd>${s.quarters}</dd></div>
                     <div><dt>Cash now</dt><dd>${fmtMoney(s.cash)}</dd></div>
-                    <div><dt>Chapter profit</dt><dd>${fmtMoney(s.profit)}</dd></div>
+                    <div class="${s.profit < 0 ? 'ic-stat--loss' : 'ic-stat--ok'}"><dt>Chapter profit</dt><dd>${s.profit < 0 ? '▼ ' : ''}${fmtMoney(s.profit)}</dd></div>
                     <div><dt>Units short</dt><dd>${(s.missedSales || 0).toLocaleString()}</dd></div>
                     <div><dt>Concepts practised</dt><dd>${s.score} / ${s.maxScore} points from event responses</dd></div>
                 </dl>

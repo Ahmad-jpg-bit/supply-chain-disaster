@@ -1357,7 +1357,7 @@ export class Dashboard {
                     data-risk-color="${impact.riskColor}"
                     data-lead="${impact.leadStr}">
                     <span class="option-body"><strong>${opt.label}</strong></span>
-                    <span class="risk-tag" style="color:${risk.accent};border-color:${risk.accent}55;background:${risk.accent}18;">${risk.label}</span>
+                    <span class="risk-tag">${risk.label}</span>
                     <div class="impact-overlay" aria-hidden="true">
                         <div class="impact-row"><span class="impact-label">Cost Impact</span><span class="impact-val">${impact.costStr}</span></div>
                         <div class="impact-row"><span class="impact-label">Service Level</span><span class="impact-val">${impact.svcStr}</span></div>
@@ -2106,7 +2106,7 @@ export class Dashboard {
         const wEl = document.getElementById('pw-c-warning');
         if (wEl) {
             wEl.className = `pw-warning pw-warning--${warning.tone}`;
-            const icon = { critical: '⛔', warn: '⚠', ok: '✓' }[warning.tone];
+            const icon = { critical: '⚠', warn: '⚠', ok: '✓' }[warning.tone];   // estimates are warnings (amber), never a recorded loss
             wEl.innerHTML = `<span class="pw-warning-icon" aria-hidden="true">${icon}</span><span><span class="pw-visually-hidden">${warning.tone === 'ok' ? 'Status' : 'Warning'}: </span>${warning.text}</span>`;
         }
 

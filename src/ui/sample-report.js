@@ -56,7 +56,7 @@ export function openSampleReport(opts = {}) {
                     <div><dt>Avg service level</dt><dd>${fmtPct(chapter.avgServiceLevel)}</dd></div>
                     <div><dt>Stockouts</dt><dd>${chapter.totalStockouts}</dd></div>
                     <div><dt>Bullwhip ratio</dt><dd>${chapter.bullwhipRatio != null ? chapter.bullwhipRatio.toFixed(2) : '—'}</dd></div>
-                    <div><dt>Cash change</dt><dd>${money(chapter.cashDelta)}</dd></div>
+                    <div class="${chapter.cashDelta < 0 ? 'sr-neg' : ''}"><dt>Cash change</dt><dd>${money(chapter.cashDelta)}</dd></div>
                 </dl>
             </section>
 

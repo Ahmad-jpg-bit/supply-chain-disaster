@@ -441,7 +441,7 @@ export function renderProjectionRowsHTML(rows, est, currentTurn) {
             isNew ? `<span class="pw-proj-new">+${fmtNum(est.arrivingUnits)} this order</span>` : '',
         ].filter(Boolean).join(' ') || '<span class="pw-muted">—</span>';
         const status = r.stockout
-            ? `<span class="pw-status pw-status--critical">Short ${fmtNum(r.short)}</span>`
+            ? `<span class="pw-status pw-status--critical">Projected short ${fmtNum(r.short)}</span>`
             : r.belowSafety
                 ? `<span class="pw-status pw-status--warn">Below target</span>`
                 : `<span class="pw-status pw-status--ok">OK</span>`;
