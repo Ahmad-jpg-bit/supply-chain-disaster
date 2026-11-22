@@ -428,3 +428,5 @@ body.play-bg .cks-value.positive { color: var(--ui-success); }
 body.play-bg .cks-value.negative { color: var(--ui-loss); }
 body.play-bg .board-conf-label { color: var(--ui-text-2); font-size: 0.6875rem; }
 body.play-bg .turn-indicator, body.play-bg .turn-indicator span { color: var(--ui-text-2) !important; }
+
+body.play-bg .restore-nudge-dismiss { color: var(--ui-text-2); }
