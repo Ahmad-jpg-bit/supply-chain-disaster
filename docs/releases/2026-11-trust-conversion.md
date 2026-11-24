@@ -92,7 +92,7 @@ horizontal overflow. Checkout handoff verified read-only (no payment).
 
 | | |
 |---|---|
-| Release time | _(filled at deploy)_ |
-| Production deployment | _(filled at deploy)_ |
-| Commit | _(filled at deploy)_ |
+| Release time | **2026-11-24 08:10:01 PKT (03:10:01 UTC)** — events before this carry none of the new experience or fields |
+| Production deployment | `dpl_4PoFWUcSAF6ZUF1nxrGuCCAghTHk` (`https://supply-chain-game-fapewskm9-ahmad-fs-projects.vercel.app`), aliased to supplychaindisaster.com and www |
+| Commit | `ea41d9b` on `feat/trust-conversion` (code in `9e5cc6d`; not merged to master or pushed) |
 | Rollback target | `dpl_DkLtL1rw3NDUybJcouFbgmsVLbUZ` (`daaf425`) — `vercel rollback https://supply-chain-game-dui7nohzw-ahmad-fs-projects.vercel.app` |
