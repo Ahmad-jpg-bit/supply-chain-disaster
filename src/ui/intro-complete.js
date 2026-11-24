@@ -133,7 +133,7 @@ export class IntroComplete {
         el.querySelector('[data-ic="continue"]')?.addEventListener('click', () => { if (ready()) o.onContinue?.(); });
         el.querySelector('[data-ic="details"]')?.addEventListener('click', () => { if (ready()) o.onDetails?.(); });
         const sample = el.querySelector('[data-ic="sample"]');
-        sample?.addEventListener('click', () => { if (ready()) import('./sample-report.js').then(m => m.openSampleReport({ returnFocus: sample })); });
+        sample?.addEventListener('click', () => { if (ready()) import('./sample-report.js').then(m => m.openSampleReport({ returnFocus: sample, placement: 'debrief' })); });
         el.querySelector('[data-ic="restore"]')?.addEventListener('click', () => { if (ready()) o.onRestore?.(); });
         el.querySelector('[data-ic="replay"]')?.addEventListener('click', () => { if (!ready()) return; this.hide(); o.onReplay?.(); });
         el.querySelector('[data-ic="replay-same"]')?.addEventListener('click', () => { if (!ready()) return; this.hide(); o.onReplaySame?.(); });

@@ -135,7 +135,7 @@
         "name": "What is the bullwhip effect in supply chain management?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The bullwhip effect is a supply chain phenomenon where small fluctuations in consumer demand amplify dramatically upstream — a 5% demand increase at retail can translate to 40% or more overordering at the manufacturing level. First documented by Procter & Gamble in the 1990s with Pampers diapers, it remains one of the costliest inefficiencies in global supply chains."
+          "text": "The bullwhip effect is a supply chain phenomenon where small changes in consumer demand turn into larger and larger swings in orders as they move upstream. Lee, Padmanabhan and Whang described it in 1997, starting from Procter & Gamble's orders for Pampers (MIT Sloan Management Review). You practise it in Chapter 2 of the game."
         }
       },
       {
@@ -164,10 +164,10 @@
       },
       {
         "@type": "Question",
-        "name": "How long does it take to complete Supply Chain Disaster?",
+        "name": "How long is the free chapter?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Each chapter takes approximately 10–15 minutes to complete. The full 10-chapter campaign takes approximately 2.5 hours. Individual turns take 2–3 minutes, making it easy to play in short sessions. The first three chapters can be completed in under 45 minutes."
+          "text": "Chapter 1 is four quarterly decisions, followed by a results summary and a debrief. We do not publish a completion time because we have not measured one. Progress saves in your browser after every quarter, so you can stop and resume at any time."
         }
       },
       {
@@ -1211,6 +1211,42 @@
       .hp-hero-steps li:not(:last-child)::after { display: none; }
     }
 
+    /* ── Trust & conversion additions (hero commitment, worked example, after-Chapter-1 offer) ── */
+    .hp-resume-line { margin: 0 0 0.75rem; font-size: 15px; color: var(--scd-text-primary); }
+    .hp-resume-line strong { color: var(--scd-green); }
+    .hp-inline-link, .hp-trust-row a, .hp-after-note a { color: var(--scd-amber-hover); text-underline-offset: 3px; }
+    .hp-link-btn {
+      background: none; border: 0; padding: 0 0 0 0.5rem; font: inherit; color: var(--scd-amber-hover);
+      text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+    }
+    .hp-link-btn:hover, .hp-inline-link:hover { color: var(--scd-text-primary); }
+    .hp-example { padding-top: 3rem; padding-bottom: 3rem; }
+    .hp-example .hp-section-header { margin-bottom: 1.75rem; }
+    .hp-example .hp-section-sub { max-width: 720px; }
+    .hp-example-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .hp-example-card { background: var(--scd-surface); border: 1px solid var(--scd-border); border-radius: 12px; padding: 1.25rem; }
+    .hp-example-card h3 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--scd-text-primary); }
+    .hp-example-card p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--scd-text-secondary); }
+    .hp-example-card strong { color: var(--scd-text-primary); font-variant-numeric: tabular-nums; }
+    .hp-example-table-wrap { margin-top: 1rem; overflow-x: auto; }
+    .hp-example-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .hp-example-table caption { text-align: left; font-size: 13px; color: var(--scd-text-secondary); padding-bottom: 0.4rem; }
+    .hp-example-table th, .hp-example-table td { padding: 8px 10px; text-align: right; border-top: 1px solid var(--scd-border); color: var(--scd-text-primary); }
+    .hp-example-table thead th { border-top: 0; color: var(--scd-text-secondary); font-weight: 600; font-size: 13px; }
+    .hp-example-table tbody th { text-align: left; }
+    .hp-example-table thead th:first-child { text-align: left; }
+    .hp-example-cta { margin: 1.25rem 0 0; }
+    .hp-after { background: var(--scd-surface); border: 1px solid var(--scd-border); border-left: 3px solid var(--scd-green); border-radius: 12px; padding: 1.25rem 1.5rem; margin: 0 0 1.5rem; }
+    .hp-after h3 { margin: 0 0 0.5rem; font-size: 1.125rem; color: var(--scd-text-primary); }
+    .hp-after-lead { margin: 0 0 0.75rem; color: var(--scd-text-secondary); line-height: 1.7; max-width: 62rem; }
+    .hp-after-lead strong { color: var(--scd-text-primary); }
+    .hp-after-list { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--scd-text-secondary); line-height: 1.7; }
+    .hp-after-actions { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+    .hp-after-note { font-size: 13px; color: var(--scd-text-secondary); max-width: 34rem; }
+    .hp-trust-row { margin: 1.25rem 0 0; font-size: 14px; color: var(--scd-text-secondary); }
+    @media (max-width: 900px) { .hp-example-steps { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 480px) { .hp-example-table { font-size: 13px; } .hp-example-table th, .hp-example-table td { padding: 7px 5px; } .hp-after { padding: 1rem; } }
+
     /* ── Hamburger button ──────────────────────────────────────────────── */
     .hp-hamburger {
       display: none;
@@ -1433,36 +1469,38 @@
       </div>
 
       <h1 class="hp-h1" id="hp-h1">
-        Stop learning supply chain from slides.<br>
-        <span class="accent">Start making the decisions.</span>
+        Can you keep customers supplied<br>
+        <span class="accent">without running out of cash?</span>
       </h1>
 
       <p class="hp-hero-sub">
-        A browser-based supply chain simulation. Each quarter you read a crisis
-        briefing, then set your supplier, shipping, order quantity, pricing,
-        inspection and safety stock &mdash; and see what it does to cash, stock
-        and customers before the next quarter. Practice for students and
-        early-career professionals, built around APICS CSCP concepts.
+        You run procurement for a consumer-goods company. Each quarter you place
+        orders, choose suppliers and shipping, and then see how those decisions
+        change shortages, inventory and profit. Practice for students and
+        early-career professionals, built around supply chain concepts that
+        include APICS CSCP topics.
       </p>
 
+      <p class="hp-resume-line" id="hp-resume-line" hidden></p>
       <div class="hp-hero-ctas">
-        <a href="/play?start=1&amp;industry=fmcg" class="hp-btn-primary">
-          Play the free scenario &rarr;
+        <a href="/play?start=1&amp;industry=fmcg&amp;begin=1" class="hp-btn-primary" id="hp-cta-main" data-cta="hero_primary">
+          Play Chapter 1 free &rarr;
         </a>
-        <button class="hp-btn-outline" id="lp-demo-btn" type="button">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Watch 30-sec Demo
+        <button class="hp-btn-outline" id="hp-sample-btn" type="button" data-placement="home_hero">
+          View a sample report
         </button>
       </div>
-      <div class="hp-hero-friction">
-        No account. No install. Runs in your browser.
+      <div class="hp-hero-friction" id="hp-hero-friction">
+        No account or card needed &middot; four quarterly decisions &middot; saved on this device.
       </div>
-      <p class="hp-hero-free">The free scenario is Chapter 1 of the FMCG campaign &mdash; four quarters with results and a debrief.</p>
+      <p class="hp-hero-free">The free chapter is Chapter 1 of the consumer-goods (FMCG) campaign: four quarters, then a results debrief.
+        <a href="/about" class="hp-inline-link" data-cta="hero_about">Who makes this?</a>
+        <button class="hp-link-btn" id="lp-demo-btn" type="button">Watch the 30-second demo</button></p>
 
       <ol class="hp-hero-steps" aria-label="What happens when you click play">
-        <li>1. Pick your industry</li>
-        <li>2. Make procurement decisions</li>
-        <li>3. See if your supply chain survives</li>
+        <li>1. Place your first order</li>
+        <li>2. Watch the quarter play out</li>
+        <li>3. Read what it did to stock and cash</li>
       </ol>
     </div>
 
@@ -1471,6 +1509,43 @@
            alt="The game's quarterly decision screen: supplier, shipping, order quantity, pricing, inspection and safety stock, with cost and arrival estimates">
       <figcaption>The real decision screen from the game.</figcaption>
     </figure>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       WORKED EXAMPLE — recorded from the game's own engine (src/data/worked-example.json,
+       scripts/make-worked-example.mjs; tests/worked-example.test.mjs pins every number below)
+  ═══════════════════════════════════════════════════════════════════ -->
+  <section class="hp-section hp-example" id="example" aria-labelledby="hp-example-h2">
+    <div class="hp-section-header">
+      <div class="hp-section-label">A sample run</div>
+      <h2 class="hp-section-h2" id="hp-example-h2">One order, two quarters</h2>
+      <p class="hp-section-sub">Recorded output of a scripted run of the game&rsquo;s own engine (fixed random seed, the &ldquo;Cash Surplus / Inventory Deficit&rdquo; start). It is not a player, and another run &mdash; with a different start, events or demand &mdash; can turn out differently.</p>
+    </div>
+    <ol class="hp-example-steps">
+      <li class="hp-example-card">
+        <h3>The decision</h3>
+        <p>In Q1 you start with <strong>270 units</strong> and customers are expected to want about 1,000. New stock can&rsquo;t arrive before Q2, so you order <strong>1,000 units</strong> from SteadySupply Ltd. by standard shipping.</p>
+      </li>
+      <li class="hp-example-card">
+        <h3>What happened</h3>
+        <p>Q1 customers wanted <strong>944 units</strong>. You sold the 270 you had, and <strong>674 units of demand went unfilled</strong>. In Q2, <strong>972</strong> of your 1,000 units reached stock (inspection removed 28 faulty units) &mdash; after Q1&rsquo;s customers had bought.</p>
+      </li>
+      <li class="hp-example-card">
+        <h3>Why it mattered</h3>
+        <p>An order only helps from the quarter it arrives. Those 972 units went first to the customers still waiting, but Q2 demand rose to 1,588, so Q2 ended with <strong>1,290 units still unfilled</strong> and an empty warehouse. Ordering enough, early enough, is what Chapter 1 practises.</p>
+      </li>
+    </ol>
+    <div class="hp-example-table-wrap">
+      <table class="hp-example-table">
+        <caption>Recorded quarters (units)</caption>
+        <thead><tr><th scope="col">Quarter</th><th scope="col">Customers wanted</th><th scope="col">Reached stock</th><th scope="col">Sold</th><th scope="col">Unfilled at quarter end</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Q1</th><td>944</td><td>0</td><td>270</td><td>674</td></tr>
+          <tr><th scope="row">Q2</th><td>1,588</td><td>972</td><td>972</td><td>1,290</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hp-example-cta"><a href="/play?start=1&amp;industry=fmcg&amp;begin=1" class="hp-btn-primary" data-cta="example_play">Try the first decision yourself &rarr;</a></p>
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════════════
@@ -1564,7 +1639,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
         <div class="hp-feat-title">See the bullwhip effect happen</div>
-        <p class="hp-feat-desc">Make a forecasting or ordering mistake. Watch demand and inventory amplify through the network in real time &mdash; the same P&amp;G Pampers phenomenon that costs real companies millions. Then understand why it happened.</p>
+        <p class="hp-feat-desc">Make a forecasting or ordering mistake. Watch demand and inventory amplify through the network in real time &mdash; the bullwhip effect first described from Procter &amp; Gamble&rsquo;s Pampers orders. Then understand why it happened.</p>
       </div>
 
       <div class="hp-feat-card">
@@ -1580,7 +1655,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         </div>
         <div class="hp-feat-title">Train for the disruptions companies actually face</div>
-        <p class="hp-feat-desc">Supplier failure. Demand spikes. Lead-time shocks. Inventory shortages. Cash pressure. Scenarios drawn from real supply chain crises, not hypotheticals.</p>
+        <p class="hp-feat-desc">Supplier failure. Demand spikes. Lead-time shocks. Inventory shortages. Cash pressure. Scenarios inspired by real supply chain crises, with simulated numbers.</p>
       </div>
 
     </div>
@@ -1645,6 +1720,16 @@
       <h2 class="hp-section-h2">Try it free. Pay once for the full game.</h2>
       <p class="hp-section-sub">Play FMCG Chapter 1 free &mdash; no account, no card. The Core Game Pass is a one-time $7.99 purchase for every campaign and mode &mdash; no subscription, no recurring charges.</p>
     </div>
+    <div class="hp-after" id="after-chapter-1">
+      <h3>What $7.99 adds after Chapter 1</h3>
+      <p class="hp-after-lead"><strong>Your next challenge is Chapter 2, the bullwhip effect.</strong> Customer demand shifts &mdash; how much do you reorder, and what happens if you overreact? The chapter compares how much your orders swing with how much demand swings.</p>
+      <ul class="hp-after-list">
+        <li>Three campaigns &mdash; FMCG, Pharmaceuticals and Consumer Electronics &mdash; each with 10 chapters (40 quarterly turns per campaign)</li>
+        <li>Endless Survival, the weekly challenge, and starting at any chapter</li>
+        <li>The 5-page Advanced Report (PDF) and a completion certificate</li>
+      </ul>
+      <p class="hp-after-actions"><button class="hp-btn-outline" type="button" data-sample-report data-placement="home_offer">View a sample report</button> <span class="hp-after-note">A real excerpt of the report&rsquo;s decision audit, made by the game&rsquo;s own report code from a scripted run.</span></p>
+    </div>
     <div class="hp-pricing-grid">
 
       <!-- FREE -->
@@ -1680,7 +1765,7 @@
             <span class="locked">Chapters 2&ndash;10, PDF report &amp; certificate</span>
           </li>
         </ul>
-        <a href="/play?start=1" class="hp-tier-cta hp-tier-cta--green">Play Chapter 1 Free &rarr;</a>
+        <a href="/play?start=1&amp;industry=fmcg&amp;begin=1" class="hp-tier-cta hp-tier-cta--green" data-cta="pricing_free">Play Chapter 1 Free &rarr;</a>
       </div>
 
       <!-- CORE GAME PASS -->
@@ -1720,6 +1805,7 @@
 
 
     </div>
+    <p class="hp-trust-row">Questions before you buy? <a href="/about" data-cta="pricing_about">Who makes this</a> &middot; <a href="/refund">Refund policy</a> &middot; <a href="/play?upgrade=1&amp;restore=1">Restore a purchase</a> &middot; <a href="/contact">Contact us</a></p>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════════
@@ -1737,15 +1823,15 @@
       </div>
       <div class="hp-faq-item">
         <h3>What is the bullwhip effect?</h3>
-        <p>A supply chain phenomenon where small fluctuations in consumer demand amplify dramatically upstream &mdash; a 5% demand increase at retail can translate to 40%+ overordering at the manufacturing level. You experience it directly in Chapter 2.</p>
+        <p>A supply chain phenomenon where small changes in consumer demand turn into larger and larger swings in orders as they move upstream. Lee, Padmanabhan and Whang described it in 1997, starting from Procter &amp; Gamble&rsquo;s orders for Pampers (<a href="https://sloanreview.mit.edu/article/the-bullwhip-effect-in-supply-chains/" rel="noopener">MIT Sloan Management Review</a>). You practise it in Chapter 2.</p>
       </div>
       <div class="hp-faq-item">
         <h3>Is this useful for APICS CSCP preparation?</h3>
         <p>Yes, as a practice supplement. The game maps to all three CSCP domains (SCPE, SCD, SCIBP), and each chapter ends with an exam-ready flashcard covering a key concept &mdash; MAPE, bullwhip effect, safety stock formulas, TCO, SCRM, and more. Supply Chain Disaster is an independent learning tool and is not affiliated with, endorsed by, or an official product of ASCM/APICS.</p>
       </div>
       <div class="hp-faq-item">
-        <h3>How long does it take to complete?</h3>
-        <p>About 10&ndash;15 minutes per chapter. The full 10-chapter campaign takes approximately 2.5 hours. You can save and resume at any time.</p>
+        <h3>How long is the free chapter?</h3>
+        <p>Chapter 1 is four quarterly decisions, followed by a results summary and a debrief. We don&rsquo;t publish a completion time because we haven&rsquo;t measured one. Your progress saves in your browser after every quarter, so you can stop and resume at any time.</p>
       </div>
     </div>
   </div>
@@ -1795,7 +1881,7 @@
     <div class="hp-final-cta-inner">
       <h2 class="hp-section-h2" id="final-cta-h2">Ready to test your supply chain?</h2>
       <p class="hp-final-cta-sub">Make the decisions. See the consequences. Learn what actually works.</p>
-      <a href="/play?start=1" class="hp-btn-primary hp-final-cta-btn">Play Chapter 1 Free &rarr;</a>
+      <a href="/play?start=1&amp;industry=fmcg&amp;begin=1" class="hp-btn-primary hp-final-cta-btn" data-cta="final_primary">Play Chapter 1 free &rarr;</a>
       <div class="hp-final-cta-friction">No account &middot; No installation</div>
       <div class="hp-final-cta-price">Chapter 1 free. Core Game Pass $7.99 one-time for every campaign and mode &mdash; no subscription.</div>
     </div>

@@ -71,6 +71,15 @@ body::before {
   animation: fadeIn 0.6s ease-out forwards;
 }
 
+/* About page only (scoped so the legal pages that share this file keep their spacing) */
+.about-page .content-card ol, .about-page .content-card ul { padding-left: 1.4rem; margin: 0 0 var(--spacing-md, 1rem); }
+.about-page .content-card li { margin-bottom: 0.35rem; line-height: 1.6; color: var(--text-muted); }
+.about-page .btn-sample-report {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border-radius: 8px;
+  border: 1px solid #0f766e; background: #fff; color: #0f766e; font-size: 0.95rem; font-weight: 600; font-family: inherit; cursor: pointer;
+}
+.about-page .btn-sample-report:hover { background: #f0fdfa; }
+.about-page .btn-sample-report:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 .content-card h2 {
   font-size: var(--text-2xl);
   margin-bottom: var(--spacing-md);

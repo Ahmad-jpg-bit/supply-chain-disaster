@@ -98,45 +98,70 @@
 
 <body>
   <div class="page-wrapper">
-    <div class="page-content">
+    <div class="page-content about-page">
 
       <section class="hero-section">
         <h1>About Supply Chain Disaster</h1>
-        <p class="hero-subtitle">Master supply chain management through interactive storytelling and strategic decision-making.</p>
+        <p class="hero-subtitle">A browser simulation for practising supply chain ordering decisions &mdash; made by one developer, with no account needed for the free chapter.</p>
       </section>
 
-      <article class="content-card">
-        <h2>Our Mission</h2>
-        <p>Supply chain management is one of the most critical — and most misunderstood — disciplines in modern business. Textbooks can teach theory, but real understanding comes from experience: from watching your inventory pile up after a demand spike, or scrambling to find an alternative supplier when your primary one fails.</p>
-        <p>Supply Chain Disaster was built to bridge that gap. We believe the best way to learn supply chain strategy is to <strong>live it</strong> — making real-time decisions under pressure, seeing the consequences play out, and adapting your approach chapter by chapter.</p>
+      <article class="content-card" id="maker">
+        <h2>Who makes it</h2>
+        <p>Supply Chain Disaster is created and maintained by <a href="https://www.linkedin.com/in/ahmad-f-549063193" target="_blank" rel="noopener noreferrer">Ahmad Faruqi</a>, who designs and builds the game. It is an independent project. You can reach the maker directly through the <a href="/contact">contact page</a> or at <a href="mailto:hello@supplychaindisaster.com">hello@supplychaindisaster.com</a>.</p>
+        <p>Orders are processed by Lemon Squeezy, the merchant of record. Its checkout page opens under the store name &ldquo;nexttracksystems&rdquo;, so that is the name you will see on the way to pay.</p>
       </article>
 
-      <article class="content-card">
-        <h2>How The Game Works</h2>
-        <p>Each playthrough takes you through up to 10 chapters across up to 40 quarterly turns. You'll face realistic supply chain scenarios — from bullwhip effects and supplier disruptions to demand forecasting challenges and global crisis management dilemmas.</p>
-        <div class="feature-grid">
-          <div class="feature-item">
-            <span class="feature-number">10</span>
-            <span class="feature-label">Chapters</span>
-          </div>
-          <div class="feature-item">
-            <span class="feature-number">3</span>
-            <span class="feature-label">Industries</span>
-          </div>
-          <div class="feature-item">
-            <span class="feature-number">40</span>
-            <span class="feature-label">Quarterly Turns</span>
-          </div>
-        </div>
-        <p style="margin-top: var(--spacing-lg);">Choose from Electronics, FMCG, or Pharmaceutical industries — each with unique supply chain dynamics, cost structures, and risk profiles. Your decisions on procurement strategy, safety stock levels, and supplier selection directly impact your bottom line.</p>
+      <article class="content-card" id="why">
+        <h2>Why it exists</h2>
+        <p>Supply chain management is easy to describe and hard to feel. Slides can explain lead time, safety stock and the bullwhip effect, but the lesson sticks when an order you placed arrives a quarter too late and you can see exactly why customers went unserved.</p>
+        <p>Supply Chain Disaster gives you that moment safely: you make the ordering decision, the simulation plays the quarter, and the results show what happened to shortages, inventory and profit.</p>
+        <h3>Who it is for</h3>
+        <p>Students and early-career professionals who want practice making procurement decisions, and anyone curious how orders, suppliers and demand interact. It is a self-paced practice tool; it has no classroom or course-management features.</p>
+      </article>
 
-        <h3 style="margin-top: var(--spacing-lg);">What You'll Learn</h3>
+      <article class="content-card" id="model">
+        <h2>What the simulation models</h2>
+        <p>You run procurement for one company. Each turn is one quarter, and each chapter has four quarters. You read a briefing, choose a response, then set supplier, shipping, order quantity, pricing, quality inspection and a safety-stock target. The game then plays the quarter in a fixed order:</p>
+        <ol>
+          <li>Shipments that are due this quarter arrive.</li>
+          <li>Customers buy from the stock you have. Anyone still waiting from earlier quarters is served first.</li>
+          <li>Your new order leaves the supplier. Orders take at least one quarter to arrive, so an order never helps the quarter it was placed in.</li>
+        </ol>
+        <div class="feature-grid">
+          <div class="feature-item"><span class="feature-number">10</span><span class="feature-label">Chapters per campaign</span></div>
+          <div class="feature-item"><span class="feature-number">3</span><span class="feature-label">Industry campaigns</span></div>
+          <div class="feature-item"><span class="feature-number">40</span><span class="feature-label">Quarterly turns per campaign</span></div>
+        </div>
+        <p style="margin-top: var(--spacing-lg);">The three campaigns are consumer goods (FMCG), pharmaceuticals and consumer electronics. Each has its own demand pattern, lead times, margins and suppliers. Chapter 1 of the FMCG campaign is free.</p>
+
+        <h3>How to read a result</h3>
+        <p><strong>Demand is random, so one quarter proves little.</strong> In the FMCG campaign, customer demand each quarter is a random draw around a base of about <span data-model="demand">1,000</span> units, varying by up to <span data-model="swing">8%</span>, and then adjusted by your pricing and by events. Two runs with the same decisions can finish differently, and a good decision can still meet a bad quarter. Compare several quarters, and use the replay to test a different decision against the same conditions.</p>
+        <p>It is also a deliberately simplified model: one company and one product, no competing firms and no multi-tier supplier network. Quantities are simulated and are not forecasts of any real market.</p>
+      </article>
+
+      <article class="content-card" id="report">
+        <h2>What the sample report shows</h2>
+        <p>The Advanced Report (PDF, part of the Core Game Pass) records your decisions for review. The sample is a real excerpt made by the game&rsquo;s own report code from a scripted run &mdash; not a real player. For each quarter it lists what was ordered, what customers wanted and the service level, and for the chapter it shows the average service level, stockouts, bullwhip ratio and cash change.</p>
+        <p><button type="button" class="btn-sample-report" data-sample-report data-placement="about">View a sample report</button></p>
+      </article>
+
+      <article class="content-card" id="grounding">
+        <h2>Real events, concepts and what this is not</h2>
         <ul>
-          <li><strong>The Bullwhip Effect</strong> — Demand amplification that causes 40%+ overordering upstream from just a 5% retail fluctuation (documented by P&G with Pampers in the 1990s)</li>
-          <li><strong>JIT vs. JIC Inventory</strong> — When lean Just-In-Time strategy beats safety stock buffers, and when it doesn't</li>
-          <li><strong>Supplier Risk</strong> — Single-source dependency, lead-time variability, and building resilient multi-tier supplier networks</li>
-          <li><strong>Demand Forecasting</strong> — Moving averages, trend analysis, and the cost of forecast error</li>
-          <li><strong>Cash Flow Optimization</strong> — Balancing procurement spend, holding costs, and stockout penalties</li>
+          <li><strong>The bullwhip effect</strong> is a documented phenomenon. Lee, Padmanabhan and Whang described it in 1997, starting from Procter &amp; Gamble&rsquo;s orders for Pampers: <a href="https://sloanreview.mit.edu/article/the-bullwhip-effect-in-supply-chains/" target="_blank" rel="noopener noreferrer">&ldquo;The Bullwhip Effect in Supply Chains&rdquo;, MIT Sloan Management Review</a>. Chapter 2 lets you experience it with simulated numbers.</li>
+          <li><strong>Some briefings are inspired by real events.</strong> The scenarios and numbers in the game are simulated. They illustrate a concept; they do not report or predict what happened or will happen in any real supply chain.</li>
+          <li><strong>CSCP.</strong> Each chapter ends with a concept card that uses terms from supply chain certification study areas, including APICS CSCP. Supply Chain Disaster is an independent learning supplement. It is not affiliated with, endorsed by or accredited by ASCM/APICS, and its completion certificate is issued by Supply Chain Disaster, not by ASCM. See <a href="https://www.ascm.org/learning-development/certifications-credentials/cscp/" target="_blank" rel="noopener noreferrer">ASCM&rsquo;s CSCP page</a> for the actual credential.</li>
+        </ul>
+      </article>
+
+      <article class="content-card" id="buying">
+        <h2>Buying, support and refunds</h2>
+        <ul>
+          <li><strong>Free:</strong> FMCG Chapter 1 &mdash; four quarterly decisions, results and a debrief. No account or card needed. <a href="/play?start=1&amp;industry=fmcg">Play it</a>.</li>
+          <li><strong>Core Game Pass:</strong> $7.99 USD, one time, no subscription. Content released later is not automatically included; tax is calculated at checkout where it applies. <a href="/pricing">See what it includes</a>.</li>
+          <li><strong>Refunds:</strong> a 7-day technical-issue refund, with the exact conditions in the <a href="/refund">refund policy</a>.</li>
+          <li><strong>Bought it on another device?</strong> <a href="/play?upgrade=1&amp;restore=1">Restore a purchase</a> with the email you used at checkout.</li>
+          <li><strong>Questions?</strong> <a href="/contact">Contact us</a>.</li>
         </ul>
       </article>
 
@@ -148,7 +173,7 @@
             <h3>
               <a href="https://www.linkedin.com/in/ahmad-f-549063193" target="_blank" rel="noopener noreferrer">Ahmad Faruqi</a>
             </h3>
-            <p class="team-role">Creator & Developer</p>
+            <p class="team-role">Creator &amp; Developer</p>
           </div>
         </div>
       </article>

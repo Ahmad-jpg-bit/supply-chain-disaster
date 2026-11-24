@@ -120,7 +120,7 @@ export class ReviewsSection {
         const row = el('div', 'pg-btn-row');
         const rep = el('button', 'pg-btn pg-btn--secondary', t('cm.reviews.sample'));
         rep.type = 'button';
-        rep.addEventListener('click', async () => { const m = await import('./sample-report.js'); m.openSampleReport({ returnFocus: rep }); });
+        rep.addEventListener('click', async () => { const m = await import('./sample-report.js'); m.openSampleReport({ returnFocus: rep, placement: 'reviews_empty' }); });
         row.appendChild(rep);
         box.appendChild(row);
         box.appendChild(el('p', 'pg-muted', t('cm.reviews.honest')));

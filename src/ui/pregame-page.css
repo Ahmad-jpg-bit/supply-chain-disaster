@@ -94,6 +94,13 @@
 }
 .pg-facts .pg-facts-free { border-color: rgba(74, 222, 128, 0.4); color: var(--pg-ok); }
 .pg-choose { align-self: flex-start; }
+.pg-hero-actions { display: flex; flex-direction: column; gap: 8px; }
+.pg-hero-actions .pg-btn-row { margin-top: 4px; }
+.pg-start-free { min-height: 52px; padding-inline: 28px; font-size: 1.0625rem; }
+.pg-hero-first { margin: 4px 0 0; max-width: 40rem; color: #e6ebf4; font-size: 1rem; }
+.pg-hero-commit { margin: 0; color: #b4c2d3; font-size: 0.9375rem; }
+.pg-hero-links { margin: 0; font-size: 0.9375rem; }
+.pg-hero-links a { color: var(--pg-accent); text-underline-offset: 3px; }
 
 /* ── Resume ── */
 .pg-resume:empty { display: none; }
@@ -241,7 +248,7 @@
 
 /* ── Responsive ── */
 @media (min-width: 1024px) {
-  .pg-choose { display: none; }
+  .pg-choose, .pg-browse { display: none; }
 }
 @media (max-width: 1023px) {
   .pg-select { grid-template-columns: minmax(0, 1fr); }
@@ -256,6 +263,7 @@
   .pg-card { padding: 14px; }
   .pg-card:has(.pg-card-input:checked) { padding: 13px; }
   .pg-resume-actions .pg-btn--primary { flex: 1 1 100%; }
+  .pg-start-free { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pg-btn, .pg-card { transition: none; }

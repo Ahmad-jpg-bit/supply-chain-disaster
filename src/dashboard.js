@@ -353,14 +353,18 @@ export class Dashboard {
         // Mount the pre-game page (what the game is, industry choice, resume)
         // ?start=1 (homepage CTAs) jumps straight to the industry picker on small screens
         // (used by all homepage CTAs — direct /play navigation preserves the full landing page)
-        const _skipHero = new URLSearchParams(window.location.search).get('start') === '1';
+        const _entryParams = new URLSearchParams(window.location.search);
+        // ?start=1 with a paid industry's card (homepage) jumps to the picker on small screens; a free-FMCG or plain
+        // start link keeps the hero in view, where "Start free Chapter 1" / "Resume campaign" are
+        const _skipHero = _entryParams.get('start') === '1' && Boolean(_entryParams.get('industry')) && _entryParams.get('industry') !== 'fmcg';
         // Homepage industry cards link here with ?industry=… — preselect it (no game starts)
         const _preselect = new URLSearchParams(window.location.search).get('industry');
-        if (_skipHero) window.history.replaceState({}, '', window.location.pathname);
+        // Entry params are single-use: consumed here, so a refresh never repeats a begin/resume
+        if (_entryParams.has('start') || _entryParams.has('begin') || _entryParams.has('resume')) window.history.replaceState({}, '', window.location.pathname);
         this._pregame = new PregamePage(this.ui.startScreen, (industryId, startChapterIndex = 0, mode = 'story', statePatches = null, savedGame = null, opts = {}) => {
             this.selectedIndustryId = industryId;
             this.startGame(startChapterIndex, mode, statePatches, savedGame, opts);
-        }, { skipHero: _skipHero, savePanel: this.savePanel, reviewDialog: this.reviewDialog, preselect: _preselect });
+        }, { skipHero: _skipHero, entryParams: _entryParams, savePanel: this.savePanel, reviewDialog: this.reviewDialog, preselect: _preselect });
 
         // Landing page is now rendered and visible — dismiss the loading screen.
         this._dismissLoadingScreen();

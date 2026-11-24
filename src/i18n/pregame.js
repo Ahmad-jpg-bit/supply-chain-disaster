@@ -10,8 +10,8 @@
  * Interpolation: t('key', { name: 'X' }) replaces {name}.
  */
 
-export const AVAILABLE_LOCALES = ['en'];
-export const LOCALE = 'en';
+import { AVAILABLE_LOCALES, LOCALE } from './locale.js';
+export { AVAILABLE_LOCALES, LOCALE };
 
 const STRINGS = {
     en: {
@@ -24,11 +24,18 @@ const STRINGS = {
         'hero.facts.turns': '{n} quarterly turns',
         'hero.facts.free': 'Chapter 1 free · no account or card needed',
         'hero.choose': 'Choose your industry',
+        'hero.startFree': 'Start free Chapter 1',
+        'hero.startFree.sub': 'Consumer goods (FMCG). Your first decision: how many units to order, knowing new stock can’t arrive before next quarter.',
+        'hero.commit': 'No account or card needed · four quarterly decisions · saves in this browser',
+        'hero.sample': 'View a sample report',
+        'hero.browse': 'Browse the three industries',
+        'hero.about': 'Who makes this? About the game and its maker',
+        'hero.back': 'Welcome back — your saved campaign is above.',
 
         // Your campaigns (runs)
         'runs.title': 'Your campaigns',
         'runs.continueEyebrow': 'Continue',
-        'runs.continue': 'Continue {industry}',
+        'runs.continue': 'Resume campaign',
         'runs.unlockContinue': 'Get the Core Game Pass to continue',
         'runs.needsCore': 'Chapter {chapter} is part of the Core Game Pass. This campaign is saved and continues from here once you have access.',
         'runs.details': 'Details',
@@ -100,7 +107,7 @@ const STRINGS = {
 
         // Industry picker
         'picker.title': 'Choose your industry',
-        'picker.sub': 'Same 10 chapters in every industry — different economics. Pick one to see your mission; nothing starts until you press Start.',
+        'picker.sub': 'Prefer to look around first? Same 10 chapters in every industry, different economics. Pick one to see its mission; nothing starts until you press Start.',
         'picker.recommended': 'Suggested first run',
         'picker.selected': 'Selected',
         'picker.saved': 'Your saved game',

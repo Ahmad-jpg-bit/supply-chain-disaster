@@ -27,6 +27,7 @@ import { FEATURE, FREE_INTRO, CORE_CATALOG } from '../data/packages.js';
 import { getWeeklyChallenge } from '../logic/seeded-rng.js';
 import { listIndustryProfiles, getIndustryProfile } from '../logic/industry-profiles.js';
 import { SAVE_EMAIL_KEY, runLaunchArgs } from '../logic/pregame-state.js';
+import { entryIntent, entryLabel, isInProgress } from '../logic/play-entry.js';
 import * as RS from '../logic/run-store.js';
 import * as CS from '../logic/cloud-sync.js';
 import { CampaignsPanel, nextChapterOf } from './campaigns-panel.js';
@@ -62,6 +63,7 @@ export class PregamePage {
         this.container  = container;
         this.onLaunch   = onLaunch;
         this.skipHero   = Boolean(options.skipHero);
+        this.entryParams = options.entryParams || new URLSearchParams();
         this.profiles   = listIndustryProfiles();
         this.selectedId = null;
         this.savePanel  = options.savePanel || null;
@@ -86,7 +88,18 @@ export class PregamePage {
             this._renderCloud();
         });
         const runs = RS.visibleRuns(CS.ownerTag());
-        track('pregame_view', { entry: this.skipHero ? 'start_param' : 'direct', runs: runs.length, in_progress: runs.filter(r => r.status !== 'completed').length, cloud: CS.getSession().signedIn ? 'verified' : 'device' }, 'page');
+        // How this visit entered /play: homepage "Play free" (begin) / "Resume" (resume) / ?start=1 / direct.
+        // A link never starts a run on top of a campaign in progress (see logic/play-entry.js).
+        const intent = entryIntent({ params: this.entryParams, runs, canPlayFree: Entitlements.canPlay(FREE_INTRO.industryId, 1) });
+        track('pregame_view', { entry: entryLabel(this.entryParams, intent), runs: runs.length, in_progress: runs.filter(r => r.status !== 'completed').length, cloud: CS.getSession().signedIn ? 'verified' : 'device' }, 'page');
+        if (intent.kind !== 'none') setTimeout(() => this._applyEntry(intent), 0);   // after Dashboard has stored this page
+    }
+
+    /** Carry out a homepage "Play free" / "Resume" link once (the params are already stripped from the URL). */
+    _applyEntry(intent) {
+        if (!this.page?.isConnected) return;
+        if (intent.kind === 'resume') this._resume(intent.runId, 'home_resume');
+        else if (intent.kind === 'begin') this._start(intent.industryId, 0, 'story', 'home_begin');
     }
 
     /* ── Render ─────────────────────────────────────────────── */
@@ -97,8 +110,8 @@ export class PregamePage {
         const page = document.createElement('div');
         page.className = 'pg-page';
         page.innerHTML = `
-            ${this._heroHTML()}
             <div class="pg-resume" id="pg-resume" aria-live="polite"></div>
+            ${this._heroHTML()}
             <div class="pg-select">
                 ${this._pickerHTML()}
                 <section class="pg-preview" id="pg-preview" aria-labelledby="pg-preview-title" tabindex="-1"></section>
@@ -127,6 +140,7 @@ export class PregamePage {
             onChange: () => this._afterRunsChange(),
         });
         this._renderCloud();
+        this._renderHeroActions();
         this._renderPreview();
         this._renderJump();
         renderStatsStrip(page.querySelector('#pg-community-stats'), { industries: this.profiles.length });
@@ -149,8 +163,36 @@ export class PregamePage {
                 <li>${t('hero.facts.turns', { n: TOTAL_TURNS })}</li>
                 <li class="pg-facts-free">${t('hero.facts.free')}</li>
             </ul>
-            <button type="button" class="pg-btn pg-btn--primary pg-choose" data-action="choose">${t('hero.choose')} ↓</button>
+            <div class="pg-hero-actions" id="pg-hero-actions"></div>
+            <p class="pg-hero-links"><a href="/about" data-link="about">${t('hero.about')}</a></p>
         </header>`;
+    }
+
+    /**
+     * The hero's one main action, from this visitor's saves and access:
+     *  · a campaign in progress → the Resume card above is the primary action (the hero just points at it);
+     *  · Core Game Pass owner → choose an industry;
+     *  · everyone else → Start free Chapter 1 (FMCG), the only free industry, without picking it first.
+     * "View a sample report" and "Browse the three industries" are quieter and come after.
+     */
+    _renderHeroActions() {
+        const box = this.page?.querySelector('#pg-hero-actions');
+        if (!box) return;
+        const inProgress = RS.visibleRuns(CS.ownerTag()).filter(isInProgress);
+        const owns = Entitlements.ownsCore();
+        const canFree = Entitlements.canPlay(FREE_INTRO.industryId, 1);
+        const sample = `<button type="button" class="pg-btn pg-btn--secondary" data-action="sample-report" data-placement="pregame_hero">${t('hero.sample')}</button>`;
+        if (inProgress.length) {
+            box.innerHTML = `<p class="pg-hero-commit">${t('hero.back')}</p><div class="pg-btn-row">${sample}<button type="button" class="pg-btn pg-btn--ghost pg-browse" data-action="choose">${t('hero.browse')} ↓</button></div>`;
+        } else if (owns || !canFree) {
+            box.innerHTML = `<div class="pg-btn-row"><button type="button" class="pg-btn pg-btn--primary pg-choose" data-action="choose">${t('hero.choose')} ↓</button>${owns ? '' : sample}</div>`;
+        } else {
+            box.innerHTML = `
+                <div class="pg-btn-row"><button type="button" class="pg-btn pg-btn--primary pg-start-free" data-action="start-free">${t('hero.startFree')}</button></div>
+                <p class="pg-hero-first">${t('hero.startFree.sub')}</p>
+                <p class="pg-hero-commit">${t('hero.commit')}</p>
+                <div class="pg-btn-row">${sample}<button type="button" class="pg-btn pg-btn--ghost pg-browse" data-action="choose">${t('hero.browse')} ↓</button></div>`;
+        }
     }
 
     _pickerHTML() {
@@ -417,9 +459,8 @@ export class PregamePage {
         const active = runs.filter(r => r.status !== 'completed');
         this.page.querySelectorAll('[data-saved]').forEach(tag => { tag.hidden = !active.some(r => r.industryId === tag.closest('.pg-card').dataset.industry); });
         this.page.querySelectorAll('[data-rec]').forEach(tag => { tag.hidden = active.length > 0; });
-        // One dominant action: with a campaign in progress, Continue replaces "Choose your industry"
-        const choose = this.page.querySelector('.pg-choose');
-        if (choose) choose.hidden = active.length > 0;
+        // One dominant action: with a campaign in progress, Resume replaces "Start free Chapter 1"
+        this._renderHeroActions();
     }
 
     _renderJump() {
@@ -458,6 +499,7 @@ export class PregamePage {
                 pv.focus({ preventScroll: true });
             }
             else if (action === 'start') this._start(this.selectedId, 0, 'story', 'preview');
+            else if (action === 'start-free') this._start(FREE_INTRO.industryId, 0, 'story', 'hero_free');
             else if (action === 'cloud') this._openCloud();
             else if (action === 'endless') this._start(el.dataset.industry, 0, 'endless', 'endless');
             else if (action === 'weekly') {
@@ -467,7 +509,7 @@ export class PregamePage {
             }
             else if (action === 'leaderboard') document.dispatchEvent(new CustomEvent('scd:show-leaderboard'));
             else if (action === 'paid') this._openPaid('pregame_access');
-            else if (action === 'sample-report') import('./sample-report.js').then(m => m.openSampleReport({ returnFocus: el }));
+            else if (action === 'sample-report') import('./sample-report.js').then(m => m.openSampleReport({ returnFocus: el, placement: el.dataset.placement || 'pregame_access' }));
             else if (action === 'jump') {
                 const idx = parseInt(page.querySelector('#pg-jump-select').value, 10);
                 if (this._jumpLocked(CHAPTERS[idx].number)) this._openPaid('pregame_chapter_jump');
@@ -507,14 +549,16 @@ export class PregamePage {
         track('start_click', { industry_id: industryId, mode, start_chapter: chapterIndex + 1, has_save: runs > 0, source });
         // A new campaign is a new run — existing runs are never replaced
         setNavMinimal(false);
-        this.onLaunch(industryId, chapterIndex, mode);
+        // A new run from a device that already has runs is a returning player's run, not a first one (run_kind)
+        const returning = mode === 'story' && RS.visibleRuns(CS.ownerTag()).length > 0;
+        this.onLaunch(industryId, chapterIndex, mode, null, null, returning ? { kind: 'returning' } : {});
     }
 
     /** Continue a saved run exactly where it was saved (legacy chapter-end saves: at the next chapter). */
-    _resume(runId) {
+    _resume(runId, source = 'continue_card') {
         const m = RS.getMeta(runId);
         if (!m) return;
-        track('resume_started', { run_id: runId, industry_id: m.industryId, chapter: m.chapterNumber, turn: m.turn, phase: m.phase, snapshot_version: m.format === 'v1-chapter-end' ? 1 : 2, cloud: m.cloud ? 'verified' : 'device' });
+        track('resume_started', { run_id: runId, industry_id: m.industryId, chapter: m.chapterNumber, turn: m.turn, phase: m.phase, snapshot_version: m.format === 'v1-chapter-end' ? 1 : 2, cloud: m.cloud ? 'verified' : 'device', source });
         if (!m.legacyGrant && !Entitlements.canPlay(m.industryId, Math.min(nextChapterOf(m), m.totalChapters || 10))) {
             try { localStorage.setItem('scd_resume_intent', runId); } catch { /* ignore */ }
             this._openPaid('pregame_resume');

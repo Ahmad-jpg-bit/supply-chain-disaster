@@ -14,6 +14,7 @@ import './offer-demo.css';
 import { sampleExcerpt } from '../logic/sample-excerpt.js';
 import { fmtPct } from '../logic/report-content.js';
 import { holdModal } from './modal-focus.js';
+import { track } from '../shared/track.js';
 
 const money = (x) => `${x < 0 ? '−' : ''}${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Math.abs(x))}`;
 const n = (x) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(x);
@@ -21,9 +22,10 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
 
 let current = null;
 
-/** @param {{ returnFocus?: HTMLElement }} [opts] */
+/** @param {{ returnFocus?: HTMLElement, placement?: string }} [opts] placement = where it was opened from (analytics) */
 export function openSampleReport(opts = {}) {
     current?.close();
+    track('sample_report_open', { placement: opts.placement || 'unknown' });
     const ex = sampleExcerpt();
     const { chapter, quarters, insight } = ex;
     const el = document.createElement('div');

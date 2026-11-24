@@ -14,7 +14,7 @@ import { track } from './shared/track.js';
 function initSampleReport() {
   const btn = document.querySelector('[data-sample-report]');
   // Loaded only on request: the page stays light, the report excerpt brings its own styles
-  btn?.addEventListener('click', () => import('./ui/sample-report.js').then(m => m.openSampleReport({ returnFocus: btn })));
+  btn?.addEventListener('click', () => import('./ui/sample-report.js').then(m => m.openSampleReport({ returnFocus: btn, placement: 'pricing' })));
 }
 
 /**

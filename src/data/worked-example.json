@@ -1,0 +1,42 @@
+{
+  "seed": 1,
+  "archetype": "Cash Surplus / Inventory Deficit",
+  "startingStock": 270,
+  "briefings": [
+    "Steady Seas",
+    "Holiday Season Approaching"
+  ],
+  "decision": {
+    "quarter": 1,
+    "ordered": 1000,
+    "expectedReachStock": 972,
+    "expectedArrival": 2,
+    "supplier": "SteadySupply Ltd.",
+    "shipping": "Standard Shipping"
+  },
+  "q1": {
+    "turn": 1,
+    "demand": 944,
+    "sales": 270,
+    "unfilled": 674,
+    "unitsReceived": 0,
+    "endingStock": 0,
+    "crisis": null,
+    "ordered": 1000,
+    "dueQuarter": 2
+  },
+  "q2": {
+    "turn": 2,
+    "demand": 1588,
+    "sales": 972,
+    "unfilled": 1290,
+    "unitsReceived": 972,
+    "endingStock": 0,
+    "crisis": null,
+    "ordered": 1000,
+    "dueQuarter": 3
+  },
+  "q2Estimate": {
+    "expectedArrival": 3
+  }
+}

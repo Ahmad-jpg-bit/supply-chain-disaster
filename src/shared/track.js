@@ -8,7 +8,7 @@
  * instead of being sent, so local testing never pollutes production data.
  */
 
-import { LOCALE } from '../i18n/pregame.js';
+import { LOCALE } from '../i18n/locale.js';
 
 const VARIANT = 'pregame_v2';
 const sentOnce = new Set();
