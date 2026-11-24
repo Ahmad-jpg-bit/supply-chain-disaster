@@ -398,6 +398,40 @@ still includes returning players who start a fresh run from the start page — t
 flag; `guide = 'guided'` is the closest proxy. Runs started before the release have no `run_kind` (treat NULL as
 `new`). No post-release data exists yet; do not claim improvement. GA4 Explorations count users, not runs.
 
+## Trust & conversion release — where do buyers drop off? (release time: see `docs/releases/2026-11-trust-conversion.md`)
+
+Treat any improvement in conversion as a hypothesis until post-release data supports it; nothing has been measured yet.
+Only events after the release timestamp carry the new fields. Excluding test traffic: every event from an automated or
+`?stats=off` browser carries `traffic_type = internal` — exclude it in reports (the GA4 internal-traffic filter is an owner step).
+
+**New (the smallest missing signals; no existing event was renamed or re-triggered):**
+
+| Event / parameter | When | Parameters |
+|---|---|---|
+| `home_cta_click` | a homepage CTA is clicked | `placement` (`hero_primary`, `hero_about`, `hero_new_campaign`, `example_play`, `pricing_free`, `pricing_core`, `pricing_about`, `final_primary`), `visitor` (`fresh` / `resume`: whether the homepage offered Resume), `has_save` |
+| `sample_report_open` | the sample report dialog opens | `placement` (`home_hero`, `home_offer`, `about`, `pregame_hero`, `pregame_access`, `pricing`, `debrief`, `reviews_empty`) |
+| `pregame_view.entry` (new values) | /play opened | `home_begin` (homepage free CTA), `home_resume` (homepage Resume), plus the existing `start_param` / `direct` |
+| `start_click.source` (new values) | a start is chosen | `hero_free` (/play hero), `home_begin`, plus the existing `preview`, `play_again`, `chapter_jump`, `endless`, `weekly` |
+| `resume_started.source` | a saved run is resumed | `continue_card`, `home_resume` |
+| `run_kind = returning` | a run started from /play on a device that already has a run | joins `new`, `free_replay`, `same_conditions` on `game_start`, `run_started` and run progress events |
+
+`run_kind = new` is now **the first run on this device/browser**; a returning player who starts another campaign is
+`returning`, replays are `free_replay` / `same_conditions`. Cleared site data or a second device makes a repeat player look
+`new` again — there is no per-person first-run flag.
+
+**Sales questions → events, denominators, limits** (register `placement`, `source`, `entry`, `visitor`, `run_kind`,
+`eligibility` as event-scoped custom dimensions first; they are not retroactive):
+
+| Question | Events (in order) | Denominator | Known limits |
+|---|---|---|---|
+| Homepage visitors who start a new Guided FMCG campaign and complete Q1 | `page_view` (`/`) → `home_cta_click` (`hero_primary`/`example_play`/`final_primary`/`pricing_free`) → `pregame_view` (`entry = home_begin`) → `start_click` (`source = home_begin`) → `run_started` (`run_kind = new`, `industry_id = fmcg`, `start_chapter = 1`) → `turn_completed` (`turn = 1`, same `run_kind`) | users (or sessions) with `page_view` on `/` | Homepage → /play is user/session-level (GA4 funnel); from `run_started` on it is per `run_id` (BigQuery). Consent, ad blockers and bots change the top count. A `home_begin` that finds a saved campaign does **not** start a run (`pregame_view.in_progress > 0`, `visitor = resume`). |
+| Direct /play visitors who start or resume, and reach Q2 | `pregame_view` (`entry = direct` or `start_param`) → `start_click` (`source = hero_free`/`preview`) **or** `resume_started` (`source = continue_card`) → `turn_completed` (`turn = 2`) | `pregame_view` per page load (one per load) | `pregame_view` counts reloads and bots; `start_click.has_save` and `run_kind = returning` separate returning players from first runs. Resumed runs reach Q2 only if they were saved earlier than Q2 — compare by `run_id` history. |
+| Which placements lead to a sample-report open, an eligible offer view, and a checkout start | `sample_report_open.placement`; `core_offer_view` where `eligibility = eligible` (fires only after the priced button has been on screen); `checkout_start` (same `placement`) | Eligible = `core_offer_view` with `eligibility = eligible`. **Not** all /play sessions: owners, grandfathered players and internal traffic are excluded, and visitors who never reach an offer surface never fire it. | The homepage price and pricing-section CTA are not an offer view: `pricing_core` clicks lead to the paywall dialog (`core_offer_view` with `placement = nav`). A sample-report open is not tied to the later checkout by any ID; link them by user/session in GA4. `purchase_confirmed` undercounts. |
+| Live paid orders in the same period | — (Lemon Squeezy is the source of record) | Orders with `created_at` ≥ the release timestamp, live mode, product 1460354 / variant 2278087 | The Lemon Squeezy API key in Vercel is expired (401): export orders from the Lemon Squeezy dashboard, or read the KV order ledger. Orders cannot be joined to sessions; compare counts by day. |
+
+Free replays and same-conditions replays are excluded from new-run counts by `run_kind`; use `run_kind in (new, returning)`
+for "campaigns started" and `run_kind = new` for first runs on a device.
+
 ## GA4 setup (one-time)
 
 In **Admin → Custom definitions → Create custom dimension**, scope **Event**,
