@@ -2785,7 +2785,7 @@ export class Dashboard {
         const prevRank = this.engine.state.careerRankIndex ?? 0;
         const nextRank = evaluateCareer(prevChapterIdx + 1, this.engine.state.boardConfidence).rankIndex;
         const review = careerReview(prevRank, nextRank,
-            CSCP_DEFINITIONS[allChapters[prevChapterIdx].id]?.domainFull || '');
+            CSCP_DEFINITIONS[allChapters[prevChapterIdx].id]?.topic || '');
         this.engine.state.careerRankIndex = nextRank;
         if (review) renderRankChip(document.querySelector('.hud-right'), nextRank);
 

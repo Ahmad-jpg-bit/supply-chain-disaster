@@ -2,7 +2,7 @@
  * Career progression — your title climbs (or slips) as the campaign advances.
  *
  * Rank tracks progress through the story, nudged by board confidence. Reviews
- * between chapters are framed on the CSCP exam domain you just demonstrated,
+ * between chapters are framed on the concept topic you just practised,
  * so the ladder doubles as curriculum signposting.
  */
 
@@ -33,7 +33,7 @@ export function evaluateCareer(chaptersCompleted, boardConfidence = 70) {
  * Build a between-chapters review comparing old and new rank.
  * @param {number} prevIndex
  * @param {number} newIndex
- * @param {string} domainFull — CSCP domain demonstrated (e.g. "Supply Chain Design")
+ * @param {string} domainFull — the chapter concept topic just practised (e.g. "Inventory planning")
  * @returns {{ direction, title, icon, text } | null} null when unchanged
  */
 export function careerReview(prevIndex, newIndex, domainFull = '') {

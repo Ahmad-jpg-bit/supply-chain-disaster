@@ -1,11 +1,8 @@
 /**
- * CSCP (Certified Supply Chain Professional) concept definitions.
- * One key term per chapter, mapped by chapter ID.
- *
- * Each entry aligns with the APICS CSCP exam domains:
- *   SCD  — Supply Chain Design
- *   SCPE — Supply Chain Planning & Execution
- *   SCIBP — Supply Chain Improvement & Best Practices
+ * Chapter concept cards — one key term per chapter, mapped by chapter ID. These are supply chain concepts that are also
+ * studied for certifications such as ASCM's CSCP, but the cards are NOT mapped to any exam content outline (the current
+ * CSCP outline, version 5.0, has eight modules; the three "domains" the cards used to show belong to an older version).
+ * `domain` is only the card's colour group; `topic` is what the player sees.
  */
 
 export const CSCP_DEFINITIONS = {
@@ -14,7 +11,7 @@ export const CSCP_DEFINITIONS = {
     demand_forecasting: {
         term:       'Mean Absolute Percentage Error (MAPE)',
         domain:     'SCPE',
-        domainFull: 'Supply Chain Planning & Execution',
+        topic:      'Demand forecasting',
         definition:
             'MAPE (mean absolute percentage error) measures forecast accuracy as the average, across periods, of the absolute gap between forecast and actual demand, each gap expressed as a percentage of that period\'s actual demand. A lower MAPE means the forecasts were, on average, closer to what actually sold. Because it is a percentage it can be compared across products of different sizes, but it is undefined when actual demand is zero.',
         whyItMatters:
@@ -28,7 +25,7 @@ export const CSCP_DEFINITIONS = {
     bullwhip_effect: {
         term:       'Bullwhip Effect',
         domain:     'SCPE',
-        domainFull: 'Supply Chain Planning & Execution',
+        topic:      'Demand variability',
         definition:
             'The Bullwhip Effect is the phenomenon where small fluctuations in end-customer demand cause increasingly large swings in orders as they travel upstream through the supply chain. The name came from Procter & Gamble logistics executives who saw it in orders for Pampers; Jay Forrester had analysed demand amplification in supply chains decades earlier, and Lee, Padmanabhan and Whang (1997) set out its main causes.',
         whyItMatters:
@@ -42,7 +39,7 @@ export const CSCP_DEFINITIONS = {
     jit_safety_stock: {
         term:       'Reorder Point (ROP) & Safety Stock',
         domain:     'SCPE',
-        domainFull: 'Supply Chain Planning & Execution',
+        topic:      'Inventory planning',
         definition:
             'The Reorder Point is the inventory position (stock on hand plus stock on order, minus backorders) at which a new order is placed so that stock arrives before you run out. It has two parts: the expected demand during the lead time, plus safety stock, the buffer that covers demand or lead time turning out higher than expected. ROP = (Average demand per day × Lead time in days) + Safety Stock. Safety stock is included in the reorder point, not held on top of it.',
         whyItMatters:
@@ -56,7 +53,7 @@ export const CSCP_DEFINITIONS = {
     risk_management: {
         term:       'Supply Chain Risk Management (SCRM)',
         domain:     'SCD',
-        domainFull: 'Supply Chain Design',
+        topic:      'Supply risk',
         definition:
             'SCRM is the systematic identification, assessment, and mitigation of risks that could disrupt supply chain operations. It encompasses supply risk, demand risk, operational risk, and security risk. Key strategies include dual sourcing, geographic diversification, buffer stock, and business continuity planning (BCP).',
         whyItMatters:
@@ -70,7 +67,7 @@ export const CSCP_DEFINITIONS = {
     total_cost_strategy: {
         term:       'Total Cost of Ownership (TCO)',
         domain:     'SCD',
-        domainFull: 'Supply Chain Design',
+        topic:      'Sourcing and cost',
         definition:
             'TCO is the complete cost of procuring, operating, and retiring an asset or supplier relationship over its full lifecycle. It includes purchase price, transportation, quality failures, inventory holding, warranty, compliance, and end-of-life disposal — often revealing that the cheapest unit price is not the lowest total cost.',
         whyItMatters:
@@ -84,7 +81,7 @@ export const CSCP_DEFINITIONS = {
     logistics_transportation: {
         term:       'Intermodal Transportation',
         domain:     'SCPE',
-        domainFull: 'Supply Chain Planning & Execution',
+        topic:      'Logistics',
         definition:
             'Intermodal transportation is the use of two or more different transport modes (e.g., ship + rail + truck) in a single, seamless journey using standardised containers. It can reduce cost, and sometimes carbon footprint, by assigning each leg to the mode that suits it best. The ISO container is the enabler that made global intermodal possible.',
         whyItMatters:
@@ -98,7 +95,7 @@ export const CSCP_DEFINITIONS = {
     quality_management: {
         term:       'Cost of Quality (COQ)',
         domain:     'SCIBP',
-        domainFull: 'Supply Chain Improvement & Best Practices',
+        topic:      'Quality',
         definition:
             'Cost of Quality is the total cost incurred to achieve and maintain product quality. It has four components: Prevention Costs (training, process design), Appraisal Costs (inspection, testing), Internal Failure Costs (scrap, rework before delivery), and External Failure Costs (returns, recalls, warranty, lost customers). The goal is to invest in prevention to avoid the far greater costs of failure.',
         whyItMatters:
@@ -112,7 +109,7 @@ export const CSCP_DEFINITIONS = {
     sustainability_circular: {
         term:       'Reverse Logistics & Circular Economy',
         domain:     'SCIBP',
-        domainFull: 'Supply Chain Improvement & Best Practices',
+        topic:      'Sustainability and returns',
         definition:
             'Reverse Logistics is the process of moving goods from end-consumer back through the supply chain for return, repair, remanufacturing, recycling, or disposal. The Circular Economy extends this into a design philosophy: products are designed from the outset to be recovered, refurbished, and re-entered into the supply chain — eliminating the concept of "waste."',
         whyItMatters:
@@ -126,7 +123,7 @@ export const CSCP_DEFINITIONS = {
     global_crisis_management: {
         term:       'Business Continuity Planning (BCP)',
         domain:     'SCD',
-        domainFull: 'Supply Chain Design',
+        topic:      'Business continuity',
         definition:
             'Business Continuity Planning is the process of creating systems and procedures to ensure that critical supply chain functions can continue or rapidly recover during and after a major disruption. A BCP includes risk identification, impact analysis, recovery strategies, and regular simulation exercises (tabletop drills).',
         whyItMatters:
@@ -140,7 +137,7 @@ export const CSCP_DEFINITIONS = {
     multi_regional_networks: {
         term:       'Network Design & Nearshoring',
         domain:     'SCD',
-        domainFull: 'Supply Chain Design',
+        topic:      'Network design',
         definition:
             'Supply Chain Network Design is the strategic process of determining the optimal number, location, and capacity of facilities (suppliers, factories, DCs, ports) to minimise total cost while meeting service level requirements. Nearshoring is a network design decision to relocate production or sourcing closer to the end market to reduce lead time, risk, and tariff exposure — at the cost of higher per-unit production cost.',
         whyItMatters:

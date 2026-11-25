@@ -84,9 +84,9 @@ export class DefinitionCard {
                 <!-- Header -->
                 <div class="defcard-header">
                     <div class="defcard-eyebrow">
-                        <span class="defcard-cert-badge">APICS CSCP</span>
+                        <span class="defcard-cert-badge">Concept card</span>
                         <span class="defcard-domain-badge" style="background:${color.bg};border-color:${color.border};color:${color.text};">
-                            ${def.domain} &mdash; ${def.domainFull}
+                            ${def.topic}
                         </span>
                     </div>
                     <div class="defcard-label">Chapter Concept</div>
@@ -109,7 +109,7 @@ export class DefinitionCard {
 
                     <div class="defcard-section defcard-section--relevance">
                         <div class="defcard-section-label">
-                            <span class="defcard-section-icon">&#9642;</span> Why It Matters for CSCP
+                            <span class="defcard-section-icon">&#9642;</span> Why It Matters
                         </div>
                         <p class="defcard-text">${def.whyItMatters}</p>
                     </div>
@@ -117,7 +117,7 @@ export class DefinitionCard {
                     <div class="defcard-exam-tip">
                         <div class="defcard-exam-tip-header">
                             <span class="defcard-tip-icon">&#9998;</span>
-                            <span class="defcard-tip-label">Exam Tip</span>
+                            <span class="defcard-tip-label">Study Tip</span>
                         </div>
                         <p class="defcard-tip-text">${def.examTip}</p>
                     </div>
@@ -132,8 +132,8 @@ export class DefinitionCard {
                 <!-- Footer -->
                 <div class="defcard-footer">
                     <p class="defcard-footer-note">
-                        Preparing for CSCP? This concept appears in the
-                        <strong>${def.domainFull}</strong> exam domain.
+                        Studying for a certification? Check the current exam content outline; this game is not
+                        affiliated with or endorsed by ASCM/APICS.
                     </p>
                     <button class="btn-primary defcard-continue-btn">Got it &mdash; Continue</button>
                 </div>

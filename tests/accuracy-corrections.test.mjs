@@ -314,3 +314,27 @@ test('llms.txt: the safety-stock example is internally consistent and no unsuppo
     assert.match(t, /reorder point, which includes the safety stock, is \(100 × 10\) \+ 52 = 1,052 units/);
     assert.doesNotMatch(t, /lead time standard deviation = 3 days/);
 });
+
+// ── CSCP claims ─────────────────────────────────────────────────────────────
+// ASCM's current CSCP content (version 5.0) has eight modules; the three "domains" the site advertised are from an
+// older version, so nothing may claim a mapping to them, or exam preparation.
+
+test('no learner-facing surface claims the old three CSCP domains, an exam mapping, or unsupported CSCP statistics', () => {
+    const files = ['index.html', 'pricing.html', 'about.html', 'public/llms.txt', 'public/rss.xml', 'src/i18n/pregame.js', 'src/ui/definition-card.js', 'src/data/cscp-definitions.js'];
+    for (const f of files) {
+        const t = read(f).replace(/domain:\s+'(SCD|SCPE|SCIBP)',/g, '').replace(/^\s*(SCD|SCPE|SCIBP):\s+\{.*$/gm, '').replace(/DOMAIN_COLORS\.SCPE/g, '');
+        assert.doesNotMatch(t, /three (APICS )?CSCP (exam )?domains|all 3 APICS|SCIBP —|maps directly to|exam-ready|real APICS CSCP exam concepts|Real Exam Formulas/i, f);
+        assert.doesNotMatch(t, /50,000 professionals|8–12% annually|gold standard certification|CSCP study tool|APICS CSCP prep knowledge/i, f);
+        assert.doesNotMatch(t, /appears in the[^.]*exam domain|Why It Matters for CSCP|>Exam Tip</i, f);
+    }
+    assert.match(read('public/llms.txt'), /version 5\.0\) is organised into eight modules/);
+    assert.match(read('public/llms.txt'), /not mapped to that outline and is not exam preparation material/);
+    assert.match(read('index.html'), /not mapped to ASCM(&rsquo;|')s current CSCP exam content outline/);
+    assert.doesNotMatch(read('public/llms.txt'), /Developer:\*\* NexTrack/, 'no unverified company relationship');
+});
+
+test('concept cards show a topic, and the career line uses it', () => {
+    for (const [id, c] of Object.entries(CSCP_DEFINITIONS)) assert.ok(c.topic && !c.domainFull, id);
+    assert.match(read('src/ui/definition-card.js'), /not\s+affiliated with or endorsed by ASCM\/APICS/);
+    assert.match(read('src/dashboard.js'), /\?\.topic \|\| ''/);
+});

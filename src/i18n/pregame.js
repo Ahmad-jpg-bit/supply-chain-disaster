@@ -187,7 +187,7 @@ const STRINGS = {
         'learn.l3': 'Stock availability vs holding cost, and how safety stock buffers uncertain demand',
         'learn.l4': 'Price vs demand: premium, market and discount strategies',
         'learn.l5': 'How ordering habits amplify swings upstream (the bullwhip effect)',
-        'learn.note': 'Each chapter ends with a definition card for one APICS CSCP concept. The game is practice, not a certification.',
+        'learn.note': 'Each chapter ends with a definition card for one supply chain concept. The game is practice, not exam preparation or a certification.',
 
         // More ways to play
         'more.title': 'More ways to play',
