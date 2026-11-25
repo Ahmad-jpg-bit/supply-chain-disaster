@@ -300,3 +300,17 @@ test('every touched learner-facing module still parses (text-only tests cannot c
         execFileSync(process.execPath, ['--check', fileURLToPath(new URL(`../${f}`, import.meta.url))], { stdio: 'pipe' });
     }
 });
+
+test('llms.txt: the safety-stock example is internally consistent and no unsupported "industry benchmark" is stated', () => {
+    const t = read('public/llms.txt');
+    assert.doesNotMatch(t, /Industry benchmark: A bullwhip ratio above 2\.0/);
+    assert.match(t, /rule of thumb used by this tool, not an industry standard/);
+    assert.match(t, /on-time share of customer demand/);
+    // σ_LTD = 10 × √10 ≈ 31.6; SS = 1.65 × 31.6 ≈ 52; ROP = 100 × 10 + 52 = 1,052
+    const sigmaLTD = 10 * Math.sqrt(10);
+    assert.equal(Math.round(1.65 * sigmaLTD), 52);
+    assert.equal(100 * 10 + Math.round(1.65 * sigmaLTD), 1052);
+    assert.match(t, /standard deviation of 10 units a day/);
+    assert.match(t, /reorder point, which includes the safety stock, is \(100 × 10\) \+ 52 = 1,052 units/);
+    assert.doesNotMatch(t, /lead time standard deviation = 3 days/);
+});
