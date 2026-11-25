@@ -141,7 +141,7 @@ export class DebriefScreen {
                         <div class="debrief-score-pct">${blended}%</div>
                         <div class="debrief-score-title">${grade.title}</div>
                         <div class="debrief-score-breakdown">
-                            Financial ${Math.round(financialPct)}% &nbsp;·&nbsp; Mastery ${overall.percentage}%
+                            Financial ${Math.round(financialPct)}% &nbsp;·&nbsp; Concept score ${overall.percentage}%
                         </div>
                     </div>
                     <div class="debrief-score-stats">
@@ -368,7 +368,7 @@ export class DebriefScreen {
         // Sub-score pills
         const pillY = 207;
         [[`Financial: ${Math.round(financialPct)}%`, ML],
-         [`Mastery: ${overall.percentage}%`, ML + 52],
+         [`Concept score: ${overall.percentage}%`, ML + 52],
          [`${overall.masteredCount}/${overall.totalConcepts} chapters`, ML + 104]].forEach(([label, px]) => {
             rgb(DARK); doc.roundedRect(px, pillY, 48, 9, 2, 2, 'F');
             doc.setFontSize(7.5); doc.setFont('helvetica', 'normal'); txt(MUTED);
@@ -401,7 +401,7 @@ export class DebriefScreen {
         const statBoxes = [
             { label: 'FINAL CASH',         value: fmtMoney(cash) },
             { label: 'ON-TIME SERVICE LEVEL', value: avgSvc !== null ? fmtPct(avgSvc) : '—' },
-            { label: 'CONCEPTS MASTERED',   value: `${overall.masteredCount} / ${overall.totalConcepts}` },
+            { label: 'CHAPTERS MASTERED',   value: `${overall.masteredCount} / ${overall.totalConcepts}` },
             { label: 'AVG BULLWHIP RATIO',  value: avgBW !== null ? avgBW.toFixed(2) : '—' },
         ];
 
@@ -445,7 +445,7 @@ export class DebriefScreen {
         // Chapter mastery bars
         y = guardY(y, 20);
         doc.setFontSize(11); doc.setFont('helvetica', 'bold'); txt(DARK);
-        doc.text('Chapter Mastery', ML, y);
+        doc.text('Chapter Concept Scores', ML, y);
         y += 8;
 
         summaries.forEach((s) => {
@@ -593,7 +593,7 @@ export class DebriefScreen {
             // Score progress bar
             const pct = Math.round((ch.finalScore / 100) * 100);
             doc.setFontSize(7.5); doc.setFont('helvetica', 'normal'); txt(BODY);
-            doc.text(`Mastery: ${ch.finalScore}/100 (${pct}%)`, ML, y);
+            doc.text(`Concept score: ${ch.finalScore}/100 (${pct}%)`, ML, y);
             rgb([226, 232, 240]); doc.rect(ML + 52, y - 3.5, CW - 54, 4.5, 'F');
             if (pct > 0) {
                 rgb(ch.mastered ? GREEN : BLUE);

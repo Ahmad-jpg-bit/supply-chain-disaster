@@ -266,7 +266,7 @@ export class CertificateGenerator {
 
         ctx.font = '12px "Inter", "Segoe UI", Arial, sans-serif';
         ctx.fillStyle = '#94a3b8';
-        ctx.fillText(`${overall.percentage}% Overall Mastery`, infoX, 302);
+        ctx.fillText(`${overall.percentage}% concept score in the simulation`, infoX, 302);
 
         ctx.fillStyle = '#475569';
         ctx.font = '11px "Inter", "Segoe UI", Arial, sans-serif';

@@ -159,7 +159,7 @@ export class DigitalGuide {
         doc.setFontSize(9); doc.setFont('helvetica', 'bold'); txt(LIGHT);
         doc.text(grade.title, W - MR - 24, 198, { align: 'center' });
         doc.setFontSize(8); doc.setFont('helvetica', 'normal'); txt(MUTED);
-        doc.text(`${overall.percentage}% Mastery`, W - MR - 24, 206, { align: 'center' });
+        doc.text(`${overall.percentage}% concept score`, W - MR - 24, 206, { align: 'center' });
 
         // Expansion badge
         if (isExpansion) {
@@ -190,7 +190,7 @@ export class DigitalGuide {
         // Stats grid (2 × 2)
         const statBoxes = [
             { label: 'FINAL CASH',         value: fmtMoney(cash) },
-            { label: 'OVERALL MASTERY',     value: `${overall.percentage}%` },
+            { label: 'CONCEPT SCORE',     value: `${overall.percentage}%` },
             { label: 'CHAPTERS MASTERED',   value: `${overall.masteredCount} / ${overall.totalConcepts}` },
             { label: 'PERFORMANCE GRADE',   value: `${grade.grade}  —  ${grade.title}` },
         ];
@@ -268,7 +268,7 @@ export class DigitalGuide {
 
             // Mastery badge
             const badgeColor = s.mastered ? GREEN : AMBER;
-            const badgeLabel = s.mastered ? 'MASTERED' : 'LEARNING';
+            const badgeLabel = s.mastered ? 'STRONG MATCH' : 'LEARNING';
             rgb(badgeColor);
             doc.roundedRect(W - MR - 28, y + 6, 28, 10, 2, 2, 'F');
             doc.setFontSize(8); doc.setFont('helvetica', 'bold');
@@ -280,7 +280,7 @@ export class DigitalGuide {
             // Score bar
             const pct2 = Math.max(0, Math.min(100, (s.score / s.maxScore) * 100));
             doc.setFontSize(9); doc.setFont('helvetica', 'normal'); txt(BODY);
-            doc.text(`Mastery Score: ${s.score} / ${s.maxScore}  (${Math.round(pct2)}%)`, ML, y);
+            doc.text(`Concept score: ${s.score} / ${s.maxScore}  (${Math.round(pct2)}%)`, ML, y);
             y += 5;
             rgb([226, 232, 240]); doc.rect(ML, y, CW, 4, 'F');
             const bw = (pct2 / 100) * CW;
