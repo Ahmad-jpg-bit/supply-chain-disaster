@@ -1,3 +1,4 @@
+import { bullwhipRatio } from './bullwhip.js';
 export class Analytics {
     constructor(engine) {
         this.engine = engine;
@@ -51,19 +52,9 @@ export class Analytics {
         const history = this.engine.state.history;
         if (history.length < 3) return null;
 
-        const demands = history.map(h => h.demand);
-        const orders  = history.map(h => h.orderQuantity);
-
-        const variance = (arr) => {
-            const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
-            return arr.reduce((sum, x) => sum + Math.pow(x - mean, 2), 0) / arr.length;
-        };
-
-        const varDemand = variance(demands);
-        const varOrders = variance(orders);
-
-        if (varDemand === 0) return varOrders === 0 ? 1.0 : null;
-        return varOrders / varDemand;
+        // Var(orders) ÷ Var(demand) over every quarter played so far. null (undefined) when demand never varied —
+        // not a made-up 1.0; 0 is a valid value (orders never changed). See logic/bullwhip.js.
+        return bullwhipRatio(history.map(h => h.demand), history.map(h => h.orderQuantity));
     }
 
     getCostBreakdownData() {

@@ -36,7 +36,7 @@ export function runExample(seed) {
         e.prepareTurnCrisis();
         e.processTurn({ ...EXAMPLE.order, orderQuantity: EXAMPLE.q2Units });
         const q2 = e.state.history[1];
-        const pick = (r) => ({ turn: r.turn, demand: r.demand, sales: r.sales, unfilled: r.backlog, unitsReceived: r.unitsReceived, endingStock: r.inventory, crisis: r.crisis?.id ?? null, ordered: r.orderQuantity, dueQuarter: r.arrivesOnTurn });
+        const pick = (r) => ({ turn: r.turn, waitingBefore: r.backlogBefore, demand: r.demand, sales: r.sales, unfilled: r.backlog, unitsReceived: r.unitsReceived, endingStock: r.inventory, crisis: r.crisis?.id ?? null, ordered: r.orderQuantity, dueQuarter: r.arrivesOnTurn });
         return {
             seed, archetype: start.archetype, startingStock: start.stock, briefings: e.state.shuffledScenarios[FREE_INTRO.chapterId].slice(0, 2).map(sc => sc.title),
             decision: { quarter: 1, ordered: EXAMPLE.q1Units, expectedReachStock: est1.arrivingUnits, expectedArrival: est1.arrivesOnTurn, supplier: est1.supplier.name, shipping: est1.shippingMethod.name },

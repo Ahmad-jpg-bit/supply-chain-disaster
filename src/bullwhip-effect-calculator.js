@@ -17,15 +17,15 @@ const TIERS = [
 const FAQ = [
   {
     q: 'What is the Bullwhip Effect in supply chain management?',
-    a: 'The Bullwhip Effect (also called the Forrester Effect) describes the phenomenon where small fluctuations in consumer demand cause increasingly large swings in orders as you move upstream through the supply chain — from retailer to wholesaler to manufacturer. It was first described by Jay Forrester at MIT in 1961 and remains one of the most significant causes of supply chain inefficiency.',
+    a: 'The Bullwhip Effect (also called the Forrester Effect) describes the phenomenon where small fluctuations in consumer demand cause increasingly large swings in orders as you move upstream through the supply chain — from retailer to wholesaler to manufacturer. Jay Forrester analysed this kind of demand amplification at MIT in the late 1950s and in his 1961 book Industrial Dynamics; the name \'bullwhip\' comes from Procter & Gamble managers who saw it in orders for Pampers, and Lee, Padmanabhan and Whang described its four main causes in 1997.',
   },
   {
     q: 'How do you calculate the Bullwhip Effect ratio?',
-    a: 'The Bullwhip Ratio is calculated as the variance of orders at a given tier divided by the variance of consumer demand. A ratio of 1.0 means no amplification (perfectly efficient), while a ratio of 3.0 means orders at that tier are three times as variable as consumer demand. The formula is: Bullwhip Ratio = Var(Tier Orders) / Var(Consumer Demand).',
+    a: 'The Bullwhip Ratio is calculated as the variance of orders at a given tier divided by the variance of consumer demand. A ratio of 1.0 means orders at that tier vary as much as consumer demand does; above 1.0 they vary more (amplification), and a ratio of 3.0 means they are three times as variable. The ratio is undefined when consumer demand does not vary at all, and a ratio below 1.0 means the tier\'s orders are smoother than demand, which says nothing by itself about whether they were large enough. The formula is: Bullwhip Ratio = Var(Tier Orders) / Var(Consumer Demand).',
   },
   {
     q: 'What is a good Bullwhip ratio?',
-    a: 'A Bullwhip Ratio below 1.2 is considered efficient — there is minimal demand amplification. Ratios between 1.2 and 1.5 indicate moderate inefficiency that can often be addressed through better information sharing. Ratios above 1.5 are high and indicate significant ordering policy problems. Ratios above 2.5 are critical and typically require fundamental supply chain redesign.',
+    a: 'There is no universal threshold for a good ratio; it depends on the product and the supply chain. As a rule of thumb used by this calculator (not an industry standard), a ratio below 1.2 is labelled efficient, 1.2 to 1.5 moderate, 1.5 to 2.5 high, and above 2.5 critical. The higher the ratio, the more worthwhile it is to look at the causes: forecasting from orders rather than end demand, order batching, price swings and shortage gaming.',
   },
   {
     q: 'How do you reduce the Bullwhip Effect?',
@@ -43,7 +43,10 @@ function variance(arr) {
   return arr.reduce((s, v) => s + (v - mean) ** 2, 0) / arr.length;
 }
 
+const fmtRatio = (r) => (r === null ? '—' : `${r.toFixed(2)}×`);
+
 function getStatus(ratio) {
+  if (ratio === null) return { label: 'UNDEFINED', cls: 'moderate' };
   if (ratio < 1.2) return { label: 'EFFICIENT', cls: 'efficient' };
   if (ratio < 1.5) return { label: 'MODERATE',  cls: 'moderate'  };
   if (ratio < 2.5) return { label: 'HIGH',       cls: 'high'      };
@@ -56,15 +59,16 @@ function compute() {
 
   const consumerVar = vars.consumer;
   const rows = TIERS.map(t => {
-    const ratio  = consumerVar === 0 ? 1 : vars[t.id] / consumerVar;
+    // Undefined (null) when consumer demand never varies: there is nothing to amplify, so no ratio is made up
+    const ratio  = consumerVar === 0 ? null : vars[t.id] / consumerVar;
     return { tier: t.label, variance: vars[t.id], ratio, status: getStatus(ratio), cls: t.cls };
   });
-  // consumer ratio is always 1.0
-  rows[0].ratio = 1.0;
-  rows[0].status = getStatus(1.0);
+  // the consumer tier is the baseline: 1.0 whenever it is defined
+  rows[0].ratio = consumerVar === 0 ? null : 1.0;
+  rows[0].status = getStatus(rows[0].ratio);
 
   const chainRatio = rows[3].ratio;
-  const maxRatio   = Math.max(...rows.map(r => r.ratio));
+  const maxRatio   = Math.max(1, ...rows.map(r => r.ratio).filter(r => r !== null));
   return { rows, chainRatio, maxRatio };
 }
 
@@ -74,8 +78,9 @@ function renderOutput() {
   const chainStatus = getStatus(chainRatio);
 
   // Chain summary
-  document.getElementById('bw-chain-ratio').textContent = `${chainRatio.toFixed(2)}×`;
+  document.getElementById('bw-chain-ratio').textContent = fmtRatio(chainRatio);
   document.getElementById('bw-chain-ratio').style.color =
+    chainRatio === null ? 'var(--text-muted)' :
     chainRatio > 2.5 ? 'var(--danger-color)' :
     chainRatio > 1.5 ? '#f97316' :
     chainRatio > 1.2 ? '#f59e0b' : 'var(--success-color)';
@@ -85,14 +90,14 @@ function renderOutput() {
 
   // Critical banner
   const banner = document.getElementById('bw-critical-banner');
-  banner.style.display = chainRatio > 1.5 ? 'block' : 'none';
+  banner.style.display = chainRatio !== null && chainRatio > 1.5 ? 'block' : 'none';
 
   // Table rows
   rows.forEach(row => {
     const tr = document.getElementById(`bw-row-${row.tier.replace(/ /g, '-').toLowerCase()}`);
     if (!tr) return;
     tr.querySelector('.bw-td-variance').textContent = row.variance.toLocaleString(undefined, { maximumFractionDigits: 0 });
-    tr.querySelector('.bw-td-ratio').textContent    = `${row.ratio.toFixed(2)}×`;
+    tr.querySelector('.bw-td-ratio').textContent    = fmtRatio(row.ratio);
     const badge = tr.querySelector('.bw-status-badge');
     badge.textContent = row.status.label;
     badge.className   = `bw-status-badge bw-status--${row.status.cls}`;
@@ -102,10 +107,10 @@ function renderOutput() {
   rows.forEach(row => {
     const bar = document.getElementById(`bw-bar-${row.tier.replace(/ /g, '-').toLowerCase()}`);
     if (!bar) return;
-    const pct = Math.min(100, (row.ratio / Math.max(maxRatio, 1)) * 100);
+    const pct = row.ratio === null ? 0 : Math.min(100, (row.ratio / Math.max(maxRatio, 1)) * 100);
     bar.style.width     = `${pct}%`;
     bar.className       = `bw-bar-fill bw-bar-fill--${row.status.cls}`;
-    bar.querySelector('.bw-bar-val').textContent = `${row.ratio.toFixed(2)}×`;
+    bar.querySelector('.bw-bar-val').textContent = fmtRatio(row.ratio);
   });
 }
 

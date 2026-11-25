@@ -331,7 +331,7 @@ export class CertificateGenerator {
         ctx.font = '9px "Inter", "Segoe UI", Arial, sans-serif';
         ctx.fillStyle = '#334155';
         ctx.textAlign = 'left';
-        ctx.fillText('Issued by Supply Chain Disaster', 40, footerY + 22);
+        ctx.fillText('Issued by Supply Chain Disaster · a simulation completion certificate, not an ASCM/APICS credential', 40, footerY + 22);
         ctx.textAlign = 'right';
         ctx.fillText('supplychaindisaster.com', W - 40, footerY + 22);
     }

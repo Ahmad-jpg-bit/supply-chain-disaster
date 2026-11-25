@@ -7,16 +7,12 @@
  * Rendered by TurnSummaryCard as the "Concept in action" block.
  */
 
+import { bullwhipRatio } from './bullwhip.js';
+
 const fmt = (n) =>
     new Intl.NumberFormat('en-US', {
         style: 'currency', currency: 'USD', maximumFractionDigits: 0,
     }).format(Math.abs(n));
-
-function variance(arr) {
-    if (arr.length === 0) return 0;
-    const m = arr.reduce((a, b) => a + b, 0) / arr.length;
-    return arr.reduce((s, x) => s + (x - m) ** 2, 0) / arr.length;
-}
 
 /**
  * @param {Object} result  — engine lastTurnResult
@@ -37,22 +33,23 @@ export function getConceptInsight(result, history = []) {
 
     // Stockout → reorder point / safety stock
     if (r.missedSales > 0) {
-        const lostRev = r.sales > 0 ? Math.round(r.missedSales * (r.revenue / r.sales)) : r.missedSales * 120;
+        // Unmet demand is not lost in this game: it waits as backlog and is served first from later stock
+        const delayedRev = r.sales > 0 ? Math.round(r.missedSales * (r.revenue / r.sales)) : r.missedSales * 120;
         return {
             term: 'Reorder Point & Safety Stock',
-            text: `${r.missedSales.toLocaleString()} units short ≈ ${fmt(lostRev)} lost. ROP = (demand × lead time) + safety stock — with a ${r.leadTimeTurns}-turn lead time, stock for a quarter has to be ordered at least ${r.leadTimeTurns} turn${r.leadTimeTurns === 1 ? '' : 's'} ahead.`,
+            text: `${r.missedSales.toLocaleString()} units short. They are not lost: they wait as backlog and are sold first from your next stock, so about ${fmt(delayedRev)} of sales arrives late and the waiting customers cost you satisfaction. The reorder point is the stock level that triggers an order: expected demand over the lead time + safety stock. With a ${r.leadTimeTurns}-quarter lead time, stock for a quarter has to be ordered at least ${r.leadTimeTurns} quarter${r.leadTimeTurns === 1 ? '' : 's'} ahead.`,
         };
     }
 
     // Order variance far exceeding demand variance → bullwhip
     const recent = history.slice(-4);
     if (recent.length >= 3) {
-        const ratio = variance(recent.map(t => t.orderQuantity)) /
-                      (variance(recent.map(t => t.demand)) || 1);
-        if (ratio >= 2) {
+        // Undefined (null) when demand did not vary: there is nothing to amplify, so no insight is claimed
+        const ratio = bullwhipRatio(recent.map(t => t.demand), recent.map(t => t.orderQuantity));
+        if (ratio !== null && ratio >= 2) {
             return {
                 term: 'Bullwhip Effect',
-                text: `Your recent orders swing ${ratio.toFixed(1)}× more than demand does. That amplification is the bullwhip effect — you are reacting to your own past orders, not to customers. Smooth your order sizes toward the demand signal.`,
+                text: `Over your last ${recent.length} quarters your order sizes varied ${ratio.toFixed(1)}× as much as demand did (variance ratio). Orders that swing more than demand amplify it — the bullwhip effect. Ordering closer to what customers actually buy keeps the swings from growing.`,
             };
         }
     }
@@ -61,7 +58,7 @@ export function getConceptInsight(result, history = []) {
     if (r.defectsPassed > 30) {
         return {
             term: 'Cost of Quality (COQ)',
-            text: `${r.defectsPassed.toLocaleString()} defects reached customers — that's external failure cost, the most expensive COQ category. The ${fmt(r.inspectionCost)} you ${r.inspectionCost > 0 ? 'spent' : 'saved'} on inspection is cheap by comparison.`,
+            text: `${r.defectsPassed.toLocaleString()} defects reached customers — that's external failure cost, typically the most expensive COQ category. The ${fmt(r.inspectionCost)} you ${r.inspectionCost > 0 ? 'spent' : 'saved'} on inspection is cheap by comparison.`,
         };
     }
 
@@ -95,7 +92,7 @@ export function getConceptInsight(result, history = []) {
     if (deviation >= 0.15) {
         return {
             term: 'Forecast Error (MAPE)',
-            text: `Actual demand of ${r.demand.toLocaleString()} landed ${Math.round(deviation * 100)}% off the 1,000-unit baseline. That gap is what MAPE measures — and it's exactly why safety stock exists: to absorb the forecast being wrong.`,
+            text: `Actual demand of ${r.demand.toLocaleString()} was ${Math.round(deviation * 100)}% ${r.demand > 1000 ? 'above' : 'below'} the game's 1,000-unit base demand. Forecast error — the gap between a forecast and what actually sells — works the same way, and MAPE averages that gap, as a percentage of actual demand, over many quarters. It is why safety stock exists: to absorb a forecast that turns out wrong.`,
         };
     }
 

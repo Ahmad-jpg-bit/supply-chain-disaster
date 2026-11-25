@@ -38,6 +38,7 @@ import { RECALL_QUESTIONS } from './data/recall-questions.js';
 import { getConceptInsight } from './logic/concept-insights.js';
 import { scenarioText, optionOutcome } from './logic/scenario-text.js';
 import { isBeginnerChapter, openingShortage, arrivesInTime, buildChapterRecap, TRANSFER_QUESTION } from './logic/beginner.js';
+import { readRatio } from './logic/bullwhip.js';
 import { orderOutlook, incomingNow, resultTiming } from './logic/order-timing.js';
 import { REPLAY_PURPOSE, chapterOutcome, compareOutcomes, replayStart } from './logic/replay-conditions.js';
 import { computeProjection } from './ui/planning-workbench.js';
@@ -472,24 +473,12 @@ export class Dashboard {
         }
 
         const rounded = ratio.toFixed(2);
-        let cls, statusText, statusDetail;
-        if (ratio > 2.5) {
-            cls = 'bwr--danger';
-            statusText = 'Severe Amplification';
-            statusDetail = 'Your orders are wildly amplifying demand signals. Classic bullwhip.';
-        } else if (ratio > 1.2) {
-            cls = 'bwr--warning';
-            statusText = 'Amplifying';
-            statusDetail = 'Order variance exceeds demand variance — the bullwhip effect is active.';
-        } else if (ratio >= 0.8) {
-            cls = 'bwr--good';
-            statusText = 'Stable';
-            statusDetail = 'Orders track demand closely. Supply chain is well-calibrated.';
-        } else {
-            cls = 'bwr--good';
-            statusText = 'Dampening';
-            statusDetail = 'Orders are smoother than demand — excellent buffering.';
-        }
+        // The ratio measures how much orders VARY compared with demand — not whether they were enough (logic/bullwhip.js).
+        // A ratio of 0 means the orders never changed; it is shown neutrally, never as good performance.
+        const reading = readRatio(ratio);
+        const cls = { constant: 'bwr--neutral', dampening: 'bwr--good', steady: 'bwr--good', amplifying: 'bwr--warning', severe: 'bwr--danger' }[reading.band] || 'bwr--neutral';
+        const statusText = reading.label;
+        const statusDetail = reading.detail;
 
         el.innerHTML = `
             <div class="bwr-inner">
@@ -497,7 +486,7 @@ export class Dashboard {
                 <span class="bwr-value ${cls}">${rounded}×</span>
                 <span class="bwr-status ${cls}">${statusText}</span>
                 <span class="bwr-desc">${statusDetail}</span>
-                <span class="bwr-formula">Var(Orders) ÷ Var(Demand) — above 1.0 = amplification</span>
+                <span class="bwr-formula">Var(Orders) ÷ Var(Demand), all quarters so far — above 1.0 = orders swing more than demand</span>
             </div>`;
     }
 
@@ -1891,7 +1880,8 @@ export class Dashboard {
         if (ratio > 2.5)       { cls = 'blr--danger';  label = `${r}× SEVERE`; }
         else if (ratio > 1.5)  { cls = 'blr--warning'; label = `${r}× HIGH`; }
         else if (ratio > 1.05) { cls = 'blr--caution'; label = `${r}× AMPLIFYING`; }
-        else                   { cls = 'blr--good';    label = `${r}× STABLE`; }
+        else if (ratio === 0)  { cls = 'blr--neutral'; label = `${r}× ORDERS UNCHANGED`; }   // constant orders: neither stable nor good
+        else                   { cls = 'blr--good';    label = `${r}× NOT AMPLIFYING`; }
 
         ratioEl.textContent = `Bullwhip ratio ${label.toLowerCase()}`;
         ratioEl.className = `bullwhip-live-ratio ${cls}`;
@@ -1904,7 +1894,7 @@ export class Dashboard {
             return arr.reduce((s, x) => s + (x - mean) ** 2, 0) / arr.length;
         };
         const vd = variance(demands);
-        if (vd === 0) return null;
+        if (!(vd > 0)) return null;   // constant demand: ratio undefined (logic/bullwhip.js)
         return variance(orders) / vd;
     }
 

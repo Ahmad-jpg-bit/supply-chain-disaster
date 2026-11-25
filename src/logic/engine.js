@@ -10,6 +10,8 @@ import { DebriefCollector } from '../game/debrief-collector.js';
 import { createWorldMemory, computeWorldEchoes, updateWorldMemory } from './world-memory.js';
 import { evaluateContract, contractTerms } from './negotiation.js';
 import { mulberry32 } from './seeded-rng.js';
+import { bullwhipRatio } from './bullwhip.js';
+import { quarterServiceLevel, chapterServiceLevel, round3 } from './service-level.js';
 
 export const GAME_PHASES = {
     CHAPTER_INTRO: 'PHASE_CHAPTER_INTRO',
@@ -890,9 +892,9 @@ export class GameEngine {
                 inventoryLevel:           result.inventory,
                 demandActual:             result.demand,
                 demandForecast:           _demandForecast,
-                serviceLevel:             (result.sales + result.missedSales) > 0
-                                              ? Math.round(result.sales / (result.sales + result.missedSales) * 1000) / 1000
-                                              : 1,
+                // On-time service level: share of this quarter's new demand served this quarter (units waiting from
+                // earlier quarters are served first) — see logic/service-level.js. Unmet demand is delayed, not lost.
+                serviceLevel:             round3(quarterServiceLevel(result)),
                 cashPosition:             result.cash,
                 supplierSelected:         supplier.name,
                 qualityInspectionEnabled: inspection.id !== 'none',
@@ -952,20 +954,12 @@ export class GameEngine {
                     const _chTurns  = this.state.history.filter(h => h.chapter === _chNum);
                     const _cashEnd  = this.state.cash;
                     const _cashStart = _cashEnd - _chTurns.reduce((s, t) => s + (t.profit || 0), 0);
-                    const _totSales  = _chTurns.reduce((s, t) => s + (t.sales       || 0), 0);
-                    const _totMissed = _chTurns.reduce((s, t) => s + (t.missedSales || 0), 0);
-                    const _avgSvc    = (_totSales + _totMissed) > 0
-                        ? Math.round(_totSales / (_totSales + _totMissed) * 1000) / 1000
-                        : 1;
-                    const _variance = arr => {
-                        const m = arr.reduce((a, b) => a + b, 0) / arr.length;
-                        return arr.reduce((s, x) => s + (x - m) ** 2, 0) / arr.length;
-                    };
+                    const _avgSvc    = round3(chapterServiceLevel(_chTurns));   // volume-weighted on-time service level
                     const _chOrders  = _chTurns.map(t => t.orderQuantity);
                     const _chDemands = _chTurns.map(t => t.demand);
-                    const _bwRatio   = _chTurns.length >= 2
-                        ? Math.round(_variance(_chOrders) / (_variance(_chDemands) || 1) * 100) / 100
-                        : null;
+                    // Var(orders) ÷ Var(demand); null when demand did not vary (undefined, never "÷ 1"); 0 is a valid value
+                    const _bwRaw     = bullwhipRatio(_chDemands, _chOrders);
+                    const _bwRatio   = _bwRaw === null ? null : Math.round(_bwRaw * 100) / 100;
                     const _ms = this.mastery.getChapterSummary(_chId);
                     const _chCrises = _chTurns
                         .filter(t => t.crisis)

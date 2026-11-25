@@ -15,25 +15,25 @@ export const RECALL_QUESTIONS = {
         asker: 'CFO',
         question: 'Our forecast ran a 20% MAPE last year. What does that actually mean for operations?',
         options: [
-            'On average, our forecast missed actual demand by 20% — roughly 1 in 5 units was excess stock or a stockout',
+            'On average, our forecasts missed actual demand by about 20% (as a percentage of actual demand), over or under',
             'We lost 20% of revenue to forecasting software costs',
             'Demand grew 20% faster than we projected each quarter',
         ],
         correctIndex: 0,
-        explanation: 'MAPE is the average absolute percentage gap between forecast and actual demand. A 20% MAPE means every fifth unit was planned wrong — either cash tied up in excess inventory or a missed sale.',
+        explanation: 'MAPE is the average absolute percentage gap between forecast and actual demand. A 20% MAPE means the typical miss was about a fifth of actual demand — not that one unit in five was wrong. Stock set to the forecast ends up in excess after a high miss and short after a low one.',
     },
 
     bullwhip_effect: {
         concept: 'Bullwhip Effect',
         asker: 'VP of Manufacturing',
-        question: 'Retail demand only moved 5%, but our factory orders swung 40%. What is going on?',
+        question: 'In this hypothetical, retail demand moved only 5%, but our factory orders swung 40%. What is going on?',
         options: [
             'Our factory is simply overproducing to hit utilisation targets',
             'The bullwhip effect — small demand changes amplify upstream as each tier adds its own buffer',
             'Seasonal demand — the swing will cancel out next quarter',
         ],
         correctIndex: 1,
-        explanation: 'That amplification is the bullwhip effect. Each tier reacts to orders (not real demand) and pads its own buffer, so a 5% retail flick becomes a 40% crack at the factory. The cure is sharing demand data downstream-to-upstream.',
+        explanation: 'That amplification is the bullwhip effect. Each tier plans from the orders it receives rather than from end-customer demand, and batching, shortage gaming and price swings add to it, so a small change at retail can become a much larger one at the factory (the 5% and 40% here are illustrative, not measured). Sharing demand data across tiers is a main remedy.',
     },
 
     jit_safety_stock: {
@@ -72,7 +72,7 @@ export const RECALL_QUESTIONS = {
             'Only if B is in a different country than A',
         ],
         correctIndex: 1,
-        explanation: 'TCO counts everything after the invoice: quality failures, expedited freight, inspection, carrying cost of longer lead times. A 20% cheaper unit price can easily carry 35–50% higher total cost.',
+        explanation: 'TCO counts everything after the invoice: quality failures, expedited freight, inspection, carrying cost of longer lead times. A cheaper unit price can end up carrying a higher total cost once those are added.',
     },
 
     logistics_transportation: {
@@ -85,7 +85,7 @@ export const RECALL_QUESTIONS = {
             'It is always faster than road on every lane',
         ],
         correctIndex: 0,
-        explanation: 'Intermodal moves one container across ship, rail, and truck legs, using each mode where it is cheapest. You trade some speed and flexibility for dramatically lower cost per unit-mile.',
+        explanation: 'Intermodal moves one container across ship, rail, and truck legs, using each mode where it suits best. You typically trade some speed and flexibility for a lower cost per unit moved.',
     },
 
     quality_management: {

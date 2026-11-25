@@ -30,7 +30,7 @@ const GRADES = [
 ];
 
 const GRADE_INTERPRETATIONS = {
-    S: 'Exceptional performance. You consistently chose optimal strategies, minimised risk, and demonstrated mastery of all supply chain concepts. You are prepared for senior supply chain leadership roles.',
+    S: 'Exceptional performance in this simulation. Your responses matched the chapter concepts consistently and you managed risk well. The grade reflects your play in the game; it is not a professional assessment or a prediction of workplace performance.',
     A: 'Strong performance. You showed deep understanding of core supply chain principles with occasional conservative trade-offs. Your risk management approach was sound throughout.',
     B: 'Solid performance. You grasped the fundamentals and made mostly sound decisions. Focusing on the weaker chapters below will elevate your strategic thinking to the next level.',
     C: 'Developing performance. You encountered challenges in several areas. Reviewing each chapter\'s key concepts and replaying will significantly reinforce your decision-making instincts.',

@@ -16,6 +16,7 @@
   },
   "q1": {
     "turn": 1,
+    "waitingBefore": 0,
     "demand": 944,
     "sales": 270,
     "unfilled": 674,
@@ -27,6 +28,7 @@
   },
   "q2": {
     "turn": 2,
+    "waitingBefore": 674,
     "demand": 1588,
     "sales": 972,
     "unfilled": 1290,

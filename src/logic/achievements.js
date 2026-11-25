@@ -6,6 +6,8 @@
  * unlocked achievements are returned for the toast.
  */
 
+import { bullwhipRatio, ordersVaried } from './bullwhip.js';
+
 const STORAGE_KEY = 'scd_achievements';
 
 export const ACHIEVEMENT_DEFS = {
@@ -13,7 +15,7 @@ export const ACHIEVEMENT_DEFS = {
         icon: '🎢',
         name: 'Bullwhip Tamer',
         concept: 'Bullwhip Effect',
-        desc: 'Finished a chapter with a bullwhip ratio under 1.5 — your orders tracked demand instead of amplifying it.',
+        desc: 'Finished a chapter whose order sizes varied (you responded to demand) but by less than 1.5× as much as demand did (bullwhip ratio under 1.5) — you followed demand without amplifying it.',
     },
     tco_hawk: {
         icon: '🦅',
@@ -94,13 +96,11 @@ export function checkChapterAchievements(chapterTurns) {
     if (!chapterTurns || chapterTurns.length < 3) return [];
     const ids = [];
 
-    const variance = (arr) => {
-        const m = arr.reduce((a, b) => a + b, 0) / arr.length;
-        return arr.reduce((s, x) => s + (x - m) ** 2, 0) / arr.length;
-    };
-    const bw = variance(chapterTurns.map(t => t.orderQuantity)) /
-               (variance(chapterTurns.map(t => t.demand)) || 1);
-    if (bw < 1.5) ids.push('bullwhip_tamer');
+    // Defined only when demand varied (never "÷ 1"); and only when the orders themselves varied — a chapter of constant
+    // or zero orders has a ratio of 0 but did not follow demand at all, so it does not earn this badge.
+    const orders = chapterTurns.map(t => t.orderQuantity);
+    const bw = bullwhipRatio(chapterTurns.map(t => t.demand), orders);
+    if (bw !== null && ordersVaried(orders) && bw < 1.5) ids.push('bullwhip_tamer');
 
     const totalSales = chapterTurns.reduce((s, t) => s + (t.sales || 0), 0);
     const landed = chapterTurns.reduce((s, t) =>

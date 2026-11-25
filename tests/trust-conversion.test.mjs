@@ -122,7 +122,7 @@ test('worked example: every figure on the homepage matches the recorded run', ()
     const needed = [
         ex.startingStock, ex.decision.ordered, ex.q1.demand, ex.q1.sales, ex.q1.unfilled,
         ex.decision.expectedReachStock, ex.decision.ordered - ex.decision.expectedReachStock,
-        ex.q2.demand, ex.q2.sales, ex.q2.unfilled,
+        ex.q2.demand, ex.q2.sales, ex.q2.unfilled, ex.q2.waitingBefore,
     ];
     for (const n of needed) assert.ok(text.includes(fmt(n)), `homepage example shows ${fmt(n)}`);
     assert.ok(text.includes(ex.decision.supplier), 'names the supplier');
@@ -131,7 +131,7 @@ test('worked example: every figure on the homepage matches the recorded run', ()
     // the table rows
     for (const [q, r] of [['Q1', ex.q1], ['Q2', ex.q2]]) {
         const row = section.match(new RegExp(`<th scope="row">${q}</th>([\\s\\S]*?)</tr>`))[1].replace(/<[^>]*>/g, ' ').trim().split(/\s+/).map(x => Number(x.replace(/,/g, '')));
-        assert.deepEqual(row, [r.demand, r.unitsReceived, r.sales, r.unfilled], q);
+        assert.deepEqual(row, [r.waitingBefore, r.demand, r.unitsReceived, r.sales, r.unfilled], q);
     }
 });
 
