@@ -114,7 +114,7 @@ test('older save with insufficient history: shown as —, never the old number u
 test('restoring a real snapshot: current records are unchanged; stripped legacy records are rebuilt to the same figures', () => {
     withSeed(11, () => {
         const engine = playCampaign(GameEngine, GAME_PHASES, { industryId: 'fmcg' });
-        const current = DebriefCollector.getFullReport();
+        const current = JSON.parse(JSON.stringify(DebriefCollector.getFullReport()));
         const gs = JSON.parse(JSON.stringify(buildSnapshot(engine, {})));   // as storage would keep it
         const again = new GameEngine();
         again.init('fmcg', true, 0);
