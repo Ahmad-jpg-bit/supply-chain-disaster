@@ -74,7 +74,7 @@ export const CSCP_DEFINITIONS = {
             'TCO is a widely used sourcing framework. It helps explain why companies sometimes pay a premium supplier price, why reshoring can make financial sense despite higher wages, and why quality failures often cost more than preventing them.',
         examTip:
             'A typical TCO exercise compares two suppliers with different unit prices, lead times and defect rates. Calculate total annual cost including shipping, quality costs and holding costs, not just the per-unit price.',
-        memoryHook: 'TCO = "true cost of ownership." The sticker price is the tip of the iceberg. The 2016 Samsung Galaxy Note 7 recall, which cost Samsung billions of dollars, showed how large the costs after the sale can be.',
+        memoryHook: 'TCO = "true cost of ownership." The sticker price is the tip of the iceberg. Samsung’s Galaxy Note7 recall in 2016 is a reminder that costs can keep arriving after the sale.',
     },
 
     // Chapter 6 — Logistics & Transportation

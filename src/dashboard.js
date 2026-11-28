@@ -1128,7 +1128,9 @@ export class Dashboard {
     }
 
     renderChapterIntro() {
-        const chapter = this.engine.state.currentChapter;
+        // Text comes from the current data: saved games carry copies of chapters that may hold outdated wording
+        const saved = this.engine.state.currentChapter;
+        const chapter = saved && ([...CHAPTERS, ...EXPANSION_CHAPTERS].find(c => c.id === saved.id) || saved);
         if (chapter) this._progressEvent('chapter_started', `cs${chapter.number}`, { chapter: chapter.number });
         if (!chapter) return;
 
@@ -1144,6 +1146,7 @@ export class Dashboard {
             realWorldExample: typeof chapter.realWorldExample === 'object'
                 ? (chapter.realWorldExample[industryId] || Object.values(chapter.realWorldExample)[0])
                 : chapter.realWorldExample,
+            realWorldSource: chapter.realWorldSource?.[industryId] || null,
             // Pass expansion flag through so ConceptCard can optionally style it
             isExpansion: Boolean(chapter.expansionOnly)
         };
@@ -1400,6 +1403,7 @@ export class Dashboard {
                 </div>
             </div>
             <div class="story-text" aria-live="polite"></div>
+            <p class="story-fiction">Fictional scenario: the companies, events and figures are invented game inputs.</p>
             <div class="story-options story-options--pending">${optionsHTML}</div>
         `;
 

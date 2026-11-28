@@ -236,7 +236,7 @@ test('no concept card or recall question claims exam frequency, guarantees, or u
         assert.doesNotMatch(text, /\b85% of original value\b|35–50% higher|\$3 billion|always the most expensive|Prevention is always/i);
     }
     assert.match(CSCP_DEFINITIONS.quality_management.whyItMatters, /rule of thumb.*not a measured ratio/);
-    assert.match(CSCP_DEFINITIONS.total_cost_strategy.memoryHook, /2016 Samsung Galaxy Note 7/);
+    assert.match(CSCP_DEFINITIONS.total_cost_strategy.memoryHook, /Galaxy Note7 recall in 2016/);
     assert.match(CSCP_DEFINITIONS.sustainability_circular.whyItMatters, /Extended Producer Responsibility/);
 });
 

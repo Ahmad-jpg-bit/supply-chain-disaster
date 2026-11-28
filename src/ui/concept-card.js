@@ -34,8 +34,9 @@ export class ConceptCard {
                         </ul>
                     </div>
                     <div class="concept-example">
-                        <h4>Real-World Example</h4>
+                        <h4>${chapter.realWorldSource ? 'Real-World Example' : 'Illustrative Example'}</h4>
                         <p>${chapter.realWorldExample}</p>
+                        ${chapter.realWorldSource ? `<p class="concept-source">Source: <a href="${chapter.realWorldSource.url}" target="_blank" rel="noopener noreferrer">${chapter.realWorldSource.label}</a></p>` : ''}
                     </div>
                 </div>
                 <div class="concept-dismiss-row">

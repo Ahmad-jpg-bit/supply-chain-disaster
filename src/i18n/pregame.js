@@ -157,7 +157,7 @@ const STRINGS = {
         'preview.decisions.body': 'Respond to the quarter’s briefing (three options), then set supplier, shipping, order quantity, pricing, quality inspection and safety-stock target. A breaking crisis can still land before the quarter resolves.',
         'preview.practice.h': 'What you’ll practise first',
         'preview.practice.body': 'Chapters 1–3 cover {c1}, {c2} and {c3}. Seven more chapters follow, through risk, cost of ownership, logistics, quality, sustainability and global networks.',
-        'preview.case.h': 'Chapter 1 case study in this industry',
+        'preview.case.h': 'Chapter 1 example in this industry (illustrative)',
         'preview.sample.summary': 'Preview a real Chapter 1 briefing',
         'preview.sample.note': 'Preview only — briefings come in a random order, so yours may differ. Outcomes aren’t shown and nothing is saved.',
         'preview.demo.summary': 'Try one Electronics decision (about 30 seconds)',

@@ -59,7 +59,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'new_competitor',
             title: 'New Competitor Enters Market',
-            text: 'VeloTech — a Singapore-based competitor backed by $40M in Series B funding — launched last week at pricing 12% below yours. Retail intelligence shows them winning shelf space at Target and Walmart already. Their first-month tracking data suggests they\'re taking roughly 15% of your category. Your forecast was built assuming sole market leadership. How do you adjust?',
+            text: 'VeloTech — a Singapore-based competitor backed by $40M in Series B funding — launched last week at pricing 12% below yours. Retail intelligence shows them winning shelf space at two of your largest retail accounts already. Their first-month tracking data suggests they\'re taking roughly 15% of your category. Your forecast was built assuming sole market leadership. How do you adjust?',
             highlightNode: 'store',
             options: [
                 {
@@ -85,7 +85,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'ai_forecast_engine',
             title: 'AI Demand Sensing',
-            text: 'Crisp.co is pitching a demand sensing platform that ingests 3M daily POS signals, social trends, and weather data to forecast demand 30 days out. Their case study: a CPG brand cut forecast error from 22% MAPE to 8% in 6 months. Cost: $8,400/month. Catch: the model has never been trained on your product category and your planners have no idea how it weights signals. How do you deploy it?',
+            text: 'A software vendor is pitching a demand sensing platform that ingests 3M daily POS signals, social trends, and weather data to forecast demand 30 days out. Their case study: a CPG brand cut forecast error from 22% MAPE to 8% in 6 months. Cost: $8,400/month. Catch: the model has never been trained on your product category and your planners have no idea how it weights signals. How do you deploy it?',
             highlightNode: 'warehouse',
             options: [
                 {
@@ -115,7 +115,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'retailer_panic',
             title: 'The Bullwhip Surge',
-            text: 'A TikTok video showing your product used in a DIY hack hit 14M views in 48 hours. Your top 3 retail accounts — Costco, Amazon, and Home Depot — are now submitting a combined rush order of about 3× their normal quarterly volume. Your demand planners pulled the actual POS data: consumer sell-through is up only 28%. The retailers are padding safety stock, not selling more product. Do you match the retailer orders or anchor to the consumer data?',
+            text: 'A TikTok video showing your product used in a DIY hack hit 14M views in 48 hours. Your top 3 retail accounts are now submitting a combined rush order of about 3× their normal quarterly volume. Your demand planners pulled the actual POS data: consumer sell-through is up only 28%. The retailers are padding safety stock, not selling more product. Do you match the retailer orders or anchor to the consumer data?',
             highlightNode: 'factory',
             options: [
                 {
@@ -141,7 +141,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'control_tower_visibility',
             title: 'Control Tower Visibility',
-            text: 'You work with 14 logistics partners across 6 countries, but visibility ends the moment goods leave your factory dock. Last month, a shipment sat in a Busan warehouse for 11 days — you found out when a retail buyer called asking where their order was. A Resilinc control tower integration promises real-time shipment tracking, but every partner must open their WMS data to the platform. Two of your major distributors have already flagged data-sharing concerns. How do you roll it out?',
+            text: 'You work with 14 logistics partners across 6 countries, but visibility ends the moment goods leave your factory dock. Last month, a shipment sat in a Busan warehouse for 11 days — you found out when a retail buyer called asking where their order was. A control tower integration promises real-time shipment tracking, but every partner must open their WMS data to the platform. Two of your major distributors have already flagged data-sharing concerns. How do you roll it out?',
             highlightNode: 'warehouse',
             options: [
                 {
@@ -249,7 +249,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'automation_vs_flexibility',
             title: 'Automation vs. Flexibility',
-            text: 'Assembly Line 3 handles 6 different SKUs. Average changeover time: 87 minutes — a figure your Toyota Production System consultant called "career-ending." A Fanuc robotic cell would bring it to 9 minutes, but the $1.4M investment requires reducing headcount on that line by 30%. The union represents 340 workers at this facility and the rumor is already spreading. Your production manager needs a decision before the next union rep meeting in 5 days.',
+            text: 'Assembly Line 3 handles 6 different SKUs. Average changeover time: 87 minutes — a figure your lean manufacturing consultant called "career-ending." A robotic changeover cell would bring it to 9 minutes, but the $1.4M investment requires reducing headcount on that line by 30%. The union represents 340 workers at this facility and the rumor is already spreading. Your production manager needs a decision before the next union rep meeting in 5 days.',
             highlightNode: 'factory',
             options: [
                 {
@@ -275,7 +275,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'delayed_shipment',
             title: 'Delayed Shipment',
-            text: 'Friday 4:47pm — an email from Foxlink Technology, your primary PCB supplier and 65% of your component volume: their Zhengzhou facility is under an emergency lockdown. The $340,000 component shipment scheduled to arrive Monday is frozen in their warehouse. Under your current JIT policy the line has 3 days of PCB components left. Production stops Wednesday morning unless something changes. What\'s your move?',
+            text: 'Friday 4:47pm — an email from Northgate Circuits, your primary PCB supplier and 65% of your component volume: their Zhengzhou facility is under an emergency lockdown. The $340,000 component shipment scheduled to arrive Monday is frozen in their warehouse. Under your current JIT policy the line has 3 days of PCB components left. Production stops Wednesday morning unless something changes. What\'s your move?',
             highlightNode: 'truck',
             options: [
                 {
@@ -331,7 +331,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'digital_twin_risk',
             title: 'Digital Twin Warning',
-            text: 'Your Llamasoft digital twin is running a Monte Carlo simulation on the next 90 days. It\'s flagging a 68% probability of severe congestion at the Port of Los Angeles — vessel backlog is building and labor contract negotiations expire in 6 weeks. Pre-positioning inventory to East Coast ports would cost $420,000 in incremental freight. Staying the course costs nothing — unless the model is right. The last time you ignored a 68% signal, it cost $1.1M in air freight to recover. What do you do?',
+            text: 'Your supply chain digital twin is running a Monte Carlo simulation on the next 90 days. It\'s flagging a 68% probability of severe congestion at the Port of Los Angeles — vessel backlog is building and labor contract negotiations expire in 6 weeks. Pre-positioning inventory to East Coast ports would cost $420,000 in incremental freight. Staying the course costs nothing — unless the model is right. The last time you ignored a 68% signal, it cost $1.1M in air freight to recover. What do you do?',
             highlightNode: 'ship',
             options: [
                 {
@@ -357,7 +357,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'supplier_collapse',
             title: 'Supplier Insolvency',
-            text: 'Monday morning: Tian Hao Industrial — your sole-source supplier for precision-stamped chassis components representing 60% of your BOM by cost — has filed for Chapter 11 in the Shenzhen courts. They hold $1.2M of your open purchase orders. Your current inventory of chassis parts will run out in 18 days. After that, the production line stops. Your risk management plan lists two pre-vetted options — but each has a cost.',
+            text: 'Monday morning: Tian Hao Industrial — your sole-source supplier for precision-stamped chassis components representing 60% of your BOM by cost — has entered bankruptcy proceedings in a Shenzhen court. They hold $1.2M of your open purchase orders. Your current inventory of chassis parts will run out in 18 days. After that, the production line stops. Your risk management plan lists two pre-vetted options — but each has a cost.',
             highlightNode: 'supplier',
             options: [
                 {
@@ -383,7 +383,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'nearshore_or_offshore',
             title: 'Nearshore or Offshore?',
-            text: 'A US trade delegation just announced a Section 301 review of electronics components from your primary manufacturing region — a process that historically precedes 25-45% tariffs within 9 months. Your Shenzhen line produces 78% of your volume at a landed cost of $48/unit. A Monterrey, Mexico facility quotes $56/unit with 2-week lead time (vs. 8 weeks from Asia). The Q3 capital allocation deadline is in 3 weeks. Once you commit capital, reversing course mid-year costs an additional $800,000.',
+            text: 'The US Trade Representative has just opened a Section 301 investigation into electronics components from your primary manufacturing region. Your advisers think tariffs of 25-45% within 9 months are a real possibility. Your Shenzhen line produces 78% of your volume at a landed cost of $48/unit. A Monterrey, Mexico facility quotes $56/unit with 2-week lead time (vs. 8 weeks from Asia). The Q3 capital allocation deadline is in 3 weeks. Once you commit capital, reversing course mid-year costs an additional $800,000.',
             highlightNode: 'factory',
             options: [
                 {
@@ -409,7 +409,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'trade_war',
             title: 'Trade War',
-            text: 'The White House announced Section 232 tariffs of 25% on consumer electronics components from China, effective in 60 days. That raises the cost of every affected component by a quarter. Your share price is down 8% on the news. Competitors are scrambling. The board wants a response strategy before markets open tomorrow.',
+            text: 'The US government announced Section 301 tariffs of 25% on consumer electronics components from China, effective in 60 days. That raises the cost of every affected component by a quarter. Your share price is down 8% on the news. Competitors are scrambling. The board wants a response strategy before markets open tomorrow.',
             highlightNode: 'ship',
             options: [
                 {
@@ -439,7 +439,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'last_mile_dilemma',
             title: 'The Last Mile Dilemma',
-            text: 'Your 3PL bill is up 31% year-on-year, and the breakdown is uncomfortable: last-mile delivery is 53% of total freight spend, averaging 8.3 miles per stop. Amazon\'s same-day delivery guarantee has permanently reset customer expectations. Your Columbus regional hub can\'t match it without going to premium courier rates that wipe out your margin. Three options are modelled out. Which do you choose?',
+            text: 'Your 3PL bill is up 31% year-on-year, and the breakdown is uncomfortable: last-mile delivery is 53% of total freight spend, averaging 8.3 miles per stop. Same-day delivery from large online retailers has reset customer expectations. Your Columbus regional hub can\'t match it without going to premium courier rates that wipe out your margin. Three options are modelled out. Which do you choose?',
             highlightNode: 'truck',
             options: [
                 {
@@ -491,7 +491,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'trade_compliance_maze',
             title: 'Trade Compliance Maze',
-            text: 'Your EU expansion goes live in 90 days: France, Germany, and Italy simultaneously. Each country requires country-specific REACH restricted-substance declarations, CE recertification, and customs broker documentation. Your US compliance team says they can handle it manually. Your EU customs consultant says you need a trade management software platform at €24,000 upfront — or you risk container seizures. A competitor\'s container was held 6 weeks in Hamburg last year over a single incorrect HS code classification, costing €310,000 in delays and penalties.',
+            text: 'Your EU expansion goes live in 90 days: France, Germany, and Italy simultaneously. REACH substance obligations and CE marking apply across the EU, and each country adds its own customs broker and registration paperwork. Your US compliance team says they can handle it manually. Your EU customs consultant says you need a trade management software platform at €24,000 upfront — or you risk container seizures. A competitor\'s container was held 6 weeks in Hamburg last year over a single incorrect HS code classification, costing €310,000 in delays and penalties.',
             highlightNode: 'truck',
             options: [
                 {
@@ -502,7 +502,7 @@ export const CHAPTER_SCENARIOS = {
                 },
                 {
                     label: 'Handle Manually (Save on Software)',
-                    outcomeText: 'Your team missed a restricted-substance declaration in Country B. An entire container was seized at customs for 6 weeks. The fine alone exceeded the software cost you "saved."',
+                    outcomeText: 'Your team missed a required substance declaration for Country B. An entire container was seized at customs for 6 weeks. The fine alone exceeded the software cost you "saved."',
                     conceptAlignment: 'risky',
                     modifiers: { leadTime: 4, unitCost: 1.3, customerSatisfaction: -20 }
                 },
@@ -517,7 +517,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'blockchain_freight',
             title: 'Blockchain Freight Tracking',
-            text: 'Freight disputes cost you $2.1M last year — mostly arguments over damage handoff liability between your 3 ocean carriers, 2 inland truckers, and 3 customs brokers. The TradeLens consortium (backed by Maersk and IBM) promises immutable event timestamps across all parties, cutting dispute resolution from weeks to hours. Your two largest ocean carriers — Maersk and Hapag-Lloyd — are already on the platform. Your inland trucking partners are not. How do you proceed?',
+            text: 'Freight disputes cost you $2.1M last year — mostly arguments over damage handoff liability between your 3 ocean carriers, 2 inland truckers, and 3 customs brokers. A shared-ledger consortium backed by two large carriers promises immutable event timestamps across all parties, cutting dispute resolution from weeks to hours. Your two largest ocean carriers are already on the platform. Your inland trucking partners are not. How do you proceed?',
             highlightNode: 'warehouse',
             options: [
                 {
@@ -547,7 +547,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'defect_discovery',
             title: 'Defect Discovery',
-            text: '6:00pm Wednesday: your QA lead ran AQL Level II sampling on the latest production batch, due to ship to Home Depot at 8:00am tomorrow. Result: 4.2% defect rate, double the 2.0% AQL threshold. Full rework takes 12 days. Home Depot\'s penalty clause for a missed delivery is $45,000 plus potential delisting. Your team has 14 hours and three options.',
+            text: '6:00pm Wednesday: your QA lead ran AQL Level II sampling on the latest production batch, due to ship to a national home-improvement retailer at 8:00am tomorrow. Result: 4.2% defect rate, double the 2.0% AQL threshold. Full rework takes 12 days. The retailer\'s penalty clause for a missed delivery is $45,000 plus potential delisting. Your team has 14 hours and three options.',
             highlightNode: 'factory',
             options: [
                 {
@@ -599,7 +599,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'iot_quality_sensors',
             title: 'IoT Quality Sensors',
-            text: 'Line 4 has a 3.8% defect rate — nearly double your factory average. Root cause: a torque variability issue on the press that only manifests during high-run-rate shifts. Human inspectors catch defects after they\'re already made. A Samsara IoT installation with an Azure ML model trained on vibration signatures could catch it in real time — $210,000 for Line 4 alone, $1.26M for all 6 lines. Your quality director has the ROI model ready. How do you proceed?',
+            text: 'Line 4 has a 3.8% defect rate — nearly double your factory average. Root cause: a torque variability issue on the press that only manifests during high-run-rate shifts. Human inspectors catch defects after they\'re already made. An IoT sensor system with a machine-learning model trained on vibration signatures could catch it in real time — $210,000 for Line 4 alone, $1.26M for all 6 lines. Your quality director has the ROI model ready. How do you proceed?',
             highlightNode: 'factory',
             options: [
                 {
@@ -655,7 +655,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'carbon_reporting',
             title: 'Carbon Reporting Mandate',
-            text: 'The EU Corporate Sustainability Reporting Directive (CSRD) applies to your fiscal year starting January 1st — 9 months away. You must report full Scope 3 emissions, covering your suppliers\' manufacturing footprint. Your current measurement covers Scope 1 and 2 only — about 28% of your actual carbon exposure. Accurate Scope 3 data requires emissions reports from 47 suppliers across 11 countries. Some of your largest suppliers have never measured their own emissions. Clock is ticking.',
+            text: 'In this scenario your company comes under the EU Corporate Sustainability Reporting Directive (CSRD) for the fiscal year starting January 1st — 9 months away. Your climate disclosures must include material Scope 3 emissions, including your suppliers\' manufacturing footprint. Your current measurement covers Scope 1 and 2 only — about 28% of your actual carbon exposure. Accurate Scope 3 data requires emissions reports from 47 suppliers across 11 countries. Some of your largest suppliers have never measured their own emissions. Clock is ticking.',
             highlightNode: 'factory',
             options: [
                 {
@@ -681,7 +681,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'ethical_sourcing_crisis',
             title: 'Ethical Sourcing Crisis',
-            text: 'Sunday evening: The Guardian publishes a 3,000-word investigation linking your brand to forced overtime and below-minimum wages at a tier-2 stitching sub-contractor in Bangladesh — a factory you\'ve never audited because your tier-1 supplier manages that relationship. The article has 140,000 shares by Monday morning. Two activist groups are organizing a Twitter boycott. Your PR firm says you have a 6-hour window to set the narrative before the evening news cycle locks in the story.',
+            text: 'Sunday evening: A national newspaper publishes a 3,000-word investigation linking your brand to forced overtime and below-minimum wages at a tier-2 stitching sub-contractor in Bangladesh — a factory you\'ve never audited because your tier-1 supplier manages that relationship. The article has 140,000 shares by Monday morning. Two activist groups are organizing a social media boycott. Your PR firm says you have a 6-hour window to set the narrative before the evening news cycle locks in the story.',
             highlightNode: 'supplier',
             options: [
                 {
@@ -707,7 +707,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'green_workforce_transition',
             title: 'Green Workforce Transition',
-            text: 'Your circular economy program requires 3 competencies your 420-person supply chain team doesn\'t have: reverse logistics engineering, material recovery grading, and lifecycle cost analysis. LinkedIn market data puts specialists at $85,000–$110,000/year — 35% above your current supply chain average. Retraining existing staff takes 6-9 months. Hiring externally gets you to speed in 2 months but fractures team culture. Outsourcing is fastest but creates dependency on a vendor for a core strategic capability.',
+            text: 'Your circular economy program requires 3 competencies your 420-person supply chain team doesn\'t have: reverse logistics engineering, material recovery grading, and lifecycle cost analysis. Salary data puts specialists at $85,000–$110,000/year — 35% above your current supply chain average. Retraining existing staff takes 6-9 months. Hiring externally gets you to speed in 2 months but fractures team culture. Outsourcing is fastest but creates dependency on a vendor for a core strategic capability.',
             highlightNode: 'store',
             options: [
                 {
@@ -733,7 +733,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'circular_redesign',
             title: 'Circular Redesign',
-            text: 'Product roadmap decision: Design A is a 3% cost reduction on the current architecture — fast to market in Q2, no surprises. Design B is modular, design-for-disassembly, 40% recycled aluminum — costs 15% more per unit, ships Q4, qualifies for the EU Eco-Design Regulation label, and eliminates a projected $380,000/year in end-of-life disposal costs. The EU label unlocks 3 major retail accounts currently blocked to you. Your board wants a decision today.',
+            text: 'Product roadmap decision: Design A is a 3% cost reduction on the current architecture — fast to market in Q2, no surprises. Design B is modular, design-for-disassembly, 40% recycled aluminum — costs 15% more per unit, ships Q4, meets the ecodesign criteria your largest retailers now ask for, and eliminates a projected $380,000/year in end-of-life disposal costs. Meeting them unlocks 3 major retail accounts currently blocked to you. Your board wants a decision today.',
             highlightNode: 'factory',
             options: [
                 {
@@ -763,7 +763,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'perfect_storm',
             title: 'The Perfect Storm',
-            text: 'Tuesday morning — three alerts open simultaneously. (1) Kinpo Electronics warns that typhoon damage at Kaohsiung Port will slow new shipments by about 4 weeks. (2) Marketing sent a promotional email early, and pre-order sign-ups suggest demand could run above plan. (3) The yuan weakened 6% overnight, raising the cost of open purchase orders priced in yuan. Your team is looking at you. This tests everything the campaign covers. How do you respond?',
+            text: 'Tuesday morning — three alerts open simultaneously. (1) Seabright Electronics warns that typhoon damage at Kaohsiung Port will slow new shipments by about 4 weeks. (2) Marketing sent a promotional email early, and pre-order sign-ups suggest demand could run above plan. (3) The yuan weakened 6% overnight, raising the cost of open purchase orders priced in yuan. Your team is looking at you. This tests everything the campaign covers. How do you respond?',
             highlightNode: 'supplier',
             options: [
                 {
@@ -815,7 +815,7 @@ export const CHAPTER_SCENARIOS = {
         {
             id: 'currency_hedge_dilemma',
             title: 'The Hidden 12%',
-            text: 'Your quarterly TCO review surfaced a number nobody had tracked: currency volatility added $217,000 to your procurement costs last year — 12.4% above your budget. Your CFO has arranged hedging contracts through HSBC that lock the USD/CNY rate for 6 months at a 3% premium (~$52,000). Analyst consensus: 60% probability the yuan weakens further (hedging saves you money), 40% it strengthens (hedging costs you extra). You\'re buying insurance on a coin flip — but the alternative is another $217K surprise.',
+            text: 'Your quarterly TCO review surfaced a number nobody had tracked: currency volatility added $217,000 to your procurement costs last year — 12.4% above your budget. Your CFO has arranged hedging contracts through your bank that lock the USD/CNY rate for 6 months at a 3% premium (~$52,000). Analyst consensus: 60% probability the yuan weakens further (hedging saves you money), 40% it strengthens (hedging costs you extra). You\'re buying insurance on a coin flip — but the alternative is another $217K surprise.',
             highlightNode: 'supplier',
             options: [
                 {

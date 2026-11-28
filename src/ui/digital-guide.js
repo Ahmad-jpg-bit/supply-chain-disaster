@@ -321,12 +321,13 @@ export class DigitalGuide {
             });
             y += 6;
 
-            // Industry case study
+            // Industry example: sourced real events are named as such, everything else is illustrative
             const example = chData.realWorldExample && chData.realWorldExample[industry];
             if (example) {
                 y = guardY(y, 50);
                 doc.setFontSize(9); doc.setFont('helvetica', 'bold'); txt(DARK);
-                doc.text(`${industryName} Case Study`, ML, y);
+                const source = chData.realWorldSource && chData.realWorldSource[industry];
+                doc.text(`${industryName}: ${source ? 'Real-World Example' : 'Illustrative Example'}`, ML, y);
                 y += 6;
 
                 const exLines = doc.splitTextToSize(example, CW - 8);
@@ -338,6 +339,13 @@ export class DigitalGuide {
                 doc.setFontSize(8); doc.setFont('helvetica', 'normal'); txt([30, 64, 175]);
                 doc.text(exLines, ML + 6, y + 4);
                 y += boxH + 6;
+                if (source) {
+                    doc.setFontSize(7); txt(BODY);
+                    const srcLines = doc.splitTextToSize(`Source: ${source.label}. ${source.url}`, CW);
+                    y = guardY(y, srcLines.length * 3.6 + 4);
+                    doc.text(srcLines, ML, y);
+                    y += srcLines.length * 3.6 + 4;
+                }
             }
         });
 

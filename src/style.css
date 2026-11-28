@@ -399,6 +399,14 @@ input[type="number"] {
   min-height: 3.4em; /* reserve ~2 lines so the typewriter doesn't reflow options */
 }
 
+.story-fiction {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-main);
+  opacity: 0.75;
+}
+
 .story-options {
   display: flex;
   flex-direction: column;
@@ -1356,6 +1364,19 @@ input[type="number"] {
   padding: var(--spacing-md);
   border-radius: var(--radius-sm);
   border-left: 3px solid var(--accent-color);
+}
+
+.concept-example .concept-source {
+  font-style: normal;
+  background: none;
+  border: 0;
+  padding: var(--spacing-xs) 0 0;
+  font-size: 0.75rem;
+}
+
+.concept-source a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .concept-dismiss-row {
