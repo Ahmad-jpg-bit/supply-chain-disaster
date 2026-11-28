@@ -141,7 +141,7 @@ export default function HomePage({ totalLanes, featured, originCount, destCount,
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://tools.supplychaindisaster.com" />
         <meta property="og:title" content="EU Trade Lane Cost Calculator — 2026 Crisis Simulator" />
-        <meta property="og:description" content={`${totalLanes.toLocaleString()}+ interactive freight calculators. Real CBAM rates, EU duties, disruption simulations.`} />
+        <meta property="og:description" content={`${totalLanes.toLocaleString()}+ interactive freight calculators. Estimated CBAM costs, EU duties, disruption scenarios.`} />
         <meta property="og:url" content="https://tools.supplychaindisaster.com" />
         <meta property="og:image" content="https://www.supplychaindisaster.com/og-image.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -157,13 +157,13 @@ export default function HomePage({ totalLanes, featured, originCount, destCount,
         </nav>
 
         <header className="hero-section">
-          <div className="hero-badge">⚡ LIVE 2026 DATA</div>
+          <div className="hero-badge">2026 PLANNING ESTIMATES</div>
           <h1 className="hero-title">
             EU Trade Lane<br />
             <span className="hero-accent">Cost &amp; Crisis Simulator</span>
           </h1>
           <p className="hero-subtitle">
-            Calculate landed costs for any global-to-EU freight lane — with real CBAM carbon levies, EU import duties, Red Sea risk multipliers, and live disaster scenario simulations.
+            Calculate landed costs for any global-to-EU freight lane — with estimated CBAM carbon costs, EU import duties, Red Sea risk multipliers, and disruption scenarios you can switch on.
           </p>
           <div className="hero-stats">
             <div className="stat-pill"><strong>{totalLanes.toLocaleString()}</strong> Trade Lanes</div>
@@ -278,7 +278,7 @@ export default function HomePage({ totalLanes, featured, originCount, destCount,
         )}
 
         <footer className="page-footer">
-          <p>Data sourced from UNCTAD, Freightos Baltic Index, EU Taxation &amp; Customs Union, and Drewry World Container Index. Updated March 2026.</p>
+          <p>Freight rates, transit times, duties and carbon figures are static planning estimates built into this tool (last updated March 2026), not live quotes or a data feed. Verify them before relying on them.</p>
           <a href="https://www.supplychaindisaster.com" className="footer-link">← Back to Supply Chain Disaster game</a>
         </footer>
       </div>

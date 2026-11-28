@@ -178,7 +178,7 @@ export default function LanePage({ lane, nearshoreLane, defaultCosts, compliance
         </section>
 
         <footer className="page-footer">
-          <p>Freight data sourced from Freightos Baltic Index, Drewry World Container Index, and UNCTAD. CBAM rates per EU Regulation 2023/956. All costs are estimates for planning purposes — verify with your freight forwarder.</p>
+          <p>Freight rates, transit times, duties and carbon figures are static planning estimates built into this tool (last updated March 2026), not live quotes or a data feed. CBAM is established by Regulation (EU) 2023/956; the emission intensities and carbon price used here are assumptions. Verify with your freight forwarder and customs broker.</p>
           <a href="https://www.supplychaindisaster.com" className="footer-cta">Experience supply chain decisions in real-time → Play Supply Chain Disaster</a>
         </footer>
       </div>

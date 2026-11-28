@@ -23,8 +23,12 @@ function variance(arr) {
   return arr.reduce((s, v) => s + (v - mean) ** 2, 0) / arr.length;
 }
 
+const fmtRatio = (r) => (r === null ? '—' : `${r.toFixed(2)}×`);
+
 function getStatus(ratio) {
-  if (ratio < 1.2)  return { label: 'EFFICIENT', cls: 'efficient' };
+  if (ratio === null) return { label: 'UNDEFINED', cls: 'moderate' };
+  if (ratio === 0)    return { label: 'ORDERS UNCHANGED', cls: 'moderate' };   // flat orders are not praised
+  if (ratio < 1.2)  return { label: 'LOW',       cls: 'efficient' };
   if (ratio < 1.5)  return { label: 'MODERATE',  cls: 'moderate'  };
   if (ratio < 2.5)  return { label: 'HIGH',       cls: 'high'      };
   return                   { label: 'CRITICAL',   cls: 'critical'  };
@@ -33,19 +37,23 @@ function getStatus(ratio) {
 const FAQ = [
   {
     q: 'What is the Bullwhip Effect in supply chain management?',
-    a: 'The Bullwhip Effect (also called the Forrester Effect) describes the phenomenon where small fluctuations in consumer demand cause increasingly large swings in orders as you move upstream through the supply chain — from retailer to wholesaler to manufacturer. It was first described by Jay Forrester at MIT in 1961 and remains one of the most significant causes of supply chain inefficiency.',
+    a: 'The Bullwhip Effect (also called the Forrester Effect) describes the phenomenon where small fluctuations in consumer demand cause increasingly large swings in orders as you move upstream through the supply chain — from retailer to wholesaler to manufacturer. Jay Forrester analysed this kind of demand amplification at MIT in the late 1950s and in his 1961 book Industrial Dynamics; the name \'bullwhip\' comes from Procter & Gamble managers who saw it in orders for Pampers, and Lee, Padmanabhan and Whang described its four main causes in 1997.',
   },
   {
     q: 'How do you calculate the Bullwhip Effect ratio?',
-    a: 'The Bullwhip Ratio is calculated as the variance of orders at a given tier divided by the variance of consumer demand. A ratio of 1.0 means no amplification (perfectly efficient), while a ratio of 3.0 means orders at that tier are three times as variable as consumer demand. The formula is: Bullwhip Ratio = Var(Tier Orders) / Var(Consumer Demand).',
+    a: 'The Bullwhip Ratio is calculated as the variance of orders at a given tier divided by the variance of consumer demand. A ratio of 1.0 means orders at that tier vary as much as consumer demand does; above 1.0 they vary more (amplification), and a ratio of 3.0 means they are three times as variable. The ratio is undefined when consumer demand does not vary at all, and a ratio below 1.0 means the tier\'s orders are smoother than demand, which says nothing by itself about whether they were large enough. The formula is: Bullwhip Ratio = Var(Tier Orders) / Var(Consumer Demand).',
   },
   {
     q: 'What is a good Bullwhip ratio?',
-    a: 'A Bullwhip Ratio below 1.2 is considered efficient — there is minimal demand amplification. Ratios between 1.2 and 1.5 indicate moderate inefficiency that can often be addressed through better information sharing. Ratios above 1.5 are high and indicate significant ordering policy problems. Ratios above 2.5 are critical and typically require fundamental supply chain redesign.',
+    a: 'There is no universal threshold for a good ratio; it depends on the product and the supply chain. As a rule of thumb used by this calculator (not an industry standard), a ratio below 1.2 is labelled low (a ratio of 0 means the orders never changed), 1.2 to 1.5 moderate, 1.5 to 2.5 high, and above 2.5 critical. The higher the ratio, the more worthwhile it is to look at the causes: forecasting from orders rather than end demand, order batching, price swings and shortage gaming.',
   },
   {
     q: 'How do you reduce the Bullwhip Effect?',
     a: 'Key strategies to reduce the Bullwhip Effect include: (1) sharing point-of-sale data upstream so all tiers react to actual consumer demand rather than orders; (2) implementing vendor-managed inventory (VMI) so suppliers can see end demand directly; (3) reducing lead times to decrease the need for safety stock buffers; (4) stabilising pricing to avoid order batching driven by promotions; and (5) using collaborative forecasting (CPFR) across tiers.',
+  },
+  {
+    q: 'What is the difference between the Bullwhip Effect and demand variability?',
+    a: 'Demand variability is how much end-consumer purchases fluctuate. The bullwhip effect is the extra variability that appears in orders as they move upstream. Orders can swing even when consumer demand is flat, but the ratio is then undefined because there is no demand variance to divide by. A ratio of 1.0 means orders vary as much as demand does, and a ratio above 1.0 means they vary more.',
   },
 ];
 
@@ -90,10 +98,11 @@ export default function BullwhipEffectCalculator() {
     const wholesalerVar  = variance(wholesalerOrders);
     const mfgVar         = variance(mfgOutput);
 
-    const retailerRatio   = consumerVar === 0 ? 1 : retailerVar   / consumerVar;
-    const wholesalerRatio = consumerVar === 0 ? 1 : wholesalerVar / consumerVar;
-    const mfgRatio        = consumerVar === 0 ? 1 : mfgVar        / consumerVar;
-    const consumerRatio   = 1.0;
+    // Undefined (null) when consumer demand never varies: there is nothing to divide by
+    const retailerRatio   = consumerVar === 0 ? null : retailerVar   / consumerVar;
+    const wholesalerRatio = consumerVar === 0 ? null : wholesalerVar / consumerVar;
+    const mfgRatio        = consumerVar === 0 ? null : mfgVar        / consumerVar;
+    const consumerRatio   = consumerVar === 0 ? null : 1.0;
 
     return {
       rows: [
@@ -103,7 +112,7 @@ export default function BullwhipEffectCalculator() {
         { tier: 'Manufacturer Output', variance: mfgVar,        ratio: mfgRatio,        status: getStatus(mfgRatio)        },
       ],
       chainRatio: mfgRatio,
-      maxRatio: Math.max(consumerRatio, retailerRatio, wholesalerRatio, mfgRatio),
+      maxRatio: Math.max(1, ...[consumerRatio, retailerRatio, wholesalerRatio, mfgRatio].filter(r => r !== null)),
     };
   }, [consumerDemand, retailerOrders, wholesalerOrders, mfgOutput]);
 
@@ -118,7 +127,7 @@ export default function BullwhipEffectCalculator() {
     <>
       <Head>
         <title>Bullwhip Effect Calculator — Supply Chain Variance Ratio Tracker | Supply Chain Disaster Tools</title>
-        <meta name="description" content="Calculate your supply chain's Bullwhip Effect ratio. Enter demand and order data across 4 tiers to measure variance amplification and identify inefficiencies." />
+        <meta name="description" content="Calculate your supply chain's Bullwhip Effect ratio. Enter demand and order data across 4 tiers to measure variance amplification." />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://tools.supplychaindisaster.com/bullwhip-effect-calculator" />
         <meta property="og:title" content="Bullwhip Effect Calculator — Supply Chain Variance Ratio Tracker" />
@@ -185,7 +194,7 @@ export default function BullwhipEffectCalculator() {
         {/* ── Critical Banner ── */}
         {calc.chainRatio > 1.5 && (
           <div className="bw-critical-banner">
-            ⚠ CRITICAL: High Supply Chain Inefficiency Detected — Demand amplification exceeds safe thresholds. Review ordering policies upstream.
+            ⚠ Orders at the last tier vary much more than consumer demand (ratio above 1.5, which this tool labels high or critical as a rule of thumb). Check the ordering policies upstream.
           </div>
         )}
 
@@ -195,9 +204,9 @@ export default function BullwhipEffectCalculator() {
             <div className="calc-big-stat">
               <div className="calc-big-label">Chain Bullwhip Ratio</div>
               <div className={`calc-big-val calc-big-val--${calc.chainRatio > 2.5 ? 'days' : 'cost'}`}
-                style={{ color: calc.chainRatio > 2.5 ? 'var(--danger)' : calc.chainRatio > 1.5 ? 'var(--warning)' : calc.chainRatio > 1.2 ? 'var(--amber)' : 'var(--success)' }}
+                style={{ color: calc.chainRatio === null ? 'inherit' : calc.chainRatio > 2.5 ? 'var(--danger)' : calc.chainRatio > 1.5 ? 'var(--warning)' : calc.chainRatio > 1.2 ? 'var(--amber)' : 'var(--success)' }}
               >
-                {calc.chainRatio.toFixed(2)}×
+                {fmtRatio(calc.chainRatio)}
               </div>
             </div>
             <div className="calc-big-stat">
@@ -225,7 +234,7 @@ export default function BullwhipEffectCalculator() {
                 <tr key={row.tier}>
                   <td style={{ fontWeight: 600 }}>{row.tier}</td>
                   <td style={{ fontFamily: 'var(--font-mono)' }}>{row.variance.toLocaleString(undefined, { maximumFractionDigits: 0 })}</td>
-                  <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{row.ratio.toFixed(2)}×</td>
+                  <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{fmtRatio(row.ratio)}</td>
                   <td>
                     <span className={`bw-status-badge bw-status--${row.status.cls}`}>
                       {row.status.label}
@@ -242,7 +251,7 @@ export default function BullwhipEffectCalculator() {
           <div className="calc-panel-title">Bullwhip Ratio — Visual Comparison</div>
           <div className="bw-bar-chart">
             {calc.rows.map(row => {
-              const pct = Math.min(100, (row.ratio / Math.max(calc.maxRatio, 1)) * 100);
+              const pct = row.ratio === null ? 0 : Math.min(100, (row.ratio / calc.maxRatio) * 100);
               return (
                 <div key={row.tier} className="bw-bar-row">
                   <div className="bw-bar-tier">{row.tier}</div>
@@ -251,7 +260,7 @@ export default function BullwhipEffectCalculator() {
                       className={`bw-bar-fill bw-bar-fill--${row.status.cls}`}
                       style={{ width: `${pct}%` }}
                     >
-                      <span className="bw-bar-val">{row.ratio.toFixed(2)}×</span>
+                      <span className="bw-bar-val">{fmtRatio(row.ratio)}</span>
                     </div>
                   </div>
                 </div>
@@ -272,7 +281,7 @@ export default function BullwhipEffectCalculator() {
         </section>
 
         <footer className="page-footer" style={{ marginTop: '3rem' }}>
-          <p>Bullwhip Effect calculations use population variance. Default values are illustrative. Enter your own historical data for accurate results. Updated March 2026.</p>
+          <p>Bullwhip Effect calculations use population variance. Default values are illustrative. Enter your own historical data for accurate results. Updated November 2026.</p>
           <Link href="/" className="footer-link">← All Trade Lane Tools</Link>
         </footer>
       </div>
