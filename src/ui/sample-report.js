@@ -13,6 +13,7 @@
 import './offer-demo.css';
 import { sampleExcerpt } from '../logic/sample-excerpt.js';
 import { fmtPct } from '../logic/report-content.js';
+import { SERVICE_LABEL, SERVICE_NOTE } from '../logic/service-level.js';
 import { holdModal } from './modal-focus.js';
 import { track } from '../shared/track.js';
 
@@ -45,18 +46,18 @@ export function openSampleReport(opts = {}) {
                 <div class="od-table-wrap">
                   <table class="od-table">
                     <caption class="od-cap">Quarters 4–8: what the player ordered, what customers wanted, how well customers were served</caption>
-                    <thead><tr><th scope="col">Quarter</th><th scope="col">Your order</th><th scope="col">Customer demand</th><th scope="col">On-time service level</th></tr></thead>
+                    <thead><tr><th scope="col">Quarter</th><th scope="col">Your order</th><th scope="col">Customer demand</th><th scope="col">${SERVICE_LABEL}</th></tr></thead>
                     <tbody>${quarters.map(q => `<tr><th scope="row">Q${q.quarter}</th><td>${n(q.playerOrder)}</td><td>${n(q.demandActual)}</td><td>${fmtPct(q.serviceLevel)}</td></tr>`).join('')}</tbody>
                   </table>
                 </div>
-                <p class="sr-fine">On-time service level = share of each quarter’s customer demand served in that quarter (units still waiting from earlier quarters are served first; unmet demand is delayed, not lost). The PDF’s audit table adds the game’s ordering benchmark — a simple reference rule, not an optimum — and the deviation from it for every quarter.</p>
+                <p class="sr-fine">${SERVICE_NOTE} The PDF’s audit table adds the game’s ordering benchmark — a simple reference rule, not an optimum — and the deviation from it for every quarter.</p>
             </section>
 
             <section class="sr-sec" aria-labelledby="sr-result">
                 <h3 id="sr-result">Recorded result — Chapter ${chapter.chapter}: ${esc(chapter.chapterTitle)}</h3>
                 <dl class="sr-pills">
-                    <div><dt>On-time service level</dt><dd>${fmtPct(chapter.avgServiceLevel)}</dd></div>
-                    <div><dt>Quarters short of stock</dt><dd>${chapter.totalStockouts}</dd></div>
+                    <div><dt>${SERVICE_LABEL}</dt><dd>${fmtPct(chapter.avgServiceLevel)}</dd></div>
+                    <div><dt>Quarters new demand exceeded stock</dt><dd>${chapter.totalStockouts}</dd></div>
                     <div><dt>Bullwhip ratio</dt><dd>${chapter.bullwhipRatio != null ? chapter.bullwhipRatio.toFixed(2) : '—'}</dd></div>
                     <div class="${chapter.cashDelta < 0 ? 'sr-neg' : ''}"><dt>Cash change</dt><dd>${money(chapter.cashDelta)}</dd></div>
                 </dl>

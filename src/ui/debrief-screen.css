@@ -340,6 +340,13 @@
 }
 
 /* ── Upsell banner ──────────────────────────────────────────────────────── */
+.debrief-note {
+    margin: 0.75rem 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
 .debrief-upsell {
     margin: 0;
     padding: 1rem 1.5rem;

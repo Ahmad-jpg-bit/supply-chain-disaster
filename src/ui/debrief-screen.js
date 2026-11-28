@@ -20,6 +20,11 @@ import autoTable    from 'jspdf-autotable';
 import { DebriefCollector } from '../game/debrief-collector.js';
 import { getIcon, iconify } from '../graphics/svg-icons.js';
 import { fmtPct, buildInsights as buildInsightsRaw, buildNarrative, bullwhipSummary, weightedServiceLevel, BENCHMARK_FORMULA } from '../logic/report-content.js';
+import { SERVICE_NOTE, SERVICE_GAP_NOTE } from '../logic/service-level.js';
+
+/** True when any recorded quarter or chapter has no service figure. */
+const hasServiceGaps = (report) => (report?.quarters || []).some(q => !Number.isFinite(q.serviceLevel))
+    || (report?.chapters || []).some(c => !Number.isFinite(c.avgServiceLevel));
 import { CORE_PRICE_TEXT } from '../data/packages.js';
 
 // ── Design tokens (mirror digital-guide.js) ──────────────────────────────────
@@ -106,6 +111,7 @@ export class DebriefScreen {
         });
         const insights       = buildInsights(report, overall);
         const chapters       = report?.chapters || [];
+        const serviceGaps    = hasServiceGaps(report);
 
         const overlay = document.createElement('div');
         overlay.className = 'debrief-overlay';
@@ -204,7 +210,7 @@ export class DebriefScreen {
                                             <div class="debrief-ch-bar-fill" style="width:${pct}%;background:${ch.mastered ? '#22c55e' : '#3b82f6'}"></div>
                                         </div>
                                         <div class="debrief-ch-metrics">
-                                            <span>On-time svc ${fmtPct(ch.avgServiceLevel)}</span>
+                                            <span>On-time (waiting first) ${fmtPct(ch.avgServiceLevel)}</span>
                                             <span>Stockouts ${ch.totalStockouts}</span>
                                             <span>Bullwhip ${bw}</span>
                                             <span>ΔCash ${ch.cashDelta >= 0 ? '+' : ''}${fmtMoney(ch.cashDelta)}</span>
@@ -214,6 +220,7 @@ export class DebriefScreen {
                                 `;
                             }).join('')}
                         </div>
+                        <p class="debrief-note">${SERVICE_NOTE}${serviceGaps ? ' ' + SERVICE_GAP_NOTE : ''}</p>
                     </div>
                 ` : ''}
 
@@ -400,7 +407,7 @@ export class DebriefScreen {
 
         const statBoxes = [
             { label: 'FINAL CASH',         value: fmtMoney(cash) },
-            { label: 'ON-TIME SERVICE LEVEL', value: avgSvc !== null ? fmtPct(avgSvc) : '—' },
+            { label: 'ON-TIME SERVICE (WAITING ORDERS FIRST)', value: avgSvc !== null ? fmtPct(avgSvc) : '—' },
             { label: 'CHAPTERS MASTERED',   value: `${overall.masteredCount} / ${overall.totalConcepts}` },
             { label: 'AVG BULLWHIP RATIO',  value: avgBW !== null ? avgBW.toFixed(2) : '—' },
         ];
@@ -482,7 +489,10 @@ export class DebriefScreen {
             BENCHMARK_FORMULA + '. A reference rule, not an optimum.',
             ML, y
         );
-        y += 7;
+        y += 5;
+        const serviceLines = doc.splitTextToSize(SERVICE_NOTE + (hasServiceGaps(report) ? ' ' + SERVICE_GAP_NOTE : ''), CW);
+        doc.text(serviceLines, ML, y);
+        y += serviceLines.length * 3.4 + 3;
 
         // Build autoTable rows — colour deviation column
         const tableRows = quarters.map(q => {
@@ -503,7 +513,7 @@ export class DebriefScreen {
             head: [[
                 'Quarter', 'Chapter',
                 'Your Order', 'Benchmark Order', 'Deviation',
-                'On-time Svc', 'Cash Position',
+                'On-time (waiting first)', 'Cash Position',
             ]],
             body: tableRows,
             styles: {
@@ -603,7 +613,7 @@ export class DebriefScreen {
 
             // Metrics row — 4 pills
             const metrics = [
-                { label: 'On-time Svc', value: fmtPct(ch.avgServiceLevel) },
+                { label: 'On-time (waiting first)', value: fmtPct(ch.avgServiceLevel) },
                 { label: 'Stockouts',     value: String(ch.totalStockouts)   },
                 { label: 'Bullwhip',      value: ch.bullwhipRatio !== null ? ch.bullwhipRatio.toFixed(2) : '—' },
                 { label: 'Cash Δ',        value: (ch.cashDelta >= 0 ? '+' : '') + fmtMoney(ch.cashDelta) },

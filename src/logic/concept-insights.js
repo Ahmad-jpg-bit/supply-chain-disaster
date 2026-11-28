@@ -33,11 +33,11 @@ export function getConceptInsight(result, history = []) {
 
     // Stockout → reorder point / safety stock
     if (r.missedSales > 0) {
-        // Unmet demand is not lost in this game: it waits as backlog and is served first from later stock
+        // Unmet demand is not lost in this game: it waits as backlog and is added to later quarters' demand
         const delayedRev = r.sales > 0 ? Math.round(r.missedSales * (r.revenue / r.sales)) : r.missedSales * 120;
         return {
             term: 'Reorder Point & Safety Stock',
-            text: `${r.missedSales.toLocaleString()} units short. They are not lost: they wait as backlog and are sold first from your next stock, so about ${fmt(delayedRev)} of sales arrives late and the waiting customers cost you satisfaction. The reorder point is the stock level that triggers an order: expected demand over the lead time + safety stock. With a ${r.leadTimeTurns}-quarter lead time, stock for a quarter has to be ordered at least ${r.leadTimeTurns} quarter${r.leadTimeTurns === 1 ? '' : 's'} ahead.`,
+            text: `${r.missedSales.toLocaleString()} units short. They are not lost: they wait as backlog and are added to next quarter's demand, so about ${fmt(delayedRev)} of sales arrives late and the waiting customers cost you satisfaction. The reorder point is the stock level that triggers an order: expected demand over the lead time + safety stock. With a ${r.leadTimeTurns}-quarter lead time, stock for a quarter has to be ordered at least ${r.leadTimeTurns} quarter${r.leadTimeTurns === 1 ? '' : 's'} ahead.`,
         };
     }
 

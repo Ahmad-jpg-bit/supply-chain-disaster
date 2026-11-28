@@ -122,7 +122,7 @@ test('backlog fulfilled later is delayed demand, not "served" demand: the homepa
 test('a quarter whose stock all goes to old backlog has an on-time service level of 0, and clearing the backlog never exceeds 100%', () => {
     assert.equal(quarterServiceLevel({ demand: 1000, sales: 500, backlogBefore: 500 }), 0);
     assert.equal(quarterServiceLevel({ demand: 1000, sales: 5000, backlogBefore: 0 }), 1);
-    assert.equal(quarterServiceLevel({ demand: 0, sales: 0, backlogBefore: 0 }), 1);
+    assert.equal(quarterServiceLevel({ demand: 0, sales: 0, backlogBefore: 0 }), null, 'no new demand: no figure');
     assert.equal(quarterServiceLevel({ demand: 1000, sales: 1200, backlogBefore: 100 }), 1);
 });
 
@@ -283,7 +283,8 @@ test('homepage worked example: waiting units and new demand are separate and the
 
 test('sample report: the dialog says what its numbers mean and the committed data uses the corrected definitions', () => {
     const dlg = read('src/ui/sample-report.js');
-    assert.match(dlg, /On-time service level/);
+    assert.match(dlg, /SERVICE_LABEL/);
+    assert.match(dlg, /SERVICE_NOTE/);
     assert.doesNotMatch(dlg, /model’s optimal order/);
     const sample = JSON.parse(read('src/data/sample-report.json'));
     const s = bullwhipSummary(sample.report.chapters);
@@ -305,7 +306,7 @@ test('llms.txt: the safety-stock example is internally consistent and no unsuppo
     const t = read('public/llms.txt');
     assert.doesNotMatch(t, /Industry benchmark: A bullwhip ratio above 2\.0/);
     assert.match(t, /rule of thumb used by this tool, not an industry standard/);
-    assert.match(t, /on-time share of customer demand/);
+    assert.match(t, /on-time share of new demand, counting waiting orders first/);
     // σ_LTD = 10 × √10 ≈ 31.6; SS = 1.65 × 31.6 ≈ 52; ROP = 100 × 10 + 52 = 1,052
     const sigmaLTD = 10 * Math.sqrt(10);
     assert.equal(Math.round(1.65 * sigmaLTD), 52);

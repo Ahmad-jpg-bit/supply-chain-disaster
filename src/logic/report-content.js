@@ -8,17 +8,18 @@
  *   · Bullwhip ratio = Var(orders) ÷ Var(demand) per chapter (logic/bullwhip.js). It measures how much order sizes VARIED
  *     compared with demand. Undefined (—) when demand did not vary; 0 is valid and means the orders never changed.
  *     Zeros count in averages. It never says whether orders were enough, so it is never praised on its own.
- *   · Service level = on-time service level (logic/service-level.js): the share of customer demand served in the quarter it
- *     arose. Averages across quarters are weighted by demand volume. Unmet demand is DELAYED (backlog served from later
- *     stock), not lost.
+ *   · Service level = on-time service counting waiting orders first (logic/service-level.js). The engine records totals
+ *     only, so this is a stated rule and the lowest share the totals allow. Weighted by demand volume; — when there is no
+ *     figure. Unmet demand is DELAYED (carried into later quarters' demand), not lost.
  *   · The "benchmark order" is the game's simple order-up-to rule — a reference point, not an optimum.
- *   · Older saved reports keep the numbers they recorded; they are read here with the same rules.
+ *   · Older saved service figures are recalculated when a save is restored (upgradeServiceLevels).
  */
 
 import { meanRatio } from './bullwhip.js';
 import { weightedMean } from './service-level.js';
 
 export function fmtPct(n) {
+    if (typeof n !== 'number' || !Number.isFinite(n)) return '—';
     return (n * 100).toFixed(1) + '%';
 }
 
@@ -39,6 +40,12 @@ export function bullwhipSummary(chapters = []) {
 /** Service level averaged across quarters, weighted by each quarter's demand volume. null when there is no data. */
 export function weightedServiceLevel(quarters = []) {
     return weightedMean(quarters.map(q => q.serviceLevel), quarters.map(q => q.demandActual));
+}
+
+/** Says how many quarters a service average covers, when some have no figure. '' when all do. */
+export function serviceCoverageText(quarters = []) {
+    const n = quarters.filter(q => Number.isFinite(q.serviceLevel)).length;
+    return n < quarters.length ? ` This covers the ${n} of ${quarters.length} quarters that have a figure.` : '';
 }
 
 // ── Debrief analytics helpers ─────────────────────────────────────────────────
@@ -101,18 +108,19 @@ export function buildInsights(report, overall) {
         if (stockoutRate > 0.35) {
             insights.push({
                 icon: '⚠',
-                headline: `Stock ran short in ${totalStockouts} of ${totalChapterTurns} quarters`,
+                headline: `New demand exceeded your stock in ${totalStockouts} of ${totalChapterTurns} quarters`,
                 detail:   'Customers repeatedly wanted more than you had. Those units were not lost: they waited as backlog and ' +
-                          'were served first from later stock, which delays revenue and lowers customer satisfaction while they ' +
+                          'were added to later quarters\' demand, which delays revenue and lowers customer satisfaction while they ' +
                           'wait. Ordering earlier or holding a larger safety-stock buffer in volatile chapters would shorten that wait.',
                 accent: 'red',
             });
         } else if (stockoutRate === 0) {
             insights.push({
                 icon: '✓',
-                headline: 'Stock never ran short in any quarter',
-                detail:   'Every quarter you had enough stock on hand for that quarter\'s demand. Weigh it against holding cost: ' +
-                          'stock that is never needed also costs money.',
+                headline: 'New demand never exceeded your stock on hand',
+                detail:   'In every quarter your stock was at least as large as that quarter\'s new demand (orders still waiting ' +
+                          'from earlier quarters can leave some unfilled even then). Weigh it against holding cost: stock that ' +
+                          'is never needed also costs money.',
                 accent: 'green',
             });
         }
@@ -139,18 +147,18 @@ export function buildInsights(report, overall) {
         if (meanSvc >= 0.97) {
             insights.push({
                 icon: '★',
-                headline: `Near-perfect on-time service level (${fmtPct(meanSvc)}, weighted by demand)`,
-                detail:   'Almost all customer demand was served in the quarter it arose. The next question is whether you ' +
-                          'achieved it at a sensible inventory cost.',
+                headline: `Near-perfect on-time service (${fmtPct(meanSvc)}, waiting orders first)`,
+                detail:   'Even with waiting orders counted first, almost all new demand shipped in its own quarter. The next ' +
+                          'question is whether you achieved it at a sensible inventory cost.' + serviceCoverageText(quarters),
                 accent: 'green',
             });
         } else if (meanSvc < 0.80) {
             insights.push({
                 icon: '⚠',
-                headline: `Low on-time service level — ${fmtPct(meanSvc)} (weighted by demand)`,
-                detail:   'Less than 80% of customer demand was served in the quarter it arose. The rest was delayed, not lost: ' +
-                          'those units waited as backlog and were served from later stock, which delays revenue and lowers ' +
-                          'satisfaction. Any backlog still open when a chapter ended was not served within it.',
+                headline: `Low on-time service — ${fmtPct(meanSvc)} (waiting orders first)`,
+                detail:   'Counting waiting orders first, less than 80% of new demand shipped in its own quarter. The rest was ' +
+                          'delayed, not lost: it was carried into later quarters\' demand, which delays revenue and lowers ' +
+                          'satisfaction. Any backlog still open when a chapter ended was not served within it.' + serviceCoverageText(quarters),
                 accent: 'red',
             });
         }
@@ -211,13 +219,13 @@ export function buildNarrative(report, overall, grade, industryName) {
     if (totalTurns > 0) {
         paras.push({
             heading: 'Inventory Balance',
-            body:    `Across ${totalTurns} procurement quarters, stock ran short in ${totalSO} ` +
+            body:    `Across ${totalTurns} procurement quarters, new demand exceeded stock on hand in ${totalSO} ` +
                      `quarter${totalSO !== 1 ? 's' : ''} and holding cost was high (above 15% of revenue) in ${totalOS} ` +
                      `quarter${totalOS !== 1 ? 's' : ''}. ` +
                      (totalSO > totalOS
                          ? `Running short more often than carrying heavy stock can mean your safety-stock targets were low for the ` +
                            `demand variation you faced. Units you could not supply were not lost: they waited as backlog and were ` +
-                           `served first from later stock, which delayed revenue and lowered satisfaction in the meantime.`
+                           `added to later quarters' demand, which delayed revenue and lowered satisfaction in the meantime.`
                          : totalOS > totalSO
                              ? `You leaned toward extra stock, which kept shortages rare but raised holding costs. Smaller orders ` +
                                `matched to expected demand could recover margin, at some risk of more shortages.`
@@ -251,8 +259,8 @@ export function buildNarrative(report, overall, grade, industryName) {
             body:    `You encountered ${crisisCount} micro-crisis event${crisisCount !== 1 ? 's' : ''} ` +
                      `across the simulation. ` +
                      (crisisSvc !== null && overallSvc !== null
-                         ? `The on-time service level in crisis-affected quarters was ${fmtPct(crisisSvc)}, compared with ` +
-                           `${fmtPct(overallSvc)} across all quarters (both weighted by demand). ` +
+                         ? `On-time service (waiting orders first) in crisis-affected quarters was ${fmtPct(crisisSvc)}, compared with ` +
+                           `${fmtPct(overallSvc)} across all quarters (both weighted by demand).${serviceCoverageText(qs)} ` +
                            (crisisSvc >= overallSvc - 0.05
                                ? `Service held up in the crisis quarters, so the stock you carried absorbed the disruptions.`
                                : `Crisis quarters were measurably worse than the rest, which suggests the buffers in place were thin for those disruptions.`)

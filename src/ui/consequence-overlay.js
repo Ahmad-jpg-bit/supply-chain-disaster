@@ -40,12 +40,12 @@ export function buildConsequenceData(result) {
 
     // 1. Stock-out — most operationally critical
     if (result.missedSales > 0) {
-        const lostRev = fmt(result.missedSales * (result.revenue / (result.sales || 1)));
+        const delayedRev = fmt(result.missedSales * (result.revenue / (result.sales || 1)));
         return {
             type: 'critical',
             icon: getIcon('warning', 18),
             headline: `Stock-out: ${result.missedSales.toLocaleString()} units unmet`,
-            detail: `≈${lostRev} in missed revenue — replenish faster next quarter.`,
+            detail: `≈${delayedRev} of sales delayed, not lost — these orders carry into next quarter.`,
         };
     }
 

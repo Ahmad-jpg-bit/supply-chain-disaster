@@ -1,46 +1,92 @@
 /**
  * On-time service level, defined once.
  *
- * Every quarter customers want `demand` new units. Units still waiting from earlier quarters (`backlogBefore`) are served
- * FIRST from stock, so only the stock left after them (`sales − backlogBefore`) serves this quarter's new customers on time.
+ * What the engine records (GameEngine.processTurn): aggregate units only.
+ *   sales   = min(stock on hand, demand + units already waiting)
+ *   backlog = demand + units already waiting − sales
+ * It does not say which orders a shipment filled: nothing is tracked by the quarter the demand arose in.
  *
- *   on-time units (quarter) = min(demand, max(0, sales − backlogBefore))
+ * So the figure rests on one stated rule, the one the game describes to players: waiting orders are served first.
+ *
+ *   on-time units (quarter) = min(demand, max(0, sales − units already waiting))
  *   service level (quarter) = on-time units ÷ demand
  *   service level (many quarters) = Σ on-time units ÷ Σ demand        ← volume-weighted, NOT a mean of percentages
  *
- * Unmet demand is not lost in this simulation: it becomes backlog and is served from later stock, so it is DELAYED. The
- * cost shows up as waiting customers, a satisfaction penalty and revenue that arrives late — and any backlog still open
- * when a chapter ends is demand that was not served within it. Units are conserved: Σ sales + final backlog = Σ demand.
+ * Under any other allocation the on-time share would be the same or higher, so this is the lowest share consistent with the
+ * recorded totals. Unmet demand is not lost in this simulation: it is added to later quarters' demand. Units are conserved:
+ * Σ sales + final backlog = Σ demand.
  *
- * The older measure, sales ÷ (sales + missedSales), counted units served late as "served" while also counting them as
- * missed, so it could not tell delayed demand from on-time service.
+ * No value (null) means "nothing to measure": a quarter with no new demand, or a saved quarter without enough history.
  */
 
+export const SERVICE_BASIS = 'waiting-first';
+export const SERVICE_LABEL = 'On-time service (waiting orders first)';
+export const SERVICE_NOTE = 'On-time service counts each quarter’s shipments against waiting orders first, then new demand. The game records only total units sold, not which orders they filled, so this is the lowest on-time share those totals allow. Unmet demand is delayed, not lost. Multi-quarter figures divide total on-time units by total new demand.';
+export const SERVICE_GAP_NOTE = '— means there is no figure: the quarter had no new demand, or it was saved without the history needed to calculate it.';
+
+const num = (x) => typeof x === 'number' && Number.isFinite(x);
+
+/** Units waiting at the start of a quarter: recorded, or derived from the closing backlog. null when neither is possible. */
+export function waitingBefore(r) {
+    if (!r) return null;
+    if (num(r.backlogBefore)) return r.backlogBefore;
+    return num(r.backlog) && num(r.sales) && num(r.demand) ? Math.max(0, r.backlog + r.sales - r.demand) : null;
+}
+
+/** On-time units under the waiting-first rule; null when the record cannot support it. */
 export function onTimeUnits(r) {
-    if (!r || !(r.demand > 0)) return 0;
-    return Math.min(r.demand, Math.max(0, (r.sales || 0) - (r.backlogBefore || 0)));
+    const waiting = waitingBefore(r);
+    if (waiting === null || !num(r.sales) || !num(r.demand)) return null;
+    return Math.min(r.demand, Math.max(0, r.sales - waiting));
 }
 
 export function quarterServiceLevel(r) {
-    if (!r || !(r.demand > 0)) return 1;
-    return onTimeUnits(r) / r.demand;
+    const units = onTimeUnits(r);
+    return units === null || !(r.demand > 0) ? null : units / r.demand;
 }
 
-/** Volume-weighted service level over quarters; 1 when there was no demand. */
+/** Volume-weighted service level over quarters; null with no new demand, or if any quarter cannot be calculated. */
 export function chapterServiceLevel(turns) {
-    const demand = turns.reduce((s, t) => s + (t.demand || 0), 0);
-    if (!(demand > 0)) return 1;
-    return turns.reduce((s, t) => s + onTimeUnits(t), 0) / demand;
+    let onTime = 0, demand = 0;
+    for (const t of turns) {
+        const units = onTimeUnits(t);
+        if (units === null) return null;
+        onTime += units;
+        demand += t.demand;
+    }
+    return demand > 0 ? onTime / demand : null;
 }
 
 /** Mean of per-quarter values weighted by each quarter's demand volume (quarters with unequal demand count in proportion). */
 export function weightedMean(values, weights) {
-    let num = 0, den = 0;
+    let total = 0, den = 0;
     values.forEach((v, i) => {
-        const w = Number.isFinite(weights[i]) && weights[i] > 0 ? weights[i] : 0;
-        if (typeof v === 'number' && Number.isFinite(v)) { num += v * w; den += w; }
+        const w = num(weights[i]) && weights[i] > 0 ? weights[i] : 0;
+        if (num(v)) { total += v * w; den += w; }
     });
-    return den > 0 ? num / den : null;
+    return den > 0 ? total / den : null;
 }
 
-export const round3 = (x) => Math.round(x * 1000) / 1000;
+export const round3 = (x) => (num(x) ? Math.round(x * 1000) / 1000 : null);
+
+/**
+ * Re-reads a saved debrief under the current definition. Records written before it carry a different measure
+ * (sales ÷ (sales + missed)), so they are recalculated from the saved turn history, or left without a value when the
+ * history cannot support it. The originally recorded number is kept under `legacy…`; nothing else changes.
+ */
+export function upgradeServiceLevels(debrief, history = []) {
+    if (!debrief) return debrief;
+    const turns = Array.isArray(history) ? history : [];
+    const quarters = (debrief.quarters || []).map(q => {
+        if (q.serviceBasis === SERVICE_BASIS) return q;
+        const turn = turns.find(h => h.turn === q.quarter && h.chapter === q.chapter);
+        return { ...q, serviceLevel: round3(quarterServiceLevel(turn)), serviceBasis: SERVICE_BASIS, legacyServiceLevel: q.serviceLevel ?? null };
+    });
+    const chapters = (debrief.chapters || []).map(c => {
+        if (c.serviceBasis === SERVICE_BASIS) return c;
+        const own = turns.filter(h => h.chapter === c.chapter);
+        const complete = own.length > 0 && own.length >= (c.decisionsTotal || 0);
+        return { ...c, avgServiceLevel: complete ? round3(chapterServiceLevel(own)) : null, serviceBasis: SERVICE_BASIS, legacyAvgServiceLevel: c.avgServiceLevel ?? null };
+    });
+    return { ...debrief, quarters, chapters };
+}

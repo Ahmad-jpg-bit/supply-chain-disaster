@@ -39,13 +39,13 @@ function buildKeyDriver(r) {
 
     // Stockout — always the most critical teaching moment
     if (r.missedSales > 100) {
-        const lostRev = r.sales > 0
+        const delayedRev = r.sales > 0
             ? Math.round(r.missedSales * (r.revenue / r.sales))
             : 0;
         return {
             icon: getIcon('warning', 16),
             label: 'Stock-out',
-            message: `${r.missedSales.toLocaleString()} units went unfulfilled — ≈${fmt(lostRev)} in lost revenue. More stock arriving before demand (a bigger or earlier order, or a higher extra-stock target) reduces this, at the cost of holding more.`,
+            message: `${r.missedSales.toLocaleString()} units went unfilled this quarter — ≈${fmt(delayedRev)} of sales delayed, not lost: they carry into next quarter. More stock arriving before demand (a bigger or earlier order, or a higher extra-stock target) reduces this, at the cost of holding more.`,
             type: 'warn',
         };
     }

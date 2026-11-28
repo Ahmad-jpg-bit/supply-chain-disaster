@@ -35,7 +35,7 @@ Each chapter presents a supply chain crisis scenario. The player chooses an indu
 - Logistics mode (air vs. sea vs. intermodal — speed vs. cost)
 
 **Scoring dimensions:**
-- Service Level (on-time share of customer demand: units served in the quarter they were wanted; unmet demand is delayed as backlog, not lost)
+- Service Level (on-time share of new demand, counting waiting orders first: the game records total units sold, not which orders they filled; unmet demand is delayed as backlog, not lost)
 - Cash Flow ($/quarter)
 - Resilience Score (crisis response quality)
 - Sustainability Score (Expansion chapters)

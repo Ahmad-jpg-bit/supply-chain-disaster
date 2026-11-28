@@ -11,7 +11,7 @@ import { createWorldMemory, computeWorldEchoes, updateWorldMemory } from './worl
 import { evaluateContract, contractTerms } from './negotiation.js';
 import { mulberry32 } from './seeded-rng.js';
 import { bullwhipRatio } from './bullwhip.js';
-import { quarterServiceLevel, chapterServiceLevel, round3 } from './service-level.js';
+import { SERVICE_BASIS, quarterServiceLevel, chapterServiceLevel, round3 } from './service-level.js';
 
 export const GAME_PHASES = {
     CHAPTER_INTRO: 'PHASE_CHAPTER_INTRO',
@@ -892,9 +892,10 @@ export class GameEngine {
                 inventoryLevel:           result.inventory,
                 demandActual:             result.demand,
                 demandForecast:           _demandForecast,
-                // On-time service level: share of this quarter's new demand served this quarter (units waiting from
-                // earlier quarters are served first) — see logic/service-level.js. Unmet demand is delayed, not lost.
+                // On-time service level, counting waiting orders first (the engine records totals only, not which
+                // orders were filled) — see logic/service-level.js. null when there was no new demand.
                 serviceLevel:             round3(quarterServiceLevel(result)),
+                serviceBasis:             SERVICE_BASIS,
                 cashPosition:             result.cash,
                 supplierSelected:         supplier.name,
                 qualityInspectionEnabled: inspection.id !== 'none',
@@ -976,6 +977,7 @@ export class GameEngine {
                         decisionsCautious: _ms.decisions.cautious,
                         decisionsRisky:    _ms.decisions.risky,
                         avgServiceLevel:   _avgSvc,
+                        serviceBasis:      SERVICE_BASIS,
                         totalStockouts:    _chTurns.filter(t => (t.missedSales || 0) > 0).length,
                         totalOverstock:    _chTurns.filter(t => (t.holdingCost || 0) > (t.revenue || 0) * 0.15).length,
                         cashStart:         _cashStart,
