@@ -119,7 +119,7 @@ function announcementHtml(email) {
                 <span style="color:#8b9aff;">&#8226;</span>&nbsp; A cleaner, faster interface built from scratch
               </td></tr>
               <tr><td style="padding:0 0 10px;font-size:14px;color:#c3c7dc;line-height:1.6;">
-                <span style="color:#8b9aff;">&#8226;</span>&nbsp; Real APICS CSCP concepts woven into every chapter, with exam-ready takeaways at the end of each one
+                <span style="color:#8b9aff;">&#8226;</span>&nbsp; Supply chain concepts woven into every chapter, with a short takeaway at the end of each one
               </td></tr>
             </table>
             <p style="margin:0 0 24px;font-size:15px;color:#c3c7dc;line-height:1.7;">

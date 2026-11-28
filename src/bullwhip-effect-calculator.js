@@ -25,11 +25,15 @@ const FAQ = [
   },
   {
     q: 'What is a good Bullwhip ratio?',
-    a: 'There is no universal threshold for a good ratio; it depends on the product and the supply chain. As a rule of thumb used by this calculator (not an industry standard), a ratio below 1.2 is labelled efficient, 1.2 to 1.5 moderate, 1.5 to 2.5 high, and above 2.5 critical. The higher the ratio, the more worthwhile it is to look at the causes: forecasting from orders rather than end demand, order batching, price swings and shortage gaming.',
+    a: 'There is no universal threshold for a good ratio; it depends on the product and the supply chain. As a rule of thumb used by this calculator (not an industry standard), a ratio below 1.2 is labelled low (a ratio of 0 means the orders never changed), 1.2 to 1.5 moderate, 1.5 to 2.5 high, and above 2.5 critical. The higher the ratio, the more worthwhile it is to look at the causes: forecasting from orders rather than end demand, order batching, price swings and shortage gaming.',
   },
   {
     q: 'How do you reduce the Bullwhip Effect?',
     a: 'Key strategies to reduce the Bullwhip Effect include: (1) sharing point-of-sale data upstream so all tiers react to actual consumer demand rather than orders; (2) implementing vendor-managed inventory (VMI) so suppliers can see end demand directly; (3) reducing lead times to decrease the need for safety stock buffers; (4) stabilising pricing to avoid order batching driven by promotions; and (5) using collaborative forecasting (CPFR) across tiers.',
+  },
+  {
+    q: 'What is the difference between the Bullwhip Effect and demand variability?',
+    a: 'Demand variability is how much end-consumer purchases fluctuate. The bullwhip effect is the extra variability that appears in orders as they move upstream. Orders can swing even when consumer demand is flat, but the ratio is then undefined because there is no demand variance to divide by. A ratio of 1.0 means orders vary as much as demand does, and a ratio above 1.0 means they vary more.',
   },
 ];
 
@@ -47,7 +51,8 @@ const fmtRatio = (r) => (r === null ? '—' : `${r.toFixed(2)}×`);
 
 function getStatus(ratio) {
   if (ratio === null) return { label: 'UNDEFINED', cls: 'moderate' };
-  if (ratio < 1.2) return { label: 'EFFICIENT', cls: 'efficient' };
+  if (ratio === 0) return { label: 'ORDERS UNCHANGED', cls: 'moderate' };   // flat orders are not praised: the ratio says nothing about cover
+  if (ratio < 1.2) return { label: 'LOW',       cls: 'efficient' };
   if (ratio < 1.5) return { label: 'MODERATE',  cls: 'moderate'  };
   if (ratio < 2.5) return { label: 'HIGH',       cls: 'high'      };
   return                   { label: 'CRITICAL',   cls: 'critical'  };
@@ -150,7 +155,7 @@ function mount(root) {
 
       <!-- ── Critical Banner ── -->
       <div id="bw-critical-banner" class="bw-critical-banner" style="display:none">
-        ⚠ CRITICAL: High Supply Chain Inefficiency Detected — Demand amplification exceeds safe thresholds. Review ordering policies upstream.
+        ⚠ Orders at the last tier vary much more than consumer demand (ratio above 1.5, which this tool labels high or critical as a rule of thumb). Check the ordering policies upstream.
       </div>
 
       <!-- ── Chain Summary ── -->
@@ -163,7 +168,7 @@ function mount(root) {
           <div class="calc-stat">
             <div class="calc-stat-label">Chain Status</div>
             <div style="margin-top:0.5rem">
-              <span id="bw-chain-status" class="bw-status-badge bw-status--efficient">EFFICIENT</span>
+              <span id="bw-chain-status" class="bw-status-badge bw-status--efficient">LOW</span>
             </div>
           </div>
         </div>

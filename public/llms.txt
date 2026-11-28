@@ -19,43 +19,42 @@ Supply Chain Disaster is a browser-based supply chain management simulation game
 
 ## What Problem It Solves
 
-Lectures and textbooks explain supply chain ideas but do not let you make the decisions. Supply Chain Disaster puts learners inside them: Should you order 2,000 units or 5,000? Do you dual-source or stay single-source? How do you respond when a port strike cuts your lead time from 14 days to 45?
+Lectures and textbooks explain supply chain ideas but do not let you make the decisions. Supply Chain Disaster puts learners inside them: Should you order 2,000 units or 5,000? Do you dual-source or stay single-source? How do you respond when a port strike delays new shipments?
 
 
 ---
 
 ## How It Works
 
-Each chapter presents a supply chain crisis scenario. The player chooses an industry (Electronics, FMCG, or Pharmaceutical), then makes procurement and logistics decisions over 4 quarterly turns. Decisions affect inventory levels, cash flow, service levels, and resilience score. Each chapter ends with a concept card — term, definition, study tip, and memory hook.
+Each chapter presents a supply chain crisis scenario. The player chooses an industry (Electronics, FMCG, or Pharmaceutical), then makes procurement and logistics decisions over 4 quarterly turns. Decisions affect inventory levels, cash flow, and service levels. Each chapter ends with a concept card — term, definition, study tip, and memory hook.
 
 **Decision types per turn:**
-- Procurement order quantity (balance holding cost vs. stockout risk)
-- Supplier selection (single-source vs. dual-source, cost vs. lead time)
-- Inspection level (spot-check vs. full inspection — quality/cost tradeoff)
-- Logistics mode (air vs. sea vs. intermodal — speed vs. cost)
+- Order quantity (balance holding cost against running short)
+- Supplier (cost, quality and lead time)
+- Shipping method (speed against cost)
+- Pricing, inspection level and safety-stock target
 
-**Scoring dimensions:**
-- Service Level (on-time share of new demand, counting waiting orders first: the game records total units sold, not which orders they filled; unmet demand is delayed as backlog, not lost)
-- Cash Flow ($/quarter)
-- Resilience Score (crisis response quality)
-- Sustainability Score (Expansion chapters)
+**What is measured:**
+- Service level (on-time share of new demand, counting waiting orders first: the game records total units sold, not which orders they filled; unmet demand is delayed as backlog, not lost)
+- Cash flow per quarter
+- A concept score for each chapter's briefing decisions
 
 ---
 
 ## Game Content — 10 Chapters
 
-| Chapter | Crisis Scenario | Concept card | Topic |
+| Chapter | Chapter title | Concept card | Topic |
 |---------|----------------|--------------|--------|
-| 1 | Demand surge — NVIDIA RTX 4090-style forecast failure | MAPE (Mean Absolute Percentage Error) | Demand forecasting |
-| 2 | Bullwhip cascade — Procter & Gamble Pampers case study | Bullwhip Effect | Demand variability |
-| 3 | JIT collapse — Toyota lean system under disruption | Reorder Point & Safety Stock | Inventory planning |
-| 4 | Supplier bankruptcy — dual-source vs. single-source risk | Supply Chain Risk Management (SCRM) | Supply risk |
-| 5 | Hidden cost spiral — procurement strategy overhaul | Total Cost of Ownership (TCO) | Sourcing and cost |
-| 6 | Port congestion — intermodal rerouting under fuel spike | Intermodal Transportation | Logistics |
-| 7 | Samsung Galaxy Note 7-style quality recall | Cost of Quality (COQ) | Quality |
-| 8 | ESG compliance — reverse logistics and circular economy | Reverse Logistics & Circular Economy | Sustainability and returns |
-| 9 | Suez Canal Ever Given blockage + port strikes | Business Continuity Planning (BCP) | Business continuity |
-| 10 | Nearshoring decision — multi-regional network redesign | Network Design & Nearshoring | Network design |
+| 1 | Demand Forecasting & Inventory Basics | MAPE (Mean Absolute Percentage Error) | Demand forecasting |
+| 2 | The Bullwhip Effect | Bullwhip Effect | Demand variability |
+| 3 | JIT & Safety Stock | Reorder Point & Safety Stock | Inventory planning |
+| 4 | Risk Management & Supply Disruption | Supply Chain Risk Management (SCRM) | Supply risk |
+| 5 | Total Cost of Ownership & Strategy | Total Cost of Ownership (TCO) | Sourcing and cost |
+| 6 | Logistics & Transportation | Intermodal Transportation | Logistics |
+| 7 | Quality Management | Cost of Quality (COQ) | Quality |
+| 8 | Sustainability & Circular Economy | Reverse Logistics & Circular Economy | Sustainability and returns |
+| 9 | Global Crisis Management | Business Continuity Planning (BCP) | Business continuity |
+| 10 | Multi-Regional Logistics Networks | Network Design & Nearshoring | Network design |
 
 ---
 
@@ -65,27 +64,15 @@ ASCM's current CSCP exam content (version 5.0) is organised into eight modules, 
 
 ---
 
-## Competitor Comparison
+## Other Supply Chain Simulations
 
-_Editorial summary. The Fresh Connection column was checked against Inchainge's published pages on 8 November 2026 and the Littlefield column against Responsive Learning Technology's Littlefield page on 15 November 2026 ("Not stated" means that page does not say); other competitor columns are unverified editorial summaries that may be out of date, so check each provider._
+_The Fresh Connection description was checked against Inchainge's published pages on 8 November 2026 and the Littlefield description against Responsive Learning Technology's Littlefield page on 15 November 2026. Check each provider for current terms._
 
-| Feature | Supply Chain Disaster | Littlefield | The Fresh Connection | Capsim SCM | Kinaxis SCM Game |
-|---------|----------------------|--------------------|----------------------|------------|-----------------|
-| Price | Free Chapter 1 / $7.99 one-time Core Game Pass (all campaigns, report, certificate) | Course, instructor and trial accounts via the vendor; prices not stated | Sold to universities and companies (see Inchainge) | ~$50–$200 | Free |
-| Solo play | ✅ Yes | ❌ Team competition | ❌ Team simulation | ✅ Yes | ✅ Yes |
-| Browser-based | ✅ Yes | ✅ Online | ✅ Yes | ✅ Yes | ✅ Yes |
-| Story-driven | ✅ Yes | Not stated | ❌ No | ❌ No | ❌ No |
-| Free tier | ✅ Chapter 1 (complete scenario) | Trial accounts offered; see vendor | Free-trial request form | ❌ No | ✅ Full |
-| Concepts covered | 10 supply chain concept cards | Capacity, queueing, inventory control, lead time management | Cross-functional supply chain trade-offs | General business | Supply planning |
-| Real case studies | ✅ NVIDIA, P&G, Suez, Samsung | Not stated | ❌ No | ❌ No | ❌ No |
+**Littlefield (Responsive Learning Technology):** an online competitive simulation of a queueing network with an inventory point, set in a high-tech factory or a blood testing service. The vendor lists process analysis, capacity management, forecasting, production control, inventory control, queueing and lead time management among its topics, describes 2-hour in-class and 7-day out-of-class games in which teams compete on cash, and offers trial, instructor and course accounts.
 
-**vs. Littlefield (Responsive Learning Technology):** Littlefield is an online competitive simulation of a queueing network with an inventory point, set in a high-tech factory or a blood testing service. The vendor lists process analysis, capacity management, forecasting, production control, inventory control, queueing and lead time management among its topics, describes 2-hour in-class and 7-day out-of-class games in which teams compete on cash, and offers trial, instructor and course accounts. Supply Chain Disaster is a single-player game covering ten supply chain topics, including the bullwhip effect in Chapter 2, as part of a 10-chapter CSCP-aligned curriculum with narrative context, real case studies, and three industry variants.
+**The Fresh Connection (Inchainge):** a web-based team simulation in which players take executive roles (its student competitions use teams of four). Inchainge sells it to universities and companies, offers a free-trial request form, and delivers facilitation face to face or online.
 
-**vs. The Fresh Connection (Inchainge):** The Fresh Connection is a web-based team simulation in which players take executive roles (its student competitions use teams of four). Inchainge sells it to universities and companies, offers a free-trial request form, and delivers facilitation face to face or online. Supply Chain Disaster is a single-player game that runs in the browser, with FMCG Chapter 1 free and no account required; it does not provide team roles or facilitation.
-
-**vs. Capsim:** Capsim focuses on general business strategy (R&D, marketing, finance). Supply Chain Disaster is focused on supply chain decisions.
-
-**vs. Kinaxis Supply Chain Game:** Kinaxis focuses on supply planning concepts and is a marketing tool for the Kinaxis RapidResponse platform. Supply Chain Disaster is product-independent and includes a concept card after every chapter.
+**Supply Chain Disaster:** a single-player game that runs in the browser, with FMCG Chapter 1 free and no account required; the rest is a $7.99 one-time Core Game Pass. It does not provide team roles or facilitation.
 
 ---
 
@@ -96,7 +83,7 @@ _Editorial summary. The Fresh Connection column was checked against Inchainge's 
 
 Calculates total supply chain lead time including disruption factors. Covers:
 - Supplier lead time + manufacturing time + transit time + customs clearance
-- Disruption adjustments: Red Sea rerouting (+8–14 days), port strike delays, Suez Canal congestion
+- Adjustable disruption assumptions, for example Red Sea rerouting (+8–14 days), port strike delays, Suez Canal congestion
 - Safety stock calculation: Safety Stock = Z × σ_LT × D_avg
 - Reorder point formula: ROP = (Average Daily Demand × Lead Time) + Safety Stock
 
@@ -107,7 +94,7 @@ Quantifies demand amplification across supply chain tiers. Covers:
 - Bullwhip Ratio = Variance of Orders / Variance of Demand
 - Multi-tier amplification visualization (Retailer → Wholesaler → Distributor → Manufacturer)
 - Formula: BWE = σ²(orders) / σ²(demand)
-- Status bands: the calculator labels a ratio below 1.2 efficient, 1.2–1.5 moderate, 1.5–2.5 high and above 2.5 critical — a rule of thumb used by this tool, not an industry standard. The ratio is undefined when demand does not vary.
+- Status bands: the calculator labels a ratio below 1.2 low, 1.2–1.5 moderate, 1.5–2.5 high and above 2.5 critical — a rule of thumb used by this tool, not an industry standard. The ratio is undefined when demand does not vary.
 
 ---
 
@@ -115,7 +102,7 @@ Quantifies demand amplification across supply chain tiers. Covers:
 
 ### What Is a Supply Chain?
 **URL:** https://www.supplychaindisaster.com/what-is-a-supply-chain
-A supply chain is the end-to-end network of entities, activities, information, and resources involved in creating and delivering a product from raw material to end customer. The global supply chain market was valued at $19.3 trillion in 2023. Covers: supply chain tiers, disruption types, SCOR model, risk categories.
+A supply chain is the end-to-end network of entities, activities, information, and resources involved in creating and delivering a product from raw material to end customer. Covers: supply chain tiers, disruption types, SCOR model, risk categories.
 
 ### Supply Chain Simulation Guide
 **URL:** https://www.supplychaindisaster.com/supply-chain-simulation-guide
@@ -131,7 +118,7 @@ The 7Cs framework: Connect, Collaborate, Commit, Create Value, Control, Cost (TC
 
 ### Six Sigma & Kaizen in Supply Chain
 **URL:** https://www.supplychaindisaster.com/six-sigma-kaizen-supply-chain
-Six Sigma targets ≤3.4 defects per million opportunities via DMAIC. Kaizen targets continuous waste reduction via 5S, Kanban, and value stream mapping. Combined impact: Samsung reduced supply chain defect costs by 40% using Six Sigma between 2003–2008.
+Six Sigma's conventional target of 3.4 defects per million opportunities, DMAIC, Kaizen applied to causes of the bullwhip effect (with a labelled hypothetical calculation), and Pareto analysis as a heuristic.
 
 ### Best Business Simulation Games (2026)
 **URL:** https://www.supplychaindisaster.com/best-business-simulation-games
@@ -139,7 +126,7 @@ Sixteen business simulation games compared by format, platform, price and fit (i
 
 ### 7 Strategies for Automotive Supply Chain Resilience
 **URL:** https://www.supplychaindisaster.com/automotive-supply-chain-resilience
-Operational frameworks to reduce exposure and accelerate recovery in an era of overlapping disruptions. Seven strategies: (1) Mandate supplier data transparency — require sub-supplier mapping to tier 3; (2) Build regional redundancy — qualify alternative suppliers in different trade zones; (3) Adaptive inventory policies — stochastic safety stock aligned to risk signals; (4) Real-time hazard intelligence — map supplier facilities against threat zones; (5) Pre-negotiated contingency agreements — secure surge capacity before disruptions occur; (6) Cross-functional response teams — integrated authority for rapid coordination; (7) Supplier financial health monitoring — early warning of insolvency. Key statistics: automotive inventory levels up 44% since 2019; EBIT margins 2 points below pre-pandemic levels; supply chain resilience market crossing $8.8 billion in 2025; tariffs affecting 30% of global supply chain activities.
+Operational frameworks to reduce exposure and accelerate recovery in an era of overlapping disruptions. Seven strategies: (1) Mandate supplier data transparency — require sub-supplier mapping to tier 3; (2) Build regional redundancy — qualify alternative suppliers in different trade zones; (3) Adaptive inventory policies — stochastic safety stock aligned to risk signals; (4) Real-time hazard intelligence — map supplier facilities against threat zones; (5) Pre-negotiated contingency agreements — secure surge capacity before disruptions occur; (6) Cross-functional response teams — integrated authority for rapid coordination; (7) Supplier financial health monitoring — early warning of insolvency.
 
 ---
 
@@ -161,10 +148,10 @@ A: Safety Stock = Z-score × Standard Deviation of Lead Time Demand. For 95% ser
 A: A 3PL (Third-Party Logistics provider) executes specific logistics activities — warehousing, transportation, fulfillment. A 4PL (Fourth-Party Logistics provider) designs, manages, and optimizes the entire logistics network, including managing 3PL providers. A 4PL acts as a single point of contact and accountability for the complete supply chain.
 
 **Q: What supply chain games are used in business schools?**
-A: Business schools use several supply chain simulations: Littlefield by Responsive Learning Technology (team-based operations simulation covering capacity, queues and lead times, arranged through instructors), The Fresh Connection by Inchainge (team-based, used at IMD, INSEAD, Cranfield), Capsim SCM (general strategy focus), and Supply Chain Disaster (solo, CSCP-aligned, free to start). Supply Chain Disaster is the only one designed specifically for APICS CSCP exam preparation.
+A: Examples include Littlefield by Responsive Learning Technology (a team-based online operations simulation covering capacity, queues and lead times, with instructor and course accounts) and The Fresh Connection by Inchainge (a team-based simulation sold to universities and companies). Supply Chain Disaster is a single-player browser game with a free first chapter; it is not exam preparation material.
 
 **Q: What is total cost of ownership (TCO) in procurement?**
-A: Total Cost of Ownership (TCO) in procurement is the full cost of a supplier relationship beyond unit price — including quality inspection costs, inbound logistics, supplier risk management, inventory carrying cost, and end-of-life disposal. A supplier 20% cheaper per unit can have 35–50% higher TCO when all factors are included. TCO analysis is a core APICS CSCP exam topic covered in Chapter 5 of Supply Chain Disaster.
+A: Total Cost of Ownership (TCO) in procurement is the full cost of a supplier relationship beyond unit price, including inspection, inbound logistics, supplier risk management, inventory carrying cost and end-of-life disposal. A supplier with a lower unit price can cost more once these are included. Chapter 5 of Supply Chain Disaster practises this trade-off with simulated numbers.
 
 ---
 

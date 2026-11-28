@@ -43,15 +43,15 @@
     "headline": "Efficiency Math: Six Sigma and Kaizen in the Supply Chain",
     "description": "DMAIC for supply chain error reduction, Kaizen to dampen the Bullwhip Effect, and Pareto Analysis for high-risk supplier identification.",
     "datePublished": "2026-03-09",
-    "dateModified": "2026-03-30",
+    "dateModified": "2026-11-28",
     "author": { "@type": "Person", "name": "Ahmad Faruqi" },
     "publisher": { "@type": "Organization", "name": "Supply Chain Disaster", "url": "https://www.supplychaindisaster.com/" },
     "url": "https://www.supplychaindisaster.com/six-sigma-kaizen-supply-chain",
     "keywords": ["Six Sigma supply chain", "Kaizen supply chain", "DMAIC supply chain", "80/20 rule Six Sigma", "Bullwhip Effect", "Pareto analysis supply chain"],
     "mainEntity": [
-      { "@type": "Question", "name": "What is Six Sigma in SCM?", "acceptedAnswer": { "@type": "Answer", "text": "Six Sigma in supply chain management is a quality methodology targeting no more than 3.4 defects per million opportunities, applied via the DMAIC framework (Define, Measure, Analyze, Improve, Control) to eliminate stockouts, late deliveries, and inventory inaccuracies." } },
-      { "@type": "Question", "name": "What is Kaizen in SCM?", "acceptedAnswer": { "@type": "Answer", "text": "Kaizen in supply chain management is a continuous improvement philosophy that reduces the Bullwhip Effect by shortening lead times, reducing order batching, improving forecast sharing, and standardizing procurement processes." } },
-      { "@type": "Question", "name": "What is the 80/20 rule in Six Sigma?", "acceptedAnswer": { "@type": "Answer", "text": "The 80/20 rule (Pareto Principle) in Six Sigma states that 80% of supply chain defects come from 20% of causes — typically 20% of suppliers, SKUs, or process failures. Pareto Analysis identifies these vital few to prioritize improvement resources." } }
+      { "@type": "Question", "name": "What is Six Sigma in SCM?", "acceptedAnswer": { "@type": "Answer", "text": "Six Sigma is a quality method whose conventional target is no more than 3.4 defects per million opportunities (a figure that allows for a 1.5-sigma shift). In supply chain work it is applied through DMAIC (Define, Measure, Analyze, Improve, Control) to reduce defects such as late deliveries, picking errors and inventory record errors." } },
+      { "@type": "Question", "name": "What is Kaizen in SCM?", "acceptedAnswer": { "@type": "Answer", "text": "Kaizen in supply chain management is continuous, incremental improvement. It can be used on known causes of the bullwhip effect, for example by shortening lead times, ordering in smaller batches and sharing demand data." } },
+      { "@type": "Question", "name": "What is the 80/20 rule in Six Sigma?", "acceptedAnswer": { "@type": "Answer", "text": "The 80/20 rule, or Pareto principle, is the observation that a small share of causes often accounts for a large share of effects. It is a heuristic, not a law: Pareto analysis ranks causes in your own data to show which few deserve attention first." } }
     ]
   }
   </script>
@@ -117,110 +117,6 @@
     @keyframes mission-glow { 0%, 100% { box-shadow: 0 0 6px rgba(255,255,255, 0.25), 0 3px 10px rgba(0,0,0,0.4); } 50% { box-shadow: 0 0 14px rgba(255,255,255, 0.45), 0 3px 10px rgba(0,0,0,0.4); } }
     .mission-briefing-note { display: block; margin-top: 0.875rem; font-size: 0.78rem; color: rgba(226,232,240,0.85); font-family: 'Courier New', monospace; }
 
-    /* ── Bullwhip Ratio Visualizer ──────────────────────── */
-    .bullwhip-viz {
-      margin: 2rem 0;
-      background: rgba(10, 18, 35, 0.8);
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .bullwhip-viz-label {
-      font-family: 'Courier New', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #475569;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .bullwhip-viz-label span:last-child {
-      color: #ef4444;
-      font-size: 11px;
-    }
-    .bullwhip-row {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .bullwhip-row-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8rem;
-    }
-    .bullwhip-row-name {
-      color: #475569;
-      font-weight: 500;
-    }
-    .bullwhip-row-ratio {
-      font-family: 'Courier New', monospace;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .bullwhip-bar-track {
-      height: 10px;
-      background: #f1f5f9;
-      border-radius: 5px;
-      overflow: hidden;
-      position: relative;
-    }
-    .bullwhip-bar-fill {
-      height: 100%;
-      border-radius: 5px;
-      position: relative;
-      transition: width 1s ease;
-    }
-    /* Wave shimmer on the bars */
-    .bullwhip-bar-fill::after {
-      content: '';
-      position: absolute;
-      top: 0; left: -60%; right: 0; bottom: 0;
-      background: linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
-      animation: bullwhip-shimmer 2s ease-in-out infinite;
-    }
-    @keyframes bullwhip-shimmer {
-      from { transform: translateX(0%); }
-      to   { transform: translateX(250%); }
-    }
-    .bullwhip-safe   { background: linear-gradient(90deg, #0f766e, #475569); }
-    .bullwhip-warn   { background: linear-gradient(90deg, #0f766e, #d97706); }
-    .bullwhip-danger { background: linear-gradient(90deg, #ef4444, #b91c1c); }
-    .bullwhip-safe-label   { color: #0f766e; }
-    .bullwhip-warn-label   { color: #0f766e; }
-    .bullwhip-danger-label { color: #ef4444; }
-    .bullwhip-legend {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      padding-top: 0.5rem;
-      border-top: 1px solid #e2e8f0;
-    }
-    .bullwhip-legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      color: #475569;
-    }
-    .bullwhip-legend-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .bullwhip-caption {
-      font-size: 0.78rem;
-      color: #475569;
-      font-style: italic;
-      margin-top: 0.25rem;
-      text-align: center;
-    }
   </style>
 </head>
 
@@ -243,9 +139,9 @@
 
       <article class="article-content">
 
-        <p>Supply chain efficiency is not measured in averages. It is measured in tails — the rare but catastrophic events that averages conceal. A supplier with a 96% on-time delivery rate sounds reliable. Until you calculate that the 4% failure rate, at 250 annual orders, produces 10 late deliveries per year. And if those 10 late deliveries cluster during your peak season, your customer satisfaction index collapses for the quarter that generates 40% of your annual revenue.</p>
+        <p>Averages can hide the problem. As a hypothetical example, a supplier that delivers 96% of 250 annual orders on time still delivers about 10 late. If several of those fall in your busiest weeks, the effect on customers can be far larger than the average suggests.</p>
 
-        <p>This is the problem that <strong>Six Sigma</strong> and <strong>Kaizen</strong> were designed to solve — not the average performance, but the variability that makes averages misleading.</p>
+        <p><strong>Six Sigma</strong> and <strong>Kaizen</strong> are two ways of working on that variability, not only on average performance.</p>
 
         <hr>
 
@@ -263,22 +159,22 @@
 
         <h2 id="six-sigma-scm">What Is Six Sigma in SCM?</h2>
 
-        <p><strong>Six Sigma</strong> is a quality management methodology that targets a defect rate of no more than <strong>3.4 defects per million opportunities (DPMO)</strong>. In manufacturing, a "defect" is a product that fails to meet specification. In supply chain management, defects include late deliveries, inventory record inaccuracies, mispicks in the warehouse, forecast deviations exceeding threshold, and supplier quality failures.</p>
+        <p><strong>Six Sigma</strong> is a quality management method whose conventional target is no more than <strong>3.4 defects per million opportunities (DPMO)</strong>, a figure that allows for a 1.5-sigma shift in the process. In manufacturing, a &quot;defect&quot; is a product that fails to meet specification. In supply chain work it can be a late delivery, an inventory record error, a mispick or a supplier quality failure.</p>
 
-        <p>The key insight is that a 96% on-time delivery rate sounds excellent — until you apply Six Sigma framing and recognize it represents a 40,000 DPMO defect rate, which is three full sigma levels below the target. At scale, that gap is financially significant.</p>
+        <p>On that conventional scale, a 96% on-time delivery rate is 40,000 defects per million opportunities, or roughly 3.25 sigma: a long way from six. Whether closing that gap is worth the cost depends on what a late delivery costs you.</p>
 
         <h2 id="dmaic">DMAIC for Supply Chain Error Reduction</h2>
 
         <p>The methodology is structured around the <strong>DMAIC framework</strong> — Define, Measure, Analyze, Improve, Control — which provides a rigorous, data-driven process for eliminating defects and reducing process variability.</p>
 
         <h3>Define</h3>
-        <p>Identify the specific supply chain failure mode and its business impact. "Our inventory record accuracy is 91%" is a problem statement. "Our inventory inaccuracy causes 340 annual stockout events, resulting in $1.2M in lost sales and 12% customer satisfaction degradation" is a Six Sigma project scope.</p>
+        <p>Identify the specific supply chain failure and its business impact. &quot;Our inventory record accuracy is 91%&quot; describes a problem. A project scope adds the consequence you have measured, for example (hypothetical) &quot;record errors caused 340 stockouts last year&quot;.</p>
 
         <h3>Measure</h3>
-        <p>Quantify the current defect rate using statistically rigorous data collection. This stage exposes the difference between what the process is supposed to do and what it actually does — and the gap is almost always larger than leadership believes.</p>
+        <p>Measure the current defect rate with a consistent definition and enough data. This shows the difference between what the process is meant to do and what it does.</p>
 
         <h3>Analyze</h3>
-        <p>Identify the root causes of defects using tools like fishbone diagrams, Pareto Analysis, and regression modelling. Root cause analysis in supply chains frequently reveals that the visible failure (late delivery) is three causal steps removed from the actual failure (inaccurate supplier capacity data entered during the sourcing process).</p>
+        <p>Identify root causes with tools such as fishbone diagrams, Pareto analysis and regression. The visible failure (a late delivery) may start several steps earlier, for example with wrong supplier capacity data entered during sourcing.</p>
 
         <h3>Improve</h3>
         <p>Design and implement process changes that eliminate root causes. In supply chain contexts, improvements often involve a combination of process redesign, system integration, and supplier capability development.</p>
@@ -288,120 +184,66 @@
 
         <div class="op-insight">
           <span class="op-insight-label">🔧 Operational Insight</span>
-          <p>Chapter 7 of <em>Supply Chain Disaster</em> challenges you to apply quality cost logic to your procurement and inventory decisions. The game tracks your defect-equivalent events — stockouts, overstock write-offs, customer satisfaction failures — and calculates a quality cost curve. Players who recognize that the cost of prevention (safety stock, dual-source strategy) is consistently lower than the cost of failure (emergency procurement, customer compensation) score significantly higher. <a href="/play">Apply Six Sigma logic to your inventory levels in Chapter 3 →</a></p>
+          <p><em>Supply Chain Disaster</em> is not a Six Sigma tool. Its quality chapter lets you practise a related trade-off with simulated numbers: what to spend on inspection against the cost of defects that get through. <a href="/play">Play the game &rarr;</a></p>
         </div>
 
         <h2 id="kaizen-scm">What Is Kaizen in SCM?</h2>
 
-        <p><strong>Kaizen</strong> is a Japanese management philosophy meaning "change for the better" — specifically, incremental, continuous improvement driven by the people closest to the process. In supply chain management, Kaizen is the operational antidote to the Bullwhip Effect.</p>
+        <p><strong>Kaizen</strong> is a Japanese term usually translated as &quot;change for the better&quot;: incremental, continuous improvement driven by the people closest to the process. In a supply chain it can be pointed at the habits that feed the bullwhip effect.</p>
 
         <h2 id="bullwhip-kaizen">Kaizen vs. the Bullwhip Effect</h2>
 
-        <p>The Bullwhip Effect is fundamentally a variability amplification problem. Each node in the supply chain adds a buffer to account for uncertainty — and that buffer becomes the distorted demand signal that the next node upstream tries to satisfy. The result is a cascade of increasingly amplified orders, each node ordering more than it needs because it cannot trust the signal it received.</p>
+        <p>The bullwhip effect is the amplification of order variability as orders move up a supply chain. <a href="https://sloanreview.mit.edu/article/the-bullwhip-effect-in-supply-chains" rel="noopener noreferrer" target="_blank">Lee, Padmanabhan and Whang (1997)</a> describe four main causes: updating forecasts from the orders received, ordering in batches, price fluctuations, and rationing and shortage gaming.</p>
 
-        <!-- ── Bullwhip Ratio CSS Visualizer ── -->
-        <div class="bullwhip-viz">
-          <div class="bullwhip-viz-label">
-            <span>Bullwhip Amplification by Supply Chain Node</span>
-            <span>⚠ LIVE SIMULATION DATA</span>
-          </div>
+        <p><strong>Hypothetical example.</strong> The figures below are invented to show the calculation. Each ratio is the variance of that stage's orders divided by the variance of consumer demand (population variance over four periods).</p>
 
-          <div class="bullwhip-row">
-            <div class="bullwhip-row-header">
-              <span class="bullwhip-row-name">Consumer Demand</span>
-              <span class="bullwhip-row-ratio bullwhip-safe-label">1.0× — Baseline</span>
-            </div>
-            <div class="bullwhip-bar-track">
-              <div class="bullwhip-bar-fill bullwhip-safe" style="width: 20%"></div>
-            </div>
-          </div>
+        <table>
+          <thead><tr><th>Stage</th><th>Period 1</th><th>Period 2</th><th>Period 3</th><th>Period 4</th><th>Bullwhip ratio</th></tr></thead>
+          <tbody>
+            <tr><td>Consumer demand</td><td>1,000</td><td>1,100</td><td>1,000</td><td>900</td><td>1.00 (baseline)</td></tr>
+            <tr><td>Retailer orders</td><td>1,000</td><td>1,200</td><td>950</td><td>850</td><td>3.25</td></tr>
+            <tr><td>Distributor orders</td><td>1,000</td><td>1,350</td><td>850</td><td>800</td><td>9.25</td></tr>
+          </tbody>
+        </table>
 
-          <div class="bullwhip-row">
-            <div class="bullwhip-row-header">
-              <span class="bullwhip-row-name">Retailer Orders</span>
-              <span class="bullwhip-row-ratio bullwhip-safe-label">1.4× — Acceptable</span>
-            </div>
-            <div class="bullwhip-bar-track">
-              <div class="bullwhip-bar-fill bullwhip-safe" style="width: 28%"></div>
-            </div>
-          </div>
-
-          <div class="bullwhip-row">
-            <div class="bullwhip-row-header">
-              <span class="bullwhip-row-name">Distributor Orders</span>
-              <span class="bullwhip-row-ratio bullwhip-warn-label">1.9× — Elevated</span>
-            </div>
-            <div class="bullwhip-bar-track">
-              <div class="bullwhip-bar-fill bullwhip-warn" style="width: 46%"></div>
-            </div>
-          </div>
-
-          <div class="bullwhip-row">
-            <div class="bullwhip-row-header">
-              <span class="bullwhip-row-name">Manufacturer Orders</span>
-              <span class="bullwhip-row-ratio bullwhip-warn-label">2.7× — Critical Threshold</span>
-            </div>
-            <div class="bullwhip-bar-track">
-              <div class="bullwhip-bar-fill bullwhip-warn" style="width: 64%"></div>
-            </div>
-          </div>
-
-          <div class="bullwhip-row">
-            <div class="bullwhip-row-header">
-              <span class="bullwhip-row-name">Raw Material Supplier</span>
-              <span class="bullwhip-row-ratio bullwhip-danger-label">4.2× — Cascade Failure</span>
-            </div>
-            <div class="bullwhip-bar-track">
-              <div class="bullwhip-bar-fill bullwhip-danger" style="width: 100%"></div>
-            </div>
-          </div>
-
-          <div class="bullwhip-legend">
-            <div class="bullwhip-legend-item"><div class="bullwhip-legend-dot" style="background:#0f766e"></div> Below 1.5× — Healthy</div>
-            <div class="bullwhip-legend-item"><div class="bullwhip-legend-dot" style="background:#0f766e"></div> 1.5–3.0× — Kaizen intervention required</div>
-            <div class="bullwhip-legend-item"><div class="bullwhip-legend-dot" style="background:#ef4444"></div> Above 3.0× — Cash flow crisis imminent</div>
-          </div>
-          <p class="bullwhip-caption">A 10% consumer demand spike amplifies to a 320% raw material order surge — the textbook Bullwhip Effect. Kaizen reduces each node's amplification multiplier.</p>
-        </div>
-
-        <p>Kaizen dampens this amplification by attacking its root causes: reducing order batching, improving forecast sharing, shortening lead times, and standardizing procurement workflows. The power of Kaizen is cumulative — a 2% improvement in forecast accuracy combined with a 3-day reduction in order processing time produces supply chain performance that compounds quarterly.</p>
+        <p>Kaizen work on this usually means smaller and more regular orders, shared demand data, shorter lead times and a steady ordering process, introduced one change at a time and measured.</p>
 
         <div class="op-insight">
           <span class="op-insight-label">🔧 Operational Insight</span>
-          <p>Your <strong>Bullwhip Ratio</strong> in <em>Supply Chain Disaster</em> is calculated every turn. A ratio above 2.0× indicates that your ordering decisions are amplifying demand volatility rather than absorbing it. Players who apply Kaizen logic — smoothing order quantities, resisting the urge to over-order during demand spikes, maintaining safety stock discipline — consistently keep their ratio below 1.5×. Players who react to every demand signal with aggressive procurement typically reach 3.0× by Chapter 4, triggering a cash flow crisis that persists through Chapter 6. <a href="/play">Track your Bullwhip Ratio in real time →</a></p>
+          <p><em>Supply Chain Disaster</em> shows a bullwhip ratio for your own orders against simulated demand. It measures only how much your orders varied compared with demand; it does not say whether they were large enough. <a href="/play">Try it in the game &rarr;</a></p>
         </div>
 
         <h2 id="8020-rule">What Is the 80/20 Rule in Six Sigma?</h2>
 
-        <p>The <strong>80/20 rule</strong> — formally known as the <strong>Pareto Principle</strong> — states that 80% of outcomes are produced by 20% of causes. In Six Sigma, Pareto Analysis is used to identify and prioritize the vital few causes that are responsible for the majority of defects.</p>
+        <p>The <strong>80/20 rule</strong>, or <strong>Pareto principle</strong>, is the observation that a small share of causes often accounts for a large share of effects. The 80 and 20 are a memorable shorthand, not a law. Six Sigma work uses Pareto analysis to rank causes and find the few that deserve attention first.</p>
 
-        <h2 id="pareto-suppliers">Pareto Analysis: Identifying the 20% of High-Risk Suppliers</h2>
+        <h2 id="pareto-suppliers">Pareto Analysis: Identifying High-Risk Suppliers</h2>
 
-        <p>In supply chain management, Pareto Analysis reveals which specific suppliers, SKUs, routes, and processes are generating disproportionate risk and cost.</p>
+        <p>In supply chain work, Pareto analysis shows whether particular suppliers, products, routes or processes account for a disproportionate share of risk and cost. Check the split in your own records before acting on it.</p>
 
         <h3>Supplier Concentration Risk</h3>
-        <p>In most supply chains, 20% of suppliers account for 80% of total procurement spend. More critically, 20% of suppliers typically account for 80% of supplier-driven disruptions — late deliveries, quality failures, capacity shortfalls. Identifying this high-risk 20% and directing supplier development resources accordingly is more cost-effective than applying uniform supplier management across the entire base.</p>
+        <p>Rank suppliers by spend, and separately by the problems they caused (late deliveries, quality failures, capacity shortfalls). The two lists may differ: a small-spend supplier can be a large source of disruption. Direct development effort where your data shows the problems are.</p>
 
         <h3>SKU Rationalization</h3>
-        <p>The bottom 20% of SKUs by volume typically consume 50–60% of picking, packing, and replenishment labor in the warehouse. Six Sigma Pareto Analysis applied to SKU profitability and operational complexity frequently reveals opportunities to rationalize the product range, concentrate inventory investment in high-velocity items, and reduce warehouse complexity without impacting customer satisfaction.</p>
+        <p>Compare each product's sales and margin with the picking, packing and replenishment work it creates. Slow movers that take a large share of effort are candidates for review, after checking what customers would lose.</p>
 
         <h3>Defect Source Identification</h3>
-        <p>When a supply chain has a systematic quality problem, Pareto Analysis of defect codes almost always reveals that 2–3 root causes account for 80% of the problem volume. Eliminating those root causes produces dramatically better results than broad-based quality improvement initiatives spread across all defect types.</p>
+        <p>Count defects by cause. If a few causes dominate, start with them; if the causes are spread evenly, a Pareto chart will show that too.</p>
 
         <div class="op-insight">
           <span class="op-insight-label">🔧 Operational Insight</span>
-          <p>In <em>Supply Chain Disaster</em>, every decision generates data — cash flow impact, inventory movement, customer satisfaction change, Bullwhip Ratio shift. The chapter mastery reports apply Pareto logic: your lowest-scoring skill domains are where the most performance improvement is concentrated. A player scoring 41% on Bullwhip Resistance and 79% on Customer Satisfaction should invest their strategic attention in Bullwhip management — because the Bullwhip problem will eventually destroy the customer satisfaction score if left unaddressed. The 80/20 rule applies to your own learning curve. <a href="/play">Identify your highest-impact improvement areas →</a></p>
+          <p>In <em>Supply Chain Disaster</em>, the end-of-chapter concept scores show which chapters' ideas you handled least well: a reasonable place to look first when you replay. <a href="/play">Play the game &rarr;</a></p>
         </div>
 
         <hr>
 
         <div class="mission-briefing">
           <p class="mission-briefing-label">⚡ Mission Briefing — Command Center</p>
-          <h2>The Data Is Live. The Decisions Are Irreversible.</h2>
-          <p>Six Sigma and Kaizen are decision-making disciplines that any supply chain practitioner can apply — to supplier qualification, demand signal interpretation, inventory policy design, and logistics partner management. Run Chapter 3. Apply DMAIC thinking. Watch your Bullwhip Ratio. Find the Pareto-critical decisions that determine whether you finish with a cash surplus or a cash crisis.</p>
+          <h2>Practise the Decisions</h2>
+          <p>Six Sigma and Kaizen are ways of improving processes and decisions. In the game you place orders, choose suppliers and inspection levels, and see what follows. Replay a chapter, change one decision and compare.</p>
           <a href="/play?start=1" class="mission-btn">Play the first crisis — free &rarr;</a>
         <p class="mission-note" style="margin:0.9rem 0 0;font-size:0.78rem;color:#475569;letter-spacing:0.02em">No download &middot; No account &middot; FMCG Chapter 1 free</p>
-          <span class="mission-briefing-note">Chapter 1 free · Core Game Pass $7.99 one-time · 7-day refund policy</span>
+          <span class="mission-briefing-note">FMCG Chapter 1 free · Core Game Pass $7.99 one-time</span>
         </div>
 
       </article>
