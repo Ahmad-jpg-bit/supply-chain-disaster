@@ -26,7 +26,7 @@ export default function ComplianceBadge({ items, lane }) {
         ))}
       </div>
       <div className="compliance-accuracy-note">
-        All CBAM carbon costs calculated at €55/tonne CO₂ (2026 EU ETS estimate). Import duties per EU Combined Nomenclature 2026. Verify exact rates with your customs broker before trading.
+        CBAM carbon costs use an assumed €55 per tonne of CO₂ and assumed emission intensities. Import duties are assumed average rates, not tariff-code rates. Verify exact figures with your customs broker before trading.
       </div>
     </section>
   );
