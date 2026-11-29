@@ -93,6 +93,8 @@ function renderOutput() {
   statusBadge.textContent = chainStatus.label;
   statusBadge.className   = `bw-status-badge bw-status--${chainStatus.cls}`;
 
+  document.getElementById('bw-undefined-note').hidden = chainRatio !== null;
+
   // Critical banner
   const banner = document.getElementById('bw-critical-banner');
   banner.style.display = chainRatio !== null && chainRatio > 1.5 ? 'block' : 'none';
@@ -172,6 +174,8 @@ function mount(root) {
             </div>
           </div>
         </div>
+
+        <p id="bw-undefined-note" class="bw-undefined-note" hidden>Demand did not vary, so this ratio cannot be calculated.</p>
 
         <!-- Results Table -->
         <table class="calc-breakdown-table bw-ratio-table">

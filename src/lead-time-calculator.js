@@ -31,19 +31,27 @@ function getRiskLevel(count) {
 const FAQ = [
   {
     q: 'What is freight lead time?',
-    a: 'Freight lead time is the total time from placing a purchase order to receiving goods at the destination port or warehouse. It includes origin handling, ocean or air transit, and destination customs clearance. For sea freight from Asia to Europe, typical baseline lead times range from 18 to 35 days depending on the origin port.',
+    a: 'Freight lead time is the total time from placing a purchase order to receiving the goods. It can include origin handling, transit and destination customs clearance. It depends on the route, the shipment and the service, so use quoted times for your own lane.',
   },
   {
     q: 'How does the Suez Canal disruption affect lead times?',
-    a: 'The Suez Canal disruption, driven by Houthi attacks in the Red Sea since late 2023, has forced many carriers to reroute vessels via the Cape of Good Hope. This adds approximately 10–14 days to Asia-Europe transit times and significantly increases fuel and operating costs, typically adding $1,200–$2,400 per TEU in additional freight surcharges.',
+    a: 'Ships that avoid the Suez Canal and go round the Cape of Good Hope sail further, which adds days and cost; how much depends on the ports, the carrier and the service. In this calculator the Suez disruption setting adds 10 days and $1,200 per TEU, and the Red Sea rerouting setting adds 12 days and $2,400 per TEU. These are example settings, not market data.',
   },
   {
     q: 'What is the difference between sea freight and air freight lead time?',
-    a: 'Sea freight from Shanghai to Hamburg takes approximately 28–35 days, while air freight covers the same route in 3–5 days. Air freight is roughly 7–8x faster but costs 6–8x more per TEU equivalent. Rail freight sits in between, taking 14–20 days from China to Europe via the China–Europe rail corridor at 2–2.5x sea freight cost.',
+    a: 'Air freight is usually much faster than sea freight and usually costs more, and rail sits between them on some routes. This calculator applies example multipliers to your base figures: air takes 0.12 times the days at 7.5 times the cost, and rail 0.55 times the days at 2.1 times the cost.',
   },
   {
     q: 'How do port strikes affect supply chains?',
-    a: 'Port strikes can add 14–20 days to lead times as vessels queue, divert to alternative ports, or wait for strike resolution. They also trigger emergency rerouting costs and demurrage charges. Major port strikes at Hamburg, Antwerp, or US East Coast have historically caused widespread supply chain disruption lasting weeks to months.',
+    a: 'A port strike can delay vessels, force diversions and add charges such as demurrage; the effect depends on how long it lasts and what alternatives exist. In this calculator the port strike setting adds 16 days and $1,400 per TEU as an example.',
+  },
+  {
+    q: 'How do you calculate safety stock?',
+    a: 'If demand varies, the lead time is fixed and demand during the lead time is roughly normally distributed, safety stock = Z × σ of lead time demand, where Z matches the cycle service level you want (about 1.65 for 95% and 2.33 for 99%). Example: demand averages 100 units a day with a standard deviation of 10 and the lead time is 10 days, so the standard deviation of lead time demand is 10 × √10 ≈ 31.6 and safety stock at 95% is about 52 units. If demand is steady at 100 a day and the lead time varies with a standard deviation of 3 days, safety stock is 1.65 × 100 × 3 = 495 units. This calculator estimates lead time and freight cost; it does not calculate safety stock.',
+  },
+  {
+    q: 'How do you calculate the reorder point?',
+    a: 'In continuous review, reorder when inventory position (stock on hand plus stock on order, minus backorders) reaches expected demand during the lead time plus safety stock. Example: 50 units a day over a 14-day lead time plus 100 units of safety stock gives a reorder point of 800 units. With a 28-day lead time and the same safety stock it would be 1,500 units, although a longer lead time usually calls for the safety stock to be recalculated too.',
   },
 ];
 
@@ -118,7 +126,7 @@ function mount(root) {
         <h1>Freight Lead Time Calculator</h1>
         <p class="hero-subtitle">
           Enter your origin port, destination, and shipping mode to get an estimated transit time with
-          crisis disruption factors including Red Sea rerouting, port strikes, and Suez Canal delays.
+          crisis disruption factors including Red Sea rerouting, port strikes, and Suez Canal delays. All days and costs are example settings built into this tool, not live market data.
         </p>
       </header>
 

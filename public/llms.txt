@@ -10,6 +10,7 @@ Supply Chain Disaster is a browser-based supply chain management simulation game
 - **Price:** Free introduction (FMCG Chapter 1, a complete scenario with debrief, replayable) | Core Game Pass USD $7.99 one-time, no subscription (all 10 chapters of the FMCG, Pharmaceuticals and Consumer Electronics campaigns, start at any chapter, replay, Endless Survival, weekly challenge, 5-page Advanced Report PDF, Certificate of Completion). Sales tax/VAT calculated at checkout. Content released later is not automatically included.
 - **Chapters:** 10 total (Chapter 1 free)
 - **Turns:** 40 quarterly turns
+- **Time:** Four quarterly decisions in the free chapter. A full campaign has 10 chapters.
 - **Industries:** Electronics, FMCG (Consumer Goods), Pharmaceuticals
 - **Certification:** Concept cards cover topics also studied for certifications such as ASCM's CSCP; the game is not mapped to the current CSCP exam content outline and is not exam preparation material
 - **Platform:** Web browser — works on desktop and mobile, no account required
@@ -81,11 +82,7 @@ _The Fresh Connection description was checked against Inchainge's published page
 ### Lead Time Calculator
 **URL:** https://www.supplychaindisaster.com/lead-time-calculator
 
-Calculates total supply chain lead time including disruption factors. Covers:
-- Supplier lead time + manufacturing time + transit time + customs clearance
-- Adjustable disruption assumptions, for example Red Sea rerouting (+8–14 days), port strike delays, Suez Canal congestion
-- Safety stock calculation: Safety Stock = Z × σ_LT × D_avg
-- Reorder point formula: ROP = (Average Daily Demand × Lead Time) + Safety Stock
+Estimates freight lead time and cost per TEU from example settings built into the tool: base days adjusted by shipping mode, plus selected disruption factors (for example Red Sea rerouting or a port strike). The figures are not market data. The page's FAQ explains safety stock and reorder point formulas; the calculator does not compute them.
 
 ### Bullwhip Effect Calculator
 **URL:** https://www.supplychaindisaster.com/bullwhip-effect-calculator
@@ -142,7 +139,7 @@ A: Supply Chain Disaster gives practice making decisions that involve topics als
 A: The bullwhip effect is a supply chain phenomenon where small changes in end-customer demand turn into larger and larger swings in orders as they move upstream. Procter & Gamble logistics executives noticed it in orders for Pampers, which varied far more up the supply chain than diaper sales to consumers did; Lee, Padmanabhan and Whang described it and four main causes in a 1997 MIT Sloan Management Review article ("The Bullwhip Effect in Supply Chains"): demand signal processing, order batching, price fluctuations, and rationing and shortage gaming. Supply Chain Disaster Chapter 2 lets players experience it with simulated numbers.
 
 **Q: How do you calculate safety stock?**
-A: Safety Stock = Z-score × Standard Deviation of Lead Time Demand. For 95% service level, Z = 1.65. Example (fixed lead time, independent days): average daily demand = 100 units with a standard deviation of 10 units a day and a lead time of 10 days, so the standard deviation of demand during lead time is 10 × √10 ≈ 31.6 units. Safety Stock = 1.65 × 31.6 ≈ 52 units. The reorder point, which includes the safety stock, is (100 × 10) + 52 = 1,052 units.
+A: Safety Stock = Z-score × Standard Deviation of Lead Time Demand. For 95% service level, Z = 1.65. Example (fixed lead time, independent days, roughly normal lead time demand): average daily demand = 100 units with a standard deviation of 10 units a day and a lead time of 10 days, so the standard deviation of demand during lead time is 10 × √10 ≈ 31.6 units. Safety Stock = 1.65 × 31.6 ≈ 52 units. The reorder point, which includes the safety stock, is (100 × 10) + 52 = 1,052 units.
 
 **Q: What is the difference between a 3PL and 4PL?**
 A: A 3PL (Third-Party Logistics provider) executes specific logistics activities — warehousing, transportation, fulfillment. A 4PL (Fourth-Party Logistics provider) designs, manages, and optimizes the entire logistics network, including managing 3PL providers. A 4PL acts as a single point of contact and accountability for the complete supply chain.

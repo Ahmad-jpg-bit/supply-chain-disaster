@@ -28,19 +28,19 @@ function getRiskLevel(activeCrisisCount) {
 const FAQ = [
   {
     q: 'What is freight lead time?',
-    a: 'Freight lead time is the total time from placing a purchase order to receiving goods at the destination port or warehouse. It includes origin handling, ocean or air transit, and destination customs clearance. For sea freight from Asia to Europe, typical baseline lead times range from 18 to 35 days depending on the origin port.',
+    a: 'Freight lead time is the total time from placing a purchase order to receiving the goods. It can include origin handling, transit and destination customs clearance. It depends on the route, the shipment and the service, so use quoted times for your own lane.',
   },
   {
     q: 'How does the Suez Canal disruption affect lead times?',
-    a: 'The Suez Canal disruption, driven by Houthi attacks in the Red Sea since late 2023, has forced many carriers to reroute vessels via the Cape of Good Hope. This adds approximately 10–14 days to Asia-Europe transit times and significantly increases fuel and operating costs, typically adding $1,200–$2,400 per TEU in additional freight surcharges.',
+    a: 'Ships that avoid the Suez Canal and go round the Cape of Good Hope sail further, which adds days and cost; how much depends on the ports, the carrier and the service. In this calculator the Suez disruption setting adds 10 days and $1,200 per TEU, and the Red Sea rerouting setting adds 12 days and $2,400 per TEU. These are example settings, not market data.',
   },
   {
     q: 'What is the difference between sea freight and air freight lead time?',
-    a: 'Sea freight from Shanghai to Hamburg takes approximately 28–35 days, while air freight covers the same route in 3–5 days. Air freight is roughly 7–8x faster but costs 6–8x more per TEU equivalent. Rail freight sits in between, taking 14–20 days from China to Europe via the China–Europe rail corridor at 2–2.5x sea freight cost.',
+    a: 'Air freight is usually much faster than sea freight and usually costs more, and rail sits between them on some routes. This calculator applies example multipliers to your base figures: air takes 0.12 times the days at 7.5 times the cost, and rail 0.55 times the days at 2.1 times the cost.',
   },
   {
     q: 'How do port strikes affect supply chains?',
-    a: 'Port strikes can add 14–20 days to lead times as vessels queue, divert to alternative ports, or wait for strike resolution. They also trigger emergency rerouting costs and demurrage charges. Major port strikes at Hamburg, Antwerp, or US East Coast have historically caused widespread supply chain disruption lasting weeks to months.',
+    a: 'A port strike can delay vessels, force diversions and add charges such as demurrage; the effect depends on how long it lasts and what alternatives exist. In this calculator the port strike setting adds 16 days and $1,400 per TEU as an example.',
   },
 ];
 
@@ -303,7 +303,7 @@ export default function LeadTimeCalculator() {
         </section>
 
         <footer className="page-footer" style={{ marginTop: '3rem' }}>
-          <p>Lead time estimates are based on industry-average transit times. Actual times may vary by carrier, season, and port conditions. Data updated March 2026.</p>
+          <p>All days and costs are example settings built into this tool (last updated March 2026), not live quotes or measured averages. Check times and prices with your carrier.</p>
           <Link href="/" className="footer-link">← All Trade Lane Tools</Link>
         </footer>
       </div>

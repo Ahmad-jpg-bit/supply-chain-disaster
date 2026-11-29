@@ -219,6 +219,10 @@ export default function BullwhipEffectCalculator() {
             </div>
           </div>
 
+          {calc.chainRatio === null && (
+            <p className="bw-undefined-note" style={{ marginBottom: '1rem' }}>Demand did not vary, so this ratio cannot be calculated.</p>
+          )}
+
           {/* ── Results Table ── */}
           <table className="bw-ratio-table">
             <thead>

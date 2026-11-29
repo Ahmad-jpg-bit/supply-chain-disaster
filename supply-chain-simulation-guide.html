@@ -48,15 +48,44 @@
     "headline": "The Practitioner's Guide to Supply Chain Simulation",
     "description": "What is supply chain simulation? The 5 stages, Digital Twin concepts, Bullwhip Effect vs. JIT scenario testing.",
     "datePublished": "2026-03-09",
-    "dateModified": "2026-03-30",
-    "author": { "@type": "Person", "name": "Ahmad Faruqi", "url": "https://www.linkedin.com/in/ahmad-f-549063193" },
-    "publisher": { "@type": "Organization", "name": "Supply Chain Disaster", "url": "https://www.supplychaindisaster.com/" },
+    "dateModified": "2026-11-29",
+    "author": {
+      "@type": "Person",
+      "name": "Ahmad Faruqi",
+      "url": "https://www.linkedin.com/in/ahmad-f-549063193"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Supply Chain Disaster",
+      "url": "https://www.supplychaindisaster.com/"
+    },
     "url": "https://www.supplychaindisaster.com/supply-chain-simulation-guide",
     "mainEntityOfPage": "https://www.supplychaindisaster.com/supply-chain-simulation-guide",
-    "keywords": ["supply chain simulation", "digital twin supply chain", "bullwhip effect", "JIT supply chain", "supply chain crisis management", "5 stages of simulation"],
+    "keywords": [
+      "supply chain simulation",
+      "digital twin supply chain",
+      "bullwhip effect",
+      "JIT supply chain",
+      "supply chain crisis management",
+      "5 stages of simulation"
+    ],
     "mainEntity": [
-      { "@type": "Question", "name": "What is supply chain simulation?", "acceptedAnswer": { "@type": "Answer", "text": "Supply chain simulation is a computational model that replicates the behaviour of a real supply chain — its inventory flows, supplier relationships, lead times, and demand signals — in a controlled environment to rehearse disruption scenarios before they occur." } },
-      { "@type": "Question", "name": "What are the 5 stages of simulation?", "acceptedAnswer": { "@type": "Answer", "text": "The 5 stages are: 1) Define the crisis scenario, 2) Map the system boundaries, 3) Build the model and input parameters, 4) Run scenarios and stress-test assumptions, 5) Validate against historical data and iterate." } }
+      {
+        "@type": "Question",
+        "name": "What is supply chain simulation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Supply chain simulation is a computational model that replicates the behaviour of a real supply chain — its inventory flows, supplier relationships, lead times, and demand signals — in a controlled environment. The goal is not to predict the future. The goal is to rehearse it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the 5 stages of simulation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simulation does not begin with software. It begins with a clear-eyed definition of the crisis you are trying to model. The five stages are:"
+        }
+      }
     ]
   }
   </script>
@@ -229,11 +258,11 @@
 
         <p>Modern supply chain simulation draws heavily from the <strong>Digital Twin</strong> concept — a live digital replica of your physical supply network. A Digital Twin ingests real-time data (warehouse throughput, in-transit inventory, port congestion indices) and models the consequences of procurement, logistics, and sourcing decisions before they are executed.</p>
 
-        <p>Companies running Digital Twins at scale — Unilever, BMW, Maersk — report 15–30% reductions in unplanned stockouts compared to organizations relying purely on ERP dashboards. The practical difference: a traditional model reflects what <em>was</em>. A Digital Twin models what <em>will be</em> — and what <em>could be</em> if you intervene now.</p>
+        <p>The practical difference: a static model reflects what <em>was</em>, while a digital twin is kept up to date from live data and used to explore what <em>could</em> happen if you intervene.</p>
 
         <div class="op-insight">
           <span class="op-insight-label">🔧 Operational Insight</span>
-          <p>In <em>Supply Chain Disaster</em>, Chapter 1 drops you into a demand forecasting crisis. Your inventory sits at 47 units. Demand is forecasted at 1,200. A port blockage has extended your lead time by 14 days. Every variable is live. Every decision cascades. This is Digital Twin logic applied to a training context — the consequences of holding inventory versus expediting a costly air shipment are calculated in real time, not estimated in a spreadsheet cell. <a href="/play">Run your first simulation free → Chapter 1: Demand Forecasting</a></p>
+          <p>Chapter 1 of <em>Supply Chain Disaster</em> is a demand-forecasting scenario with simulated numbers: you order each quarter and see the results. It is a game, not a digital twin of a real network. <a href="/play">Play Chapter 1 free →</a></p>
         </div>
 
         <h2 id="5-stages">What Are the 5 Stages of Simulation?</h2>
@@ -262,7 +291,7 @@
 
         <h2 id="bullwhip-vs-jit">Scenario Testing: Bullwhip Effect vs. JIT</h2>
 
-        <p>Two of the most consequential failure modes in supply chain management are the <strong>Bullwhip Effect</strong> and <strong>Just-In-Time (JIT) breakdown</strong>. Simulation is the only environment where you can stress-test both simultaneously without destroying your actual operations.</p>
+        <p>Two important failure modes in supply chain management are the <strong>Bullwhip Effect</strong> and <strong>Just-In-Time (JIT) breakdown</strong>. A simulation lets you try both without risking real operations.</p>
 
         <h3>The Bullwhip Effect</h3>
         <p>The Bullwhip Effect occurs when small fluctuations in consumer demand are progressively amplified as orders move upstream through retailers, distributors, and manufacturers. A 10% spike in consumer demand becomes a 40% spike in manufacturer orders because every node in the chain buffers uncertainty with excess inventory. The result: overstock at the top of the chain, stockout at the bottom, and a cash flow crisis across the network.</p>
