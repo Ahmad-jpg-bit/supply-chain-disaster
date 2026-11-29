@@ -200,3 +200,9 @@ test('paid outputs use the industry the game passes (an object), and only claim 
     assert.match(read('src/ui/debrief-screen.js'), /Concept score: this chapter is not scored/);
     assert.match(read('src/ui/debrief-screen.js'), /data\.pageNumber > 1/);
 });
+
+test('crisis messages attribute no invented event or figure to a real organisation', () => {
+    const tickers = [...read('src/logic/crisis-engine.js').matchAll(/ticker: '([^']*)'/g)].map(m => m[1]).join(' ');
+    assert.ok(tickers.length > 400);
+    assert.doesNotMatch(tickers, /IHS|Markit|PMI|FDA|Gartner|Drewry|Maersk|World Bank|DHL/);
+});
