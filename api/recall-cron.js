@@ -30,21 +30,21 @@ const QUESTIONS = {
     r3: [
         {
             q: 'Retail demand nudged up 5%, but your factory orders swung 40%. What just happened — and what fixes it?',
-            a: 'The bullwhip effect: each tier reacts to orders, not real demand, and pads its own buffer. The cure is sharing the true demand signal downstream-to-upstream.',
+            a: 'The bullwhip effect. Causes include forecasting from orders instead of end demand, order batching, shortage gaming and price swings. Find which is at work: sharing end-customer demand helps with the first, but not with all of them.',
         },
         {
             q: 'Your forecast ran a 20% MAPE last quarter. In plain terms, what did that cost you?',
-            a: 'On average every fifth unit was planned wrong — either cash frozen in excess stock or a missed sale. Lower MAPE, tighter inventory.',
+            a: 'It tells you the typical size of the miss: forecasts were about 20% away from actual demand, as a percentage of actual demand. What that cost depends on your stock and deliveries.',
         },
     ],
     r10: [
         {
             q: 'A supplier quotes 20% below the incumbent. Under Total Cost of Ownership, when is the cheaper quote the worse deal?',
-            a: 'When defects, expedited freight, inspection, and longer lead times cost more than the 20% saved. A cheap unit price can carry 35–50% higher total cost.',
+            a: 'When defects, expedited freight, inspection and longer lead times cost more than the 20% saved. Whether they do depends on the case, so add them up.',
         },
         {
             q: 'Daily demand averages 100 units, lead time is 10 days, and you hold 50 units of safety stock. Where is your reorder point?',
-            a: 'ROP = (demand × lead time) + safety stock = (100 × 10) + 50 = 1,050 units. Order there and the replenishment lands as the buffer is reached.',
+            a: 'ROP = (demand × lead time) + safety stock = (100 × 10) + 50 = 1,050 units, measured on inventory position (on hand + on order − backorders).',
         },
     ],
 };

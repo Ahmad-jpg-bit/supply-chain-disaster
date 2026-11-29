@@ -1,4 +1,4 @@
-import { bullwhipRatio } from './bullwhip.js';
+import { ratioStatus } from './bullwhip.js';
 export class Analytics {
     constructor(engine) {
         this.engine = engine;
@@ -49,12 +49,13 @@ export class Analytics {
      * Returns null if fewer than 3 turns of history.
      */
     getBullwhipRatio() {
-        const history = this.engine.state.history;
-        if (history.length < 3) return null;
+        return this.getBullwhipStatus().ratio;
+    }
 
-        // Var(orders) ÷ Var(demand) over every quarter played so far. null (undefined) when demand never varied —
-        // not a made-up 1.0; 0 is a valid value (orders never changed). See logic/bullwhip.js.
-        return bullwhipRatio(history.map(h => h.demand), history.map(h => h.orderQuantity));
+    /** Var(orders) ÷ Var(demand) over every quarter played, with the reason when undefined (logic/bullwhip.js). */
+    getBullwhipStatus() {
+        const history = this.engine.state.history;
+        return ratioStatus(history.map(h => h.demand), history.map(h => h.orderQuantity), 3);
     }
 
     getCostBreakdownData() {

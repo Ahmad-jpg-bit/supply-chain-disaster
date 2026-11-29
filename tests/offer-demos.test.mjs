@@ -66,7 +66,7 @@ test('sample report excerpt shows a decision, its recorded result and a learning
     assert.equal(ex.chapter.chapter, 2);
     assert.ok(ex.quarters.length >= 4 && ex.quarters.every(q => Number.isFinite(q.playerOrder) && Number.isFinite(q.demandActual)));
     assert.ok(ex.chapter.bullwhipRatio > 1.5);
-    assert.match(ex.insight.headline, /Bullwhip amplification detected/);
+    assert.match(ex.insight.headline, /Average bullwhip ratio/);
     // the takeaway is exactly what the PDF's insight function produces for this report
     const { report, overall } = JSON.parse(readFileSync(new URL('../src/data/sample-report.json', import.meta.url), 'utf8'));
     assert.deepEqual(buildInsights(report, overall)[0], ex.insight);

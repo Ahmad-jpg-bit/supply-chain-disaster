@@ -15,7 +15,7 @@
  *   · Older saved service figures are recalculated when a save is restored (upgradeServiceLevels).
  */
 
-import { meanRatio } from './bullwhip.js';
+import { meanRatio, undefinedText, GAME_TARGET } from './bullwhip.js';
 import { weightedMean } from './service-level.js';
 
 export function fmtPct(n) {
@@ -45,6 +45,21 @@ export function deviationText(q) {
 /** Mean bullwhip ratio over the chapters where it is defined; zeros count. null when no chapter has one. */
 export function bullwhipSummary(chapters = []) {
     return meanRatio(chapters.map(c => c.bullwhipRatio));
+}
+
+/** One sentence per chapter whose ratio is undefined, saying why. '' when every chapter has one. */
+export function ratioNotes(chapters = []) {
+    return chapters.filter(c => !Number.isFinite(c.bullwhipRatio))
+        .map(c => `Chapter ${c.chapter}: ${undefinedText(c.bullwhipUndefined)}`).join(' ');
+}
+
+/** "Orders varied more than demand in 1 of 2 measured chapters…" — an average alone does not show this. */
+function chapterRatioCounts(chapters) {
+    const valid = chapters.filter(c => Number.isFinite(c.bullwhipRatio));
+    const above = valid.filter(c => c.bullwhipRatio > 1).length;
+    const flat = valid.filter(c => c.bullwhipRatio === 0).length;
+    return `Orders varied more than demand (ratio above 1) in ${above} of ${valid.length} measured chapter${valid.length === 1 ? '' : 's'}` +
+        (flat ? `; in ${flat} your orders did not change, which counts as 0.00` : '') + '.';
 }
 
 /** Service level averaged across quarters, weighted by each quarter's demand volume. null when there is no data. */
@@ -86,28 +101,20 @@ export function buildInsights(report, overall) {
                           'those orders were enough. Your stock and service level show that.',
                 accent: 'amber',
             });
-        } else if (mean > 1.5) {
+        } else {
+            const over = mean > GAME_TARGET;
             insights.push({
-                icon: '↑↑',
-                headline: `Bullwhip amplification detected (avg ratio ${mean.toFixed(2)})`,
-                detail:   `Across ${chapterWord}${bw.anyZero ? ' (including chapters where your orders did not change, which count as 0.00)' : ''}, ` +
-                          'your order sizes varied more than customer demand did. That is the bullwhip effect: small ' +
-                          'demand signals turned into larger ordering swings, which tends to raise holding costs and ' +
-                          'stockout risk.',
-                accent: 'red',
-            });
-        } else if (mean <= 1.15) {
-            insights.push({
-                icon: '✓',
-                headline: `Orders varied no more than demand did (avg ratio ${mean.toFixed(2)})`,
-                detail:   'Your order sizes did not swing more than customer demand did, so your ordering did not amplify it. ' +
-                          (bw.anyZero
-                              ? 'In some chapters your orders did not change at all, which also gives a ratio of 0.00; check those chapters\' stock and service. '
-                              : '') +
-                          'The ratio is about variation only: read it together with the service level and stockouts.',
-                accent: 'green',
+                icon: over ? '↑↑' : '≈',
+                headline: `Average bullwhip ratio ${mean.toFixed(2)}: ${over ? 'above' : 'within'} the game target of ${GAME_TARGET}`,
+                detail:   `${chapterRatioCounts(chapters)} An average does not show that every chapter amplified demand. ` +
+                          `${GAME_TARGET} is a target set by this game, not an industry standard. The ratio is about variation only: ` +
+                          'read it together with the service level and stockouts.' +
+                          (ratioNotes(chapters) ? ` Left out of the average — ${ratioNotes(chapters)}` : ''),
+                accent: over ? 'red' : 'amber',
             });
         }
+    } else if (ratioNotes(chapters)) {
+        insights.push({ icon: '–', headline: 'No bullwhip ratio for this run', detail: ratioNotes(chapters), accent: 'amber' });
     }
 
     // 2. Stock-short quarters (a quarter where customers wanted more than the stock on hand)
@@ -121,7 +128,7 @@ export function buildInsights(report, overall) {
                 headline: `New demand exceeded your stock in ${totalStockouts} of ${totalChapterTurns} quarters`,
                 detail:   'Customers repeatedly wanted more than you had. Those units were not lost: they waited as backlog and ' +
                           'were added to later quarters\' demand, which delays revenue and lowers customer satisfaction while they ' +
-                          'wait. Ordering earlier or holding a larger safety-stock buffer in volatile chapters would shorten that wait.',
+                          'wait. Check which shipments could arrive before those customers needed stock.',
                 accent: 'red',
             });
         } else if (stockoutRate === 0) {
@@ -137,16 +144,16 @@ export function buildInsights(report, overall) {
     }
 
     // 3. Orders far above the benchmark
-    const overOrderTurns = quarters.filter(q => {
-        const dev = parseFloat(deviationText(q));
-        return !isNaN(dev) && dev > 25;
-    }).length;
-    if (quarters.length > 0 && overOrderTurns / quarters.length > 1 / 3) {
+    const compared = quarters.filter(q => Number.isFinite(parseFloat(deviationText(q))));
+    const overOrderTurns = compared.filter(q => parseFloat(deviationText(q)) > 25).length;
+    if (compared.length > 0 && overOrderTurns / compared.length > 0.3) {
+        const left = quarters.length - compared.length;
         insights.push({
             icon: '📦',
-            headline: `Orders more than 25% above the benchmark in ${overOrderTurns} of ${quarters.length} quarters`,
-            detail:   'In more than a third of quarters you ordered well above the game\'s order-up-to benchmark, which tends to ' +
-                      'build excess stock and holding cost. ' + BENCHMARK_NOTE,
+            headline: `Orders more than 25% above the benchmark in ${overOrderTurns} of ${compared.length} quarters with a benchmark above 0`,
+            detail:   'Ordering well above the benchmark can build stock and holding cost. ' +
+                      (left ? `In ${left} other quarter${left === 1 ? '' : 's'} the benchmark was 0, so no percentage exists. ` : '') +
+                      BENCHMARK_NOTE,
             accent: 'amber',
         });
     }
@@ -168,7 +175,8 @@ export function buildInsights(report, overall) {
                 headline: `Low on-time service — ${fmtPct(meanSvc)} (waiting orders first)`,
                 detail:   'Counting waiting orders first, less than 80% of new demand shipped in its own quarter. The rest was ' +
                           'delayed, not lost: it was carried into later quarters\' demand, which delays revenue and lowers ' +
-                          'satisfaction. Any backlog still open when a chapter ended was not served within it.' + serviceCoverageText(quarters),
+                          'satisfaction. Any backlog still open when a chapter ended was not served within it. Check which shipments could ' +
+                          'arrive before those customers needed stock.' + serviceCoverageText(quarters),
                 accent: 'red',
             });
         }
@@ -200,25 +208,21 @@ export function buildNarrative(report, overall, grade, industryName) {
                      : 'Several chapters show concepts worth revisiting, and a replay is a good way to test other choices.'),
     });
 
-    // Bullwhip — same averaging rule as the summary: zeros count, undefined chapters don't
+    // Bullwhip — same averaging rule as the summary: zeros count, undefined chapters don't (and are explained)
     const bw = bullwhipSummary(chs);
-    if (bw && (bw.n >= 2 || bw.allZero)) {
-        const m = bw.mean;
+    if (bw || ratioNotes(chs)) {
         paras.push({
             heading: 'Order Variation vs. Demand Variation (Bullwhip Effect)',
-            body:    bw.allZero
-                ? `Your order size did not change from quarter to quarter in the ${bw.n} chapter${bw.n === 1 ? '' : 's'} measured ` +
-                  `(bullwhip ratio 0.00), while customer demand did. Orders that never change cannot amplify demand, but they also ` +
-                  `do not respond to it. The ratio measures variation only, so judge those orders by your stock and service level.`
-                : m > 1.5
-                    ? `Your average bullwhip ratio of ${m.toFixed(2)} means the variance of your orders was ${m.toFixed(1)} times the ` +
-                      `variance of customer demand${bw.anyZero ? ' (averaging in chapters where orders did not change, which count as 0.00)' : ''}. ` +
-                      `That amplification is the bullwhip effect. Well-known remedies include sharing demand information, ` +
-                      `smoothing order sizes, and avoiding panic-ordering in crisis quarters.`
-                    : `Your average bullwhip ratio of ${m.toFixed(2)} means your order sizes varied ` +
-                      `${m < 0.8 ? 'less than' : 'about as much as'} customer demand did, so your orders did not amplify demand. ` +
-                      (bw.anyZero ? 'In some chapters your orders did not change at all, which also gives 0.00. ' : '') +
-                      `The ratio does not say whether your orders were large enough; read it with the service level.`,
+            body:    (!bw ? ''
+                : bw.allZero
+                    ? `Your order size did not change from quarter to quarter in the ${bw.n} chapter${bw.n === 1 ? '' : 's'} measured ` +
+                      `(bullwhip ratio 0.00). Orders that never change cannot amplify demand, but they also do not respond to it. ` +
+                      'The ratio measures variation only, so judge those orders by your stock and service level.'
+                    : `Each chapter's ratio is the variance of your orders divided by the variance of customer demand. The average of ` +
+                      `those ratios was ${bw.mean.toFixed(2)} (game target: ${GAME_TARGET}). ${chapterRatioCounts(chs)} ` +
+                      'Causes include forecasting from orders, order batching, shortage gaming and price swings; each needs its own ' +
+                      'remedy. The ratio does not say whether your orders were large enough.') +
+                (ratioNotes(chs) ? `${bw ? ' Left out — ' : ''}${ratioNotes(chs)}` : ''),
         });
     }
 
@@ -233,13 +237,13 @@ export function buildNarrative(report, overall, grade, industryName) {
                      `quarter${totalSO !== 1 ? 's' : ''} and holding cost was high (above 15% of revenue) in ${totalOS} ` +
                      `quarter${totalOS !== 1 ? 's' : ''}. ` +
                      (totalSO > totalOS
-                         ? `Running short more often than carrying heavy stock can mean your safety-stock targets were low for the ` +
-                           `demand variation you faced. Units you could not supply were not lost: they waited as backlog and were ` +
-                           `added to later quarters' demand, which delayed revenue and lowered satisfaction in the meantime.`
+                         ? `Shortages came up more often than high holding cost. Units you could not supply were not lost: they waited as ` +
+                           `backlog and were added to later quarters' demand, which delayed revenue and lowered satisfaction in the ` +
+                           `meantime. Check which shipments could arrive before those customers needed stock.`
                          : totalOS > totalSO
-                             ? `You leaned toward extra stock, which kept shortages rare but raised holding costs. Smaller orders ` +
-                               `matched to expected demand could recover margin, at some risk of more shortages.`
-                             : `Shortage and heavy-stock quarters were equally frequent, a sign of a balanced policy.`),
+                             ? `High holding cost came up more often than shortages. Compare each order with expected demand and with ` +
+                               `what was already on the way.`
+                             : `Shortage quarters and high-holding-cost quarters were equally frequent.`),
         });
     }
 
@@ -275,8 +279,8 @@ export function buildNarrative(report, overall, grade, industryName) {
                          ? `On-time service (waiting orders first) in crisis-affected quarters was ${fmtPct(crisisSvc)}, compared with ` +
                            `${fmtPct(overallSvc)} across all quarters (both weighted by demand).${serviceCoverageText(qs)} ` +
                            (crisisSvc >= overallSvc - 0.05
-                               ? `Service held up in the crisis quarters, so the stock you carried absorbed the disruptions.`
-                               : `Crisis quarters were measurably worse than the rest, which suggests the buffers in place were thin for those disruptions.`)
+                               ? `The two figures are close. That alone does not show why.`
+                               : `Service was lower in the crisis quarters. Check which shipments could arrive before those customers needed stock.`)
                          : `Holding a safety-stock buffer is a common way to absorb disruption events of this type.`),
         });
     }

@@ -15,7 +15,7 @@ export const ACHIEVEMENT_DEFS = {
         icon: '🎢',
         name: 'Bullwhip Tamer',
         concept: 'Bullwhip Effect',
-        desc: 'Finished a chapter whose order sizes varied (you responded to demand) but by less than 1.5× as much as demand did (bullwhip ratio under 1.5) — you followed demand without amplifying it.',
+        desc: 'Finished a chapter with a bullwhip ratio above 0 and under 1.5 (a game target): your order sizes varied, by less than 1.5 times as much as demand did.',
     },
     tco_hawk: {
         icon: '🦅',
@@ -27,7 +27,7 @@ export const ACHIEVEMENT_DEFS = {
         icon: '🔮',
         name: 'Forecast Oracle',
         concept: 'MAPE',
-        desc: 'Session MAPE under 10% across 8+ forecast calls — planner-grade accuracy.',
+        desc: 'Session MAPE under 10% across 8 or more forecast calls (a game target).',
     },
     loyalty_dividend: {
         icon: '🤝',
@@ -45,7 +45,7 @@ export const ACHIEVEMENT_DEFS = {
         icon: '🛡️',
         name: 'Perfect Service',
         concept: 'Service Level',
-        desc: 'A full chapter without missing a single sale — 100% fill rate.',
+        desc: 'A full chapter in which new demand never exceeded the stock on hand.',
     },
 };
 

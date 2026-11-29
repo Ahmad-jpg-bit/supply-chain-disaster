@@ -4,25 +4,20 @@
  * of the decision path: gameplay-critical crisis info is shown in the workspace.
  */
 
+// Background colour only. Every headline is fictional: no real organisation, statistic or market figure.
 const BASE_HEADLINES = [
-  { text: 'RED SEA ALERT: Maersk & CMA CGM reroute via Cape of Good Hope — Asia-Europe transit +14 days', type: 'alert' },
-  { text: 'FREIGHT RATES: Drewry World Container Index at $3,240/FEU — up 8.3% WoW on Trans-Pacific lane', type: 'data' },
-  { text: 'TRADE WATCH: US-China tariff review stalls in Geneva — 25% duties on $370B goods remain in force', type: 'watch' },
-  { text: 'PORT UPDATE: LA/Long Beach congestion index elevated — average container dwell time 4.2 days', type: 'update' },
-  { text: 'SEMICONDUCTORS: Global lead times extend to 24 weeks per IPC supply chain survey Q1 2026', type: 'inventory' },
-  { text: 'SURCHARGE: CMA CGM emergency fuel surcharge $180/TEU effective next quarter on all Asia lanes', type: 'logistics' },
-  { text: 'NEARSHORING: Mexico surpasses China as #1 US import origin for third consecutive quarter — IHS Markit', type: 'data' },
-  { text: 'RISK REPORT: World Bank flags geopolitical fragmentation as #1 supply chain threat in 2026 Global Trade Review', type: 'alert' },
-  { text: 'REGULATORY: EU Carbon Border Adjustment Mechanism Phase 2 enforcement begins Q3 2026 — importers on notice', type: 'watch' },
-  { text: 'AIR CARGO: Demand up 11% YoY as e-commerce surge strains belly capacity — yields at 14-month high', type: 'logistics' },
-  { text: 'SUPPLIER: Foxconn India expansion adds 50K units/day — Apple dual-source strategy reduces single-point risk', type: 'update' },
-  { text: 'WEATHER: Typhoon Kenji tracking toward Philippine Sea — contingency rerouting activated on affected lanes', type: 'alert' },
-  { text: 'DEMAND SIGNAL: IHS Markit Global PMI 51.3 — purchasing managers report caution on forward inventory builds', type: 'data' },
-  { text: 'QUALITY ALERT: FDA import alert issued on 14 API manufacturers citing cGMP violations — pharma buyers scramble', type: 'alert' },
-  { text: 'COLD CHAIN: WHO reports 12% vaccine wastage attributable to last-mile temperature excursions in EM markets', type: 'watch' },
-  { text: 'PROCUREMENT: Raw material spot prices stabilise after Q1 volatility — copper -3.2%, lithium -6.8% WoW', type: 'data' },
-  { text: 'LOGISTICS: DHL Global Connectedness Index shows trade growth outpacing GDP for first time since 2019', type: 'update' },
-  { text: 'INVENTORY: JIT adoption declining — 67% of manufacturers increasing safety stock buffers, Gartner survey finds', type: 'inventory' },
+  { text: 'SHIPPING: A carrier in the game world reroutes around a closed strait; voyages take longer', type: 'alert' },
+  { text: 'FREIGHT: Spot rates on a busy lane move up as capacity tightens', type: 'data' },
+  { text: 'TRADE: Tariff talks between two trading blocs stall', type: 'watch' },
+  { text: 'PORTS: Containers are waiting longer at a congested hub port', type: 'update' },
+  { text: 'COMPONENTS: A chip maker quotes longer lead times to new orders', type: 'inventory' },
+  { text: 'SURCHARGE: A carrier announces a fuel surcharge for next quarter', type: 'logistics' },
+  { text: 'SOURCING: More buyers say they are pricing nearer suppliers', type: 'data' },
+  { text: 'REGULATION: Importers prepare for new paperwork at the border', type: 'watch' },
+  { text: 'WEATHER: A storm is forecast near a major shipping lane', type: 'alert' },
+  { text: 'DEMAND: Purchasing managers report caution about building stock', type: 'data' },
+  { text: 'QUALITY: A regulator holds shipments from a supplier pending inspection', type: 'alert' },
+  { text: 'MATERIALS: Raw material prices steady after a volatile spell', type: 'data' },
 ];
 
 const DECISION_PREFIX = {

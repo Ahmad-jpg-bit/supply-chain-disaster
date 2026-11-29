@@ -58,7 +58,7 @@ export function getConceptInsight(result, history = []) {
     if (r.defectsPassed > 30) {
         return {
             term: 'Cost of Quality (COQ)',
-            text: `${r.defectsPassed.toLocaleString()} defects reached customers — that's external failure cost, typically the most expensive COQ category. The ${fmt(r.inspectionCost)} you ${r.inspectionCost > 0 ? 'spent' : 'saved'} on inspection is cheap by comparison.`,
+            text: `${r.defectsPassed.toLocaleString()} defects reached customers — in Cost of Quality terms that is external failure. The ${fmt(r.inspectionCost)} you ${r.inspectionCost > 0 ? 'spent on inspection did not catch them all' : 'saved by skipping inspection has to be weighed against it'}.`,
         };
     }
 

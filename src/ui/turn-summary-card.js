@@ -45,7 +45,7 @@ function buildKeyDriver(r) {
         return {
             icon: getIcon('warning', 16),
             label: 'Stock-out',
-            message: `${r.missedSales.toLocaleString()} units went unfilled this quarter — ≈${fmt(delayedRev)} of sales delayed, not lost: they carry into next quarter. More stock arriving before demand (a bigger or earlier order, or a higher extra-stock target) reduces this, at the cost of holding more.`,
+            message: `${r.missedSales.toLocaleString()} units went unfilled this quarter — ≈${fmt(delayedRev)} of sales delayed, not lost: they carry into next quarter. Check which shipments could arrive before those customers needed stock.`,
             type: 'warn',
         };
     }
@@ -227,7 +227,7 @@ export class TurnSummaryCard {
             const near = fc.apePct <= 25;
             const icon = hit ? getIcon('target', 15) : near ? '≈' : '✗';
             const verdict = hit ? 'sharp call' : near ? 'close' : 'wide miss';
-            const grade = fc.mapePct <= 10 ? 'planner-grade' : fc.mapePct <= 20 ? 'solid' : 'noisy';
+            const grade = fc.mapePct <= 10 ? 'within the 10% game target' : fc.mapePct <= 20 ? 'within 20%' : 'above 20%';
             predictionHtml = `
                 <div class="tsc-prediction ${hit ? 'tsc-prediction--hit' : 'tsc-prediction--miss'}" data-delay="0">
                     <span class="tsc-prediction-icon">${icon}</span>

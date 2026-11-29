@@ -87,7 +87,7 @@ export function buildConsequenceData(result) {
             type: 'neutral',
             icon: getIcon('box', 18),
             headline: `Overstock penalty: ${fmt(result.holdingCost)} in holding costs`,
-            detail: 'Excess inventory is eroding margins — reduce order quantity or increase safety stock precision.',
+            detail: 'Stock on hand is costing money to hold. Compare it with expected demand and with what is on the way.',
         };
     }
 

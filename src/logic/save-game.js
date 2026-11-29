@@ -13,7 +13,7 @@
 
 import { GAME_PHASES } from './engine.js';
 import { DebriefCollector } from '../game/debrief-collector.js';
-import { upgradeServiceLevels } from './service-level.js';
+import { upgradeServiceLevels, upgradeRatios } from './service-level.js';
 
 /** The previous single-save key — read once by run-store migration. */
 export const LOCAL_SAVE_KEY = 'scd_local_save_v1';
@@ -99,7 +99,7 @@ export function restoreSnapshot(engine, gs) {
         Object.assign(engine.mastery.decisions, snap.mastery.decisions || {});
     }
     // Service figures recorded under an earlier definition are recalculated from the saved turns (or shown as —)
-    if (snap.debrief) DebriefCollector.restore(upgradeServiceLevels(snap.debrief, gs.history));
+    if (snap.debrief) DebriefCollector.restore(upgradeRatios(upgradeServiceLevels(snap.debrief, gs.history), gs.history));
     // A save taken on the chapter-summary screen resumes at the next chapter's intro
     if (engine.state.phase === GAME_PHASES.CHAPTER_SUMMARY) engine.advanceFromChapterSummary();
     return snap.ui || {};

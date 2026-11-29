@@ -59,7 +59,7 @@ export class PredictionPrompt {
                 </div>
 
                 <button class="btn-primary pp-confirm-btn">Lock Forecast &rarr;</button>
-                <p class="pp-note">This guess doesn't change sales or costs. Your accuracy is tracked as MAPE — the same metric real planners are graded on.</p>
+                <p class="pp-note">This guess doesn't change sales or costs. Your accuracy is tracked as MAPE: the average gap between your calls and actual demand, as a percentage of actual demand.</p>
             </div>
         `;
 

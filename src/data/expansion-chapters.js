@@ -7,7 +7,7 @@ export const EXPANSION_CHAPTERS = [
         number: 9,
         title: 'Global Crisis Management',
         icon: 'warning',
-        description: 'Port strikes, fuel surges, geopolitical rerouting — global crises test every assumption about your supply chain. When the world turns upside down, your contingency plans define whether you survive.',
+        description: 'Port strikes, fuel surges, geopolitical rerouting — global crises test every assumption about your supply chain. Your contingency plans shape how well you cope.',
         keyPoints: [
             'A port strike can halt a trade lane at short notice',
             'Fuel surcharges can raise shipping costs quickly',
@@ -32,12 +32,12 @@ export const EXPANSION_CHAPTERS = [
         number: 10,
         title: 'Multi-Regional Logistics Networks',
         icon: 'globe',
-        description: 'The era of single-factory, single-country supply chains is ending. Building multi-regional networks — nearshoring, friend-shoring, distributed hubs — is how leading companies future-proof their operations.',
+        description: 'Some companies are adding regional sources and hubs — nearshoring, friend-shoring, distributed hubs. Whether that pays depends on cost, lead time and risk in each case.',
         keyPoints: [
-            'Nearshoring reduces lead times but increases per-unit costs',
+            'Nearshoring can change lead times and unit costs in either direction',
             'Regional distribution hubs shorten last-mile routes',
             'Customs automation is critical for cross-border speed',
-            'Multi-regional networks require real-time end-to-end visibility'
+            'More locations make end-to-end visibility more important'
         ],
         realWorldExample: {
             electronics: 'A phone maker adds assembly in a second country. It spreads tariff and disruption risk and gives up some economies of scale.',

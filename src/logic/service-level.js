@@ -19,6 +19,8 @@
  * No value (null) means "nothing to measure": a quarter with no new demand, or a saved quarter without enough history.
  */
 
+import { ratioStatus } from './bullwhip.js';
+
 export const SERVICE_BASIS = 'waiting-first';
 export const SERVICE_LABEL = 'On-time service (waiting orders first)';
 export const SERVICE_NOTE = 'On-time service counts each quarter’s shipments against waiting orders first, then new demand. The game records only total units sold, not which orders they filled, so this is the lowest on-time share those totals allow. Unmet demand is delayed, not lost. Multi-quarter figures divide total on-time units by total new demand.';
@@ -68,6 +70,26 @@ export function weightedMean(values, weights) {
 }
 
 export const round3 = (x) => (num(x) ? Math.round(x * 1000) / 1000 : null);
+
+/**
+ * Chapters saved before the ratio recorded why it was undefined are recalculated from the saved turns (older code made
+ * up a number when demand was constant). Without the full history the recorded value is left as it is.
+ */
+export function upgradeRatios(debrief, history = []) {
+    if (!debrief) return debrief;
+    const turns = Array.isArray(history) ? history : [];
+    const chapters = (debrief.chapters || []).map(c => {
+        if (c.bullwhipUndefined !== undefined) return c;
+        const own = turns.filter(h => h.chapter === c.chapter && num(h.demand) && num(h.orderQuantity));
+        if (!own.length || own.length < (c.decisionsTotal || 0)) return c;
+        const { ratio, reason } = ratioStatus(own.map(h => h.demand), own.map(h => h.orderQuantity));
+        const bullwhipRatio = ratio === null ? null : Math.round(ratio * 100) / 100;
+        const next = { ...c, bullwhipRatio, bullwhipUndefined: reason };
+        if (bullwhipRatio !== (c.bullwhipRatio ?? null)) next.legacyBullwhipRatio = c.bullwhipRatio ?? null;
+        return next;
+    });
+    return { ...debrief, chapters };
+}
 
 /**
  * Re-reads a saved debrief under the current definition. Records written before it carry a different measure

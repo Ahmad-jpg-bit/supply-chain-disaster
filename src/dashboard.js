@@ -38,7 +38,7 @@ import { RECALL_QUESTIONS } from './data/recall-questions.js';
 import { getConceptInsight } from './logic/concept-insights.js';
 import { scenarioText, optionOutcome } from './logic/scenario-text.js';
 import { isBeginnerChapter, openingShortage, arrivesInTime, buildChapterRecap, TRANSFER_QUESTION } from './logic/beginner.js';
-import { readRatio } from './logic/bullwhip.js';
+import { readRatio, variance, undefinedText, DEMAND_CONSTANT_TEXT } from './logic/bullwhip.js';
 import { orderOutlook, incomingNow, resultTiming } from './logic/order-timing.js';
 import { REPLAY_PURPOSE, chapterOutcome, compareOutcomes, replayStart } from './logic/replay-conditions.js';
 import { computeProjection } from './ui/planning-workbench.js';
@@ -455,10 +455,10 @@ export class Dashboard {
         }
 
         // Update live bullwhip ratio badge
-        this._updateBullwhipRatio(this.analytics.getBullwhipRatio());
+        this._updateBullwhipRatio(this.analytics.getBullwhipStatus());
     }
 
-    _updateBullwhipRatio(ratio) {
+    _updateBullwhipRatio({ ratio, reason }) {
         const el = document.getElementById('bullwhip-ratio-display');
         if (!el) return;
 
@@ -467,7 +467,7 @@ export class Dashboard {
                 <div class="bwr-inner">
                     <span class="bwr-label">BULLWHIP RATIO</span>
                     <span class="bwr-value bwr--neutral">—</span>
-                    <span class="bwr-desc">Play 3+ turns to unlock this metric</span>
+                    <span class="bwr-desc">${reason === 'too_few' ? 'Play 3+ turns to unlock this metric' : undefinedText(reason)}</span>
                 </div>`;
             return;
         }
@@ -1297,7 +1297,7 @@ export class Dashboard {
                 <div class="fin-section">
                     <div class="fin-section-label">Revenue & profit</div>
                     <div class="fin-row"><span>Revenue</span><span>${fmt(last.revenue)}</span></div>
-                    <div class="fin-row"><span>Missed Sales</span><span style="color:var(--accent-color)">${last.missedSales?.toLocaleString() ?? 0} units</span></div>
+                    <div class="fin-row"><span>Units short</span><span style="color:var(--accent-color)">${last.missedSales?.toLocaleString() ?? 0} units</span></div>
                     <div class="fin-row fin-row--total" style="color:${profitColor}"><span>Net Profit</span><span>${fmt(last.profit)}</span></div>
                 </div>
                 <div class="fin-tip">
@@ -1572,7 +1572,7 @@ export class Dashboard {
         // 6. Short delay then reveal outcome — no full-page spinner replacement
         setTimeout(() => {
             const alignmentConfig = {
-                optimal: { color: 'var(--success-color)', label: 'Optimal Decision', icon: 'checkmark' },
+                optimal: { color: 'var(--success-color)', label: 'Concept-aligned response', icon: 'checkmark' },
                 cautious: { color: 'var(--accent-color)', label: 'Cautious Decision', icon: 'warning' },
                 risky:   { color: 'var(--danger-color)', label: 'Risky Decision',    icon: 'chartDown' },
             };
@@ -1586,7 +1586,8 @@ export class Dashboard {
                             <span>${feedback.label}</span>
                         </div>
                         <h2 class="outcome-text">Response chosen</h2>
-                        <p style="margin-bottom: 2rem; font-size: 1.2rem;">${optionOutcome(scenario, index) || outcome}</p>
+                        <p style="margin-bottom: 1rem; font-size: 1.2rem;">${optionOutcome(scenario, index) || outcome}</p>
+                        <p class="story-fiction" style="margin-bottom: 1.5rem;">Fictional outcome: the story and its figures are invented. The quarter’s results come from the game’s rules.</p>
                         <button id="continue-btn" class="btn-primary">Next: plan this quarter's order →</button>
                     </div>
                 `;
@@ -1864,42 +1865,33 @@ export class Dashboard {
         chart.data.datasets[2].data[lastIdx] = qty;
         chart.update('none'); // no animation — needs to feel instantaneous while typing
 
-        // Recompute bullwhip ratio including this preview order
+        // Preview: order sizes including this proposed one, against demand in the quarters played (this quarter's demand
+        // is not known yet)
         const history = this.engine.state.history;
         const demands  = history.map(h => h.demand);
         const orders   = [...history.map(h => h.orderQuantity), qty];
-        const ratio    = this._computePreviewBullwhipRatio(demands, orders);
 
         const ratioEl = document.getElementById('bullwhip-live-ratio');
         if (!ratioEl) return;
 
-        if (ratio === null || history.length < 2) {
-            ratioEl.textContent = 'Bullwhip ratio: needs 2+ quarters';
+        const demandVariance = variance(demands);
+        if (history.length < 2 || !(demandVariance > 0)) {
+            ratioEl.textContent = history.length < 2 ? 'Bullwhip ratio: needs 2+ quarters' : DEMAND_CONSTANT_TEXT;
             ratioEl.className = 'bullwhip-live-ratio blr--neutral';
             return;
         }
 
+        const ratio = variance(orders) / demandVariance;
         const r = ratio.toFixed(2);
         let cls, label;
-        if (ratio > 2.5)       { cls = 'blr--danger';  label = `${r}× SEVERE`; }
-        else if (ratio > 1.5)  { cls = 'blr--warning'; label = `${r}× HIGH`; }
-        else if (ratio > 1.05) { cls = 'blr--caution'; label = `${r}× AMPLIFYING`; }
-        else if (ratio === 0)  { cls = 'blr--neutral'; label = `${r}× ORDERS UNCHANGED`; }   // constant orders: neither stable nor good
-        else                   { cls = 'blr--good';    label = `${r}× NOT AMPLIFYING`; }
+        if (ratio > 2.5)       { cls = 'blr--danger';  label = `${r}× severe`; }
+        else if (ratio > 1.5)  { cls = 'blr--warning'; label = `${r}× above the 1.5 game target`; }
+        else if (ratio > 1.05) { cls = 'blr--caution'; label = `${r}× amplifying`; }
+        else if (ratio === 0)  { cls = 'blr--neutral'; label = `${r}× orders unchanged`; }   // constant orders: neither stable nor good
+        else                   { cls = 'blr--good';    label = `${r}× not amplifying`; }
 
-        ratioEl.textContent = `Bullwhip ratio ${label.toLowerCase()}`;
+        ratioEl.textContent = `Bullwhip preview (with this order, demand so far): ${label}`;
         ratioEl.className = `bullwhip-live-ratio ${cls}`;
-    }
-
-    _computePreviewBullwhipRatio(demands, orders) {
-        if (demands.length < 2) return null;
-        const variance = (arr) => {
-            const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
-            return arr.reduce((s, x) => s + (x - mean) ** 2, 0) / arr.length;
-        };
-        const vd = variance(demands);
-        if (!(vd > 0)) return null;   // constant demand: ratio undefined (logic/bullwhip.js)
-        return variance(orders) / vd;
     }
 
     renderProcurementPhase() {
@@ -2243,7 +2235,7 @@ export class Dashboard {
         const picked = scenario.options.find(o => o.label === choice.optionLabel);
         const sender = this._scenarioSender(scenario);
         const effects = describeModifiers(s.modifiers);
-        const alignText = { optimal: 'Optimal', cautious: 'Cautious', risky: 'Risky' }[choice.alignment] || '—';
+        const alignText = { optimal: 'Concept-aligned', cautious: 'Cautious', risky: 'Risky' }[choice.alignment] || '—';
 
         const dlg = document.createElement('dialog');
         dlg.className = 'pw-dialog';
@@ -2257,6 +2249,7 @@ export class Dashboard {
                 <button type="button" class="pw-dialog-close" aria-label="Close briefing">✕</button>
             </div>
             <div class="pw-dialog-body">
+                <p class="story-fiction">Fictional scenario: the companies, events and figures are invented game inputs.</p>
                 <h3>Situation</h3>
                 <p>${scenarioText(scenario, s)}</p>
                 <h3>Responses offered</h3>
@@ -2656,7 +2649,7 @@ export class Dashboard {
             return {
                 icon: '⚠',
                 headline: 'Your chapter had recurring stockouts',
-                detail: `${totalMissed.toLocaleString()} units went unfulfilled this chapter — approximately ${fmt(lostRevEst)} in missed revenue. Stockouts happen when your order quantity or safety stock buffer is too low relative to actual demand.`,
+                detail: `${totalMissed.toLocaleString()} units went unfulfilled this chapter — about ${fmt(lostRevEst)} of sales delayed, not lost. Check which shipments could arrive before those customers needed stock.`,
                 type: 'warn',
             };
         }
@@ -2665,7 +2658,7 @@ export class Dashboard {
             return {
                 icon: '📦',
                 headline: 'Overstock drove your costs this chapter',
-                detail: `${fmt(totalHolding)} spent on holding costs — more than any other cost category. Excess inventory ties up cash and earns nothing. Tightening your order quantity to match real demand would have recovered a significant margin.`,
+                detail: `${fmt(totalHolding)} spent on holding costs — more than any other cost category. Excess inventory ties up cash and earns nothing. Compare each order with expected demand and with what was already on the way.`,
                 type: 'warn',
             };
         }
@@ -2674,7 +2667,7 @@ export class Dashboard {
             return {
                 icon: '✈',
                 headline: 'Freight premiums compressed your margin',
-                detail: `${fmt(totalShipping)} in shipping this chapter. Premium freight is useful for emergencies — but as a default setting it turns viable quarters into slim-margin ones. Sea or intermodal shipping cuts this cost by 60–80%.`,
+                detail: `${fmt(totalShipping)} in shipping this chapter. Compare each shipping option’s cost and arrival quarter before choosing it.`,
                 type: 'warn',
             };
         }
@@ -2692,7 +2685,7 @@ export class Dashboard {
             return {
                 icon: '⚠',
                 headline: 'Safety stock breached in multiple turns',
-                detail: `Your inventory dipped below the safety buffer ${safetyBreaches} times this chapter. A single demand spike or supplier delay during those windows would have caused a full stockout. Raising your safety stock target is the insurance premium against that scenario.`,
+                detail: `Your inventory dipped below the safety buffer ${safetyBreaches} times this chapter. A demand spike or a delay in those quarters would have had less stock to draw on.`,
                 type: 'warn',
             };
         }

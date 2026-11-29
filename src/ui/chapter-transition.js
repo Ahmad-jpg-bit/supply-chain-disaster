@@ -55,7 +55,7 @@ export class ChapterTransition {
                         <span class="cks-value ${profitCls}">${fmtMoney(chapterProfit)}</span>
                     </div>
                     <div class="cks-item">
-                        <span class="cks-label">Missed Sales</span>
+                        <span class="cks-label">Units short</span>
                         <span class="cks-value">${totalMissedSales.toLocaleString()} units</span>
                     </div>
                 </div>`;
@@ -114,7 +114,7 @@ export class ChapterTransition {
                 <div class="chapter-stats">
                     <div class="stat-item">
                         <span class="stat-value">${masterySummary.decisions.optimal}</span>
-                        <span class="stat-label">Optimal</span>
+                        <span class="stat-label">Concept-aligned</span>
                     </div>
                     <div class="stat-item">
                         <span class="stat-value">${masterySummary.decisions.cautious}</span>

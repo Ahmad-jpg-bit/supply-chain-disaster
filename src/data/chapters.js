@@ -8,7 +8,7 @@ export const CHAPTERS = [
         keyPoints: [
             'Forecasting uses historical data, trends, and market signals',
             'Over-ordering ties up cash and risks obsolescence',
-            'Under-ordering loses sales and damages customer trust',
+            'Under-ordering delays or loses sales and can damage customer trust',
             'The goal is balancing service level with inventory cost'
         ],
         realWorldExample: {
@@ -48,12 +48,12 @@ export const CHAPTERS = [
         number: 3,
         title: 'JIT & Safety Stock',
         icon: 'clock',
-        description: 'Just-In-Time means ordering only what you need, when you need it — minimizing waste but maximizing risk. Safety stock is the buffer that catches you when things go wrong.',
+        description: 'Just-In-Time means ordering only what you need, when you need it — trimming waste but leaving less margin for surprises. Safety stock is the buffer that catches you when things go wrong.',
         keyPoints: [
-            'JIT reduces holding costs and waste dramatically',
+            'JIT can reduce holding costs and waste',
             'JIT requires reliable suppliers and short lead times',
             'Safety stock protects against demand and supply variability',
-            'The optimal strategy blends both approaches based on risk'
+            'Many supply chains blend both approaches according to each item’s risk'
         ],
         realWorldExample: {
             electronics: 'A phone maker holds very few finished units but commits to key components months ahead. The buffer has moved from the warehouse into supplier capacity and contracts.',
@@ -70,10 +70,10 @@ export const CHAPTERS = [
         icon: 'shield',
         description: 'Supply chains are only as strong as their weakest link. Ports close, suppliers go bankrupt, and natural disasters strike. The question isn\'t if disruption will happen — it\'s when.',
         keyPoints: [
-            'Single-source dependencies create catastrophic risk',
-            'Dual-sourcing costs more but provides resilience',
-            'Geographic diversification protects against regional disruptions',
-            'Contingency plans must be made before crises hit'
+            'A single source concentrates risk',
+            'A second source can reduce the likelihood or impact of a stoppage, at a cost',
+            'Spreading locations can reduce exposure to a regional disruption',
+            'Plan responses before they are needed'
         ],
         realWorldExample: {
             electronics: 'In 2021 a major power outage disrupted production at Samsung’s chip plant in Austin, Texas. Samsung cited it in its first-quarter results as a reason semiconductor earnings fell, and said the line was back to normal in the second quarter.',
@@ -98,7 +98,7 @@ export const CHAPTERS = [
         keyPoints: [
             'Purchase price is only one part of total cost',
             'Hidden costs include quality failures, delays, and compliance',
-            'Sustainable sourcing reduces long-term regulatory risk',
+            'Sourcing choices can change regulatory risk',
             'Strategic decisions require balancing multiple competing objectives'
         ],
         realWorldExample: {
@@ -121,9 +121,9 @@ export const CHAPTERS = [
         description: 'Getting products from A to B sounds simple — until you factor in multi-modal transport, last-mile delivery costs, and route optimization across continents.',
         keyPoints: [
             'Multi-modal transport balances speed, cost, and reliability',
-            'Last-mile delivery is often the most expensive leg of the journey',
+            'Last-mile delivery can be a large share of delivery cost',
             'Better routing can cut distance, cost and delay',
-            'Warehouse placement determines your entire delivery network efficiency'
+            'Warehouse placement affects delivery cost and speed'
         ],
         realWorldExample: {
             electronics: 'An online electronics seller adds lockers and local hubs to deliver faster. Each step closer to the customer adds sites to stock and run.',
@@ -142,21 +142,21 @@ export const CHAPTERS = [
         number: 7,
         title: 'Quality Management',
         icon: 'checkmark',
-        description: 'Quality isn\'t just inspection at the end of the line — it\'s a philosophy that permeates every process. Six Sigma, defect rates, and the staggering cost of poor quality can make or break a brand.',
+        description: 'Quality isn\'t just inspection at the end of the line — it\'s a philosophy that permeates every process. Six Sigma, defect rates and the cost of poor quality all matter to a brand.',
         keyPoints: [
             'Six Sigma aims for 3.4 defects per million opportunities',
             'The cost of poor quality includes returns, warranty, and brand damage',
             'Preventing a defect is usually cheaper than finding it later or letting it reach a customer',
-            'Quality management requires supplier partnerships, not just audits'
+            'Working with suppliers can prevent defects that audits only find'
         ],
         realWorldExample: {
-            electronics: 'Samsung recalled the Galaxy Note7 in 2016 after battery incidents. In January 2017 it said its own investigation and three independent ones had concluded that the batteries were the cause.',
+            electronics: 'Samsung recalled the Galaxy Note7 in 2016 after battery incidents. In January 2017 it said its own investigation and those of three independent organizations had concluded that the batteries were the cause.',
             fmcg: 'In 2008 melamine-contaminated infant formula and milk products in China were linked to about 294,000 cases of illness and six deaths (Health Ministry figures to 1 December 2008).',
             pharma: 'In 1982 seven people in Chicago died after taking Tylenol capsules that had been laced with cyanide. That year the FDA issued tamper-resistant packaging requirements.'
         },
         // Entries with a source are real events; all others are shown as illustrative examples
         realWorldSource: {
-            electronics: { label: 'Samsung Newsroom, 23 January 2017', url: 'https://news.samsung.com/global/samsung-electronics-announces-cause-of-galaxy-note7-incidents-in-press-conference' },
+            electronics: { label: 'Samsung Newsroom, 23 January 2017', url: 'https://news.samsung.com/global/infographic-galaxy-note7-what-we-discovered' },
             fmcg: { label: 'Environmental Health Perspectives, 2009, by World Health Organization authors', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2799451/' },
             pharma: { label: 'US Food and Drug Administration, history of drug regulation', url: 'https://www.fda.gov/about-fda/histories-product-regulation/promoting-safe-effective-drugs-100-years' }
         },
@@ -168,11 +168,11 @@ export const CHAPTERS = [
         number: 8,
         title: 'Sustainability & Circular Economy',
         icon: 'leaf',
-        description: 'The linear "take-make-dispose" model is dying. Forward-thinking supply chains are closing the loop — reducing carbon footprints, enabling reverse logistics, and building ethical sourcing into their DNA.',
+        description: 'A linear "take-make-dispose" model discards value. A circular approach tries to keep products and materials in use through repair, returns and recycling, alongside carbon and sourcing goals.',
         keyPoints: [
             'Some markets require some companies to report their carbon footprint',
-            'Reverse logistics turns end-of-life products into new revenue streams',
-            'Ethical sourcing protects against regulatory and reputational risk',
+            'Returns can be repaired, resold or recycled when the value exceeds the processing cost',
+            'Ethical sourcing can reduce regulatory and reputational risk',
             'Circular design can lower material costs where parts or materials are recovered'
         ],
         realWorldExample: {

@@ -14,6 +14,7 @@ import './offer-demo.css';
 import { sampleExcerpt } from '../logic/sample-excerpt.js';
 import { fmtPct } from '../logic/report-content.js';
 import { SERVICE_LABEL, SERVICE_NOTE } from '../logic/service-level.js';
+import { undefinedText } from '../logic/bullwhip.js';
 import { holdModal } from './modal-focus.js';
 import { track } from '../shared/track.js';
 
@@ -61,6 +62,7 @@ export function openSampleReport(opts = {}) {
                     <div><dt>Bullwhip ratio</dt><dd>${chapter.bullwhipRatio != null ? chapter.bullwhipRatio.toFixed(2) : '—'}</dd></div>
                     <div class="${chapter.cashDelta < 0 ? 'sr-neg' : ''}"><dt>Cash change</dt><dd>${money(chapter.cashDelta)}</dd></div>
                 </dl>
+                ${chapter.bullwhipRatio == null ? `<p class="sr-fine">Bullwhip ratio: ${undefinedText(chapter.bullwhipUndefined)}</p>` : ''}
             </section>
 
             ${insight ? `

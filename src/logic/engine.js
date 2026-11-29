@@ -10,7 +10,7 @@ import { DebriefCollector } from '../game/debrief-collector.js';
 import { createWorldMemory, computeWorldEchoes, updateWorldMemory } from './world-memory.js';
 import { evaluateContract, contractTerms } from './negotiation.js';
 import { mulberry32 } from './seeded-rng.js';
-import { bullwhipRatio } from './bullwhip.js';
+import { bullwhipRatio, ratioStatus } from './bullwhip.js';
 import { SERVICE_BASIS, quarterServiceLevel, chapterServiceLevel, round3 } from './service-level.js';
 
 export const GAME_PHASES = {
@@ -985,6 +985,7 @@ export class GameEngine {
                         cashEnd:           _cashEnd,
                         cashDelta:         _cashEnd - _cashStart,
                         bullwhipRatio:     _bwRatio,
+                        bullwhipUndefined: ratioStatus(_chDemands, _chOrders).reason,
                         crisisEvents:      _chCrises,
                         completedAt:       new Date().toISOString(),
                     });

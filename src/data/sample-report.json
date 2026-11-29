@@ -265,6 +265,7 @@
         "cashEnd": 200899,
         "cashDelta": -209101,
         "bullwhipRatio": 0,
+        "bullwhipUndefined": null,
         "crisisEvents": [
           {
             "id": "logistics_crunch",
@@ -309,6 +310,7 @@
         "cashEnd": -122536.94000000005,
         "cashDelta": -323435.94000000006,
         "bullwhipRatio": 9.68,
+        "bullwhipUndefined": null,
         "crisisEvents": [
           {
             "id": "logistics_crunch",

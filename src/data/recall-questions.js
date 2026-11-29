@@ -20,7 +20,7 @@ export const RECALL_QUESTIONS = {
             'Demand grew 20% faster than we projected each quarter',
         ],
         correctIndex: 0,
-        explanation: 'MAPE is the average absolute percentage gap between forecast and actual demand. A 20% MAPE means the typical miss was about a fifth of actual demand — not that one unit in five was wrong. Stock set to the forecast ends up in excess after a high miss and short after a low one.',
+        explanation: 'MAPE is the average size of a forecast error as a percentage of actual demand. If demand is 100 and you forecast 120, that period’s error is 20% — it does not mean one unit in five was wrong. Whether you run short depends on stock and deliveries.',
     },
 
     bullwhip_effect: {
@@ -33,7 +33,7 @@ export const RECALL_QUESTIONS = {
             'Seasonal demand — the swing will cancel out next quarter',
         ],
         correctIndex: 1,
-        explanation: 'That amplification is the bullwhip effect. Each tier plans from the orders it receives rather than from end-customer demand, and batching, shortage gaming and price swings add to it, so a small change at retail can become a much larger one at the factory (the 5% and 40% here are illustrative, not measured). Sharing demand data across tiers is a main remedy.',
+        explanation: 'That amplification is the bullwhip effect. Its causes include forecasting from orders instead of end demand, order batching, shortage gaming and price swings, and each needs its own remedy; for the first, share end-customer sales data upstream. (The 5% and 40% here are invented for the question.)',
     },
 
     jit_safety_stock: {
@@ -46,7 +46,7 @@ export const RECALL_QUESTIONS = {
             '1,050 units — (average demand × lead time) + safety stock',
         ],
         correctIndex: 2,
-        explanation: 'ROP = (average demand × lead time) + safety stock = (100 × 10) + 50 = 1,050. Order when inventory hits that level and the replenishment lands just as the buffer is reached.',
+        explanation: 'Reorder point = expected demand during the lead time + safety stock = (100 × 10) + 50 = 1,050. Order when inventory position (on hand + on order − backorders) reaches it; if demand and lead time run as expected, the order arrives about as stock falls to the buffer.',
     },
 
     risk_management: {
@@ -59,7 +59,7 @@ export const RECALL_QUESTIONS = {
             'Carrying zero inventory so nothing is stranded with the supplier',
         ],
         correctIndex: 0,
-        explanation: 'Single-source dependency is a classic SCRM failure. Dual sourcing costs more per unit in good times — that premium is the insurance you pay so one bankruptcy cannot stop your line.',
+        explanation: 'A single source concentrates risk. Qualifying a second supplier costs something in ordinary times and can reduce the chance, or the impact, of one failure stopping your line.',
     },
 
     total_cost_strategy: {
@@ -80,12 +80,12 @@ export const RECALL_QUESTIONS = {
         asker: 'Logistics Director',
         question: 'Why would we route freight sea-then-rail instead of trucking the whole lane?',
         options: [
-            'Intermodal combines the cheapest mode per leg in one container — big cost savings for a modest time penalty',
+            'Intermodal combines modes in one container and can lower cost on some lanes, usually with extra handling or time',
             'Trucks cannot legally carry containerised freight across borders',
             'It is always faster than road on every lane',
         ],
         correctIndex: 0,
-        explanation: 'Intermodal moves one container across ship, rail, and truck legs, using each mode where it suits best. You typically trade some speed and flexibility for a lower cost per unit moved.',
+        explanation: 'Intermodal moves one container across ship, rail and truck legs. Whether it saves money, and how much time it adds, depends on the route, the shipment and the service, so compare the actual options.',
     },
 
     quality_management: {
@@ -95,10 +95,10 @@ export const RECALL_QUESTIONS = {
         options: [
             'Prevention costs — money spent stopping defects before they occur',
             'Appraisal costs — money spent inspecting and testing product',
-            'External failure costs — the most expensive category: returns, replacements, and lost trust',
+            'External failure costs — defects that reached customers: returns, replacements and lost trust',
         ],
         correctIndex: 2,
-        explanation: 'COQ splits into prevention, appraisal, and internal/external failure. External failure — defects that reach the customer — is the costliest: returns, warranty claims, and reputational damage dwarf what inspection would have cost.',
+        explanation: 'Cost of Quality splits into prevention, appraisal, internal failure and external failure. Defects that reach customers are external failure: returns, warranty claims and replacements. Inspection costs money now; a defect caught before shipment may avoid some of those costs.',
     },
 
     sustainability_circular: {
@@ -111,7 +111,7 @@ export const RECALL_QUESTIONS = {
             'It uses circular shipping routes to cut fuel burn',
         ],
         correctIndex: 1,
-        explanation: 'Linear is take-make-dispose. Circular closes the loop with reverse logistics: returned and end-of-life products are recovered, refurbished, or recycled back into the chain — cutting both waste and raw material cost.',
+        explanation: 'Linear is take-make-dispose. Circular uses reverse logistics to recover, repair or recycle products and materials, which can reduce waste and raw material use when the recovery is worth its cost.',
     },
 
     global_crisis_management: {
@@ -132,11 +132,11 @@ export const RECALL_QUESTIONS = {
         asker: 'Strategy Director',
         question: 'We are weighing moving production from Asia to Mexico. What is the core nearshoring trade-off?',
         options: [
-            'Higher unit cost in exchange for shorter lead times, lower freight, and less disruption exposure',
+            'Compare delivered cost, lead time and risk: moving closer can raise or lower each of them',
             'Lower unit cost with no operational differences',
             'It only matters for tax purposes',
         ],
         correctIndex: 0,
-        explanation: 'Nearshoring usually raises labour cost per unit but shortens lead times, cuts freight and pipeline inventory, and shrinks exposure to long-haul disruptions. Network design weighs that total landed cost, not the unit price alone.',
+        explanation: 'Nearshoring can change unit cost, freight, duty, lead time and risk in either direction. Network design compares the total for the actual options, not the unit price alone.',
     },
 };

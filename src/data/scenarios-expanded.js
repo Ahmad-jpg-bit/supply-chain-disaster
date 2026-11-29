@@ -590,7 +590,7 @@ export const CHAPTER_SCENARIOS = {
                 },
                 {
                     label: 'Accept the Risk for Cost Savings',
-                    outcomeText: 'Three months later, a batch of defective products triggered a recall. The "savings" cost 10x more than fixing the quality issue upfront.',
+                    outcomeText: 'Three months later, a batch of defective products triggered a recall. It cost far more than fixing the quality issue upfront would have.',
                     conceptAlignment: 'risky',
                     modifiers: { leadTime: 0, unitCost: 0.85, customerSatisfaction: -25 }
                 }

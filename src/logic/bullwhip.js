@@ -13,7 +13,17 @@
  *   · constant orders        → a VALID ratio of exactly 0 (including never ordering). It is a real data point in an
  *                              average, but it means "your orders did not vary", not "your orders tracked demand".
  *   · fewer than 2 quarters  → undefined.
+ * `ratioStatus` says which of the two "undefined" cases applies, so the player is told why.
  */
+
+export const DEMAND_CONSTANT_TEXT = 'Demand did not vary, so this ratio cannot be calculated.';
+export const TOO_FEW_TEXT = 'There are not enough quarters yet to calculate this ratio.';
+/** 1.5 is the line this game uses for its badge and report. It is not an industry standard. */
+export const GAME_TARGET = 1.5;
+
+/** @returns {string} the sentence for an undefined ratio */
+export const undefinedText = (reason) => (reason === 'constant_demand' ? DEMAND_CONSTANT_TEXT
+    : reason === 'too_few' ? TOO_FEW_TEXT : 'This ratio could not be calculated.');
 
 export function variance(arr) {
     if (!arr.length) return 0;
@@ -27,6 +37,15 @@ export function bullwhipRatio(demands, orders) {
     const vd = variance(demands);
     if (!(vd > 0)) return null;
     return variance(orders) / vd;
+}
+
+/** @returns {{ ratio: number|null, reason: null|'too_few'|'constant_demand' }} */
+export function ratioStatus(demands, orders, minQuarters = 2) {
+    if (!Array.isArray(demands) || !Array.isArray(orders) || demands.length < Math.max(2, minQuarters) || demands.length !== orders.length) {
+        return { ratio: null, reason: 'too_few' };
+    }
+    if (!(variance(demands) > 0)) return { ratio: null, reason: 'constant_demand' };
+    return { ratio: bullwhipRatio(demands, orders), reason: null };
 }
 
 /** True when the order sizes were not all the same. */
@@ -43,9 +62,9 @@ export function meanRatio(ratios) {
  * Plain-language reading of a ratio, for the dashboard. Never praises a ratio of 0: that only says the orders did not change.
  * @returns {{ band: 'undefined'|'constant'|'dampening'|'steady'|'amplifying'|'severe', label: string, detail: string }}
  */
-export function readRatio(ratio) {
+export function readRatio(ratio, reason = null) {
     if (ratio === null || ratio === undefined) {
-        return { band: 'undefined', label: 'Not defined yet', detail: 'Demand has not varied enough to compare your orders with.' };
+        return { band: 'undefined', label: reason === 'too_few' ? 'Not defined yet' : 'Not defined', detail: undefinedText(reason) };
     }
     if (ratio === 0) {
         return { band: 'constant', label: 'Orders did not change', detail: 'Your order size stayed the same while demand moved, so your orders did not amplify demand. This ratio only measures variation: check stock and customer service to see whether those orders were enough.' };

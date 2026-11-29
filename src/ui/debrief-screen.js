@@ -19,7 +19,7 @@ import { jsPDF }    from 'jspdf';
 import autoTable    from 'jspdf-autotable';
 import { DebriefCollector } from '../game/debrief-collector.js';
 import { getIcon, iconify } from '../graphics/svg-icons.js';
-import { fmtPct, buildInsights as buildInsightsRaw, buildNarrative, bullwhipSummary, weightedServiceLevel, BENCHMARK_FORMULA, pdfText, deviationText } from '../logic/report-content.js';
+import { fmtPct, buildInsights as buildInsightsRaw, buildNarrative, bullwhipSummary, weightedServiceLevel, BENCHMARK_FORMULA, pdfText, deviationText, ratioNotes } from '../logic/report-content.js';
 import { SERVICE_NOTE, SERVICE_GAP_NOTE } from '../logic/service-level.js';
 
 /** True when any recorded quarter or chapter has no service figure. */
@@ -221,6 +221,7 @@ export class DebriefScreen {
                             }).join('')}
                         </div>
                         <p class="debrief-note">${SERVICE_NOTE}${serviceGaps ? ' ' + SERVICE_GAP_NOTE : ''}</p>
+                        ${ratioNotes(chapters) ? `<p class="debrief-note">Bullwhip ratio — ${ratioNotes(chapters)}</p>` : ''}
                     </div>
                 ` : ''}
 
@@ -627,10 +628,15 @@ export class DebriefScreen {
                 doc.text(m.value, px + pillW / 2, y + 9.5, { align: 'center' });
             });
             y += 16;
+            if (ratioNotes([ch])) {
+                doc.setFontSize(7); doc.setFont('helvetica', 'normal'); txt(BODY);
+                doc.text(pdfText('Bullwhip ratio — ' + ratioNotes([ch])), ML, y - 1);
+                y += 5;
+            }
 
             // Decision breakdown chips
             const decs = [
-                { label: 'Optimal',  n: ch.decisionsOptimal,  c: GREEN },
+                { label: 'Concept-aligned', n: ch.decisionsOptimal, c: GREEN },
                 { label: 'Cautious', n: ch.decisionsCautious, c: AMBER },
                 { label: 'Risky',    n: ch.decisionsRisky,    c: RED   },
             ];

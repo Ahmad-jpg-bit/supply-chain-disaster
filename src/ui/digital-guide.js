@@ -8,7 +8,7 @@
  *   4. Recommendations & Next Steps
  *
  * Expansion buyers receive chapters 9-10 reports and a closing
- * "Advanced Supply Chain Professional" recognition section.
+ * closing note for the ten-chapter campaign.
  */
 
 import { jsPDF } from 'jspdf';
@@ -166,7 +166,7 @@ export class DigitalGuide {
             rgb(BLUE);
             doc.roundedRect(ML, 216, 108, 11, 2, 2, 'F');
             doc.setFontSize(8); doc.setFont('helvetica', 'bold'); txt(WHITE);
-            doc.text('★  EXPANSION BUNDLE COMPLETE  —  10 CHAPTERS', ML + 54, 223.5, { align: 'center' });
+            doc.text('ALL 10 CHAPTERS', ML + 54, 223.5, { align: 'center' });
         }
 
         // Cover footer
@@ -293,7 +293,7 @@ export class DigitalGuide {
             y += 7;
 
             [
-                { label: 'Optimal',  count: s.decisions.optimal,  color: GREEN },
+                { label: 'Concept-aligned', count: s.decisions.optimal, color: GREEN },
                 { label: 'Cautious', count: s.decisions.cautious, color: AMBER },
                 { label: 'Risky',    count: s.decisions.risky,    color: [239, 68, 68] },
             ].forEach((d, di) => {
@@ -392,7 +392,7 @@ export class DigitalGuide {
                 rgb([240, 253, 244]); doc.roundedRect(ML, y - 2, CW, 12, 2, 2, 'F');
                 rgb(GREEN);           doc.roundedRect(ML, y - 2, 3, 12, 1, 1, 'F');
                 doc.setFontSize(8);  doc.setFont('helvetica', 'bold');  txt(DARK);
-                doc.text(`✓  ${s.chapterTitle}`, ML + 6, y + 6.5);
+                doc.text(s.chapterTitle, ML + 6, y + 6.5);
                 y += 15;
             });
             y += 6;
@@ -423,12 +423,11 @@ export class DigitalGuide {
             rgb(NAVY); doc.roundedRect(ML, y, CW, 38, 3, 3, 'F');
             rgb(AMBER); doc.rect(ML, y, CW, 2, 'F');
             doc.setFontSize(11); doc.setFont('helvetica', 'bold'); txt(AMBER);
-            doc.text('★  Advanced Supply Chain Professional', ML + 8, y + 11);
+            doc.text('All ten chapters', ML + 8, y + 11);
             doc.setFontSize(8.5); doc.setFont('helvetica', 'normal'); txt(MUTED);
             const closerText =
-                'You have completed Global Crisis Management and Multi-Regional Logistics Networks — the ' +
-                'frontier of modern supply chain strategy. These capabilities are directly applicable to ' +
-                'VP-level and above roles in global enterprises. Well done.';
+                'The campaign includes Global Crisis Management and Multi-Regional Logistics Networks. This guide records ' +
+                'your decisions in a simulation. It is not a professional qualification or an assessment of job readiness.';
             const closerLines = doc.splitTextToSize(closerText, CW - 16);
             doc.text(closerLines, ML + 8, y + 20);
         }

@@ -59,9 +59,11 @@ test('the insight, the narrative and the summary figure use the same average', (
     const overall = { percentage: 60, masteredCount: 1, totalConcepts: 2 };
     const insight = buildInsights(report, overall).find(i => /bullwhip/i.test(i.headline));
     const para = buildNarrative(report, overall, { grade: 'B' }, 'FMCG').find(p => /Bullwhip/.test(p.heading || ''));
-    assert.match(insight.headline, /avg ratio 4\.84/);
-    assert.match(para.body, /ratio of 4\.84/);
-    assert.match(insight.detail + para.body, /count as 0\.00/);
+    assert.match(insight.headline, /Average bullwhip ratio 4\.84/);
+    assert.match(para.body, /those ratios was 4\.84/);
+    assert.match(insight.detail + para.body, /counts as 0\.00/);
+    assert.match(insight.detail, /in 1 of 2 measured chapters/);
+    assert.match(insight.detail, /does not show that every chapter amplified demand/);
     assert.doesNotMatch(insight.headline + para.body, /9\.68/ , 'the dropped-zero average (9.68) must not appear');
 });
 
@@ -223,11 +225,11 @@ test('reorder point card: safety stock is part of the reorder point, and the wor
 test('bullwhip card: origin and causes are stated accurately and without exam-frequency claims', () => {
     const c = CSCP_DEFINITIONS.bullwhip_effect;
     assert.match(c.definition, /Forrester/);
-    assert.match(c.definition, /Lee, Padmanabhan and Whang \(1997\)/);
+    assert.match(c.definition, /Lee, Padmanabhan and Whang published an analysis of its causes in 1997/);
     assert.doesNotMatch(c.definition, /first described by Procter|formally modelled by Hau Lee/);
-    assert.match(c.examTip, /no single fix addresses all four causes equally/);
+    assert.match(c.examTip, /No single measure addresses all four/);
     assert.match(RECALL_QUESTIONS.bullwhip_effect.question, /hypothetical/);
-    assert.match(RECALL_QUESTIONS.bullwhip_effect.explanation, /illustrative, not measured/);
+    assert.match(RECALL_QUESTIONS.bullwhip_effect.explanation, /invented for the question/);
 });
 
 test('no concept card or recall question claims exam frequency, guarantees, or unsupported figures', () => {
@@ -235,7 +237,7 @@ test('no concept card or recall question claims exam frequency, guarantees, or u
         assert.doesNotMatch(text, /most tested|frequently tested|tested heavily|guaranteed to appear|exam frequently|more exam-relevant|highest-difficulty/i);
         assert.doesNotMatch(text, /\b85% of original value\b|35–50% higher|\$3 billion|always the most expensive|Prevention is always/i);
     }
-    assert.match(CSCP_DEFINITIONS.quality_management.whyItMatters, /rule of thumb.*not a measured ratio/);
+    assert.match(CSCP_DEFINITIONS.quality_management.whyItMatters, /A defect caught before shipment may avoid rework at the customer or a return/);
     assert.match(CSCP_DEFINITIONS.total_cost_strategy.memoryHook, /Galaxy Note7 recall in 2016/);
     assert.match(CSCP_DEFINITIONS.sustainability_circular.whyItMatters, /Extended Producer Responsibility/);
 });
@@ -292,7 +294,7 @@ test('sample report: the dialog says what its numbers mean and the committed dat
     assert.ok(weightedServiceLevel(sample.report.quarters) < 0.5, 'a run with backlog in most quarters is not "near-perfect"');
     const heads = buildInsights(sample.report, sample.overall).map(i => i.headline).join(' | ');
     assert.doesNotMatch(heads, /Near-perfect|Zero stockouts/);
-    assert.match(heads, /Bullwhip amplification detected \(avg ratio 4\.84\)/);
+    assert.match(heads, /Average bullwhip ratio 4\.84: above the game target of 1\.5/);
 });
 
 test('every touched learner-facing module still parses (text-only tests cannot catch a broken string literal)', async () => {
