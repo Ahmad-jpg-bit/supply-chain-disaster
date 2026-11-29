@@ -19,7 +19,7 @@ import { jsPDF }    from 'jspdf';
 import autoTable    from 'jspdf-autotable';
 import { DebriefCollector } from '../game/debrief-collector.js';
 import { getIcon, iconify } from '../graphics/svg-icons.js';
-import { fmtPct, buildInsights as buildInsightsRaw, buildNarrative, bullwhipSummary, weightedServiceLevel, BENCHMARK_FORMULA } from '../logic/report-content.js';
+import { fmtPct, buildInsights as buildInsightsRaw, buildNarrative, bullwhipSummary, weightedServiceLevel, BENCHMARK_FORMULA, pdfText, deviationText } from '../logic/report-content.js';
 import { SERVICE_NOTE, SERVICE_GAP_NOTE } from '../logic/service-level.js';
 
 /** True when any recorded quarter or chapter has no service figure. */
@@ -441,7 +441,7 @@ export class DebriefScreen {
                 rgb(ins.accent); doc.rect(ML, y - 2, 3, boxH, 'F');
 
                 doc.setFontSize(8); doc.setFont('helvetica', 'bold'); txt(DARK);
-                doc.text(`${ins.icon}  ${ins.headline}`, ML + 6, y + 5);
+                doc.text(pdfText(ins.headline), ML + 6, y + 5);
 
                 doc.setFontSize(7.5); doc.setFont('helvetica', 'normal'); txt(BODY);
                 doc.text(bodyLines, ML + 6, y + 11);
@@ -484,25 +484,24 @@ export class DebriefScreen {
         y = sectionTitle(y, 'Decision Audit — All Quarters');
 
         doc.setFontSize(7.5); doc.setFont('helvetica', 'normal'); txt(BODY);
-        doc.text(
-            'Deviation = (Your Order − Benchmark) ÷ Benchmark × 100.  ' +
-            BENCHMARK_FORMULA + '. A reference rule, not an optimum.',
-            ML, y
-        );
-        y += 5;
+        const formulaLines = doc.splitTextToSize(pdfText(
+            'Deviation = (Your Order − Benchmark) ÷ Benchmark × 100 (— when the benchmark is 0).  ' +
+            BENCHMARK_FORMULA + '. A reference rule, not an optimum.'), CW);
+        doc.text(formulaLines, ML, y);
+        y += formulaLines.length * 3.4 + 2;
         const serviceLines = doc.splitTextToSize(SERVICE_NOTE + (hasServiceGaps(report) ? ' ' + SERVICE_GAP_NOTE : ''), CW);
         doc.text(serviceLines, ML, y);
         y += serviceLines.length * 3.4 + 3;
 
         // Build autoTable rows — colour deviation column
         const tableRows = quarters.map(q => {
-            const dev = parseFloat(q.orderDeviation);
+            const dev = parseFloat(deviationText(q));
             return [
                 `Q${q.quarter}`,
                 String(q.chapter),
                 q.playerOrder.toLocaleString(),
                 q.optimalOrder.toLocaleString(),
-                q.orderDeviation,
+                deviationText(q),
                 fmtPct(q.serviceLevel),
                 fmtMoney(q.cashPosition),
             ];
@@ -616,7 +615,7 @@ export class DebriefScreen {
                 { label: 'On-time (waiting first)', value: fmtPct(ch.avgServiceLevel) },
                 { label: 'Stockouts',     value: String(ch.totalStockouts)   },
                 { label: 'Bullwhip',      value: ch.bullwhipRatio !== null ? ch.bullwhipRatio.toFixed(2) : '—' },
-                { label: 'Cash Δ',        value: (ch.cashDelta >= 0 ? '+' : '') + fmtMoney(ch.cashDelta) },
+                { label: 'Cash change',   value: (ch.cashDelta >= 0 ? '+' : '') + fmtMoney(ch.cashDelta) },
             ];
             const pillW = (CW - 6) / 4;
             metrics.forEach((m, mi) => {
@@ -649,10 +648,9 @@ export class DebriefScreen {
             if (topCrisis) {
                 rgb([30, 41, 59]); doc.roundedRect(ML, y - 1, CW, 9, 1.5, 1.5, 'F');
                 doc.setFontSize(7); doc.setFont('helvetica', 'bold'); txt(AMBER);
-                doc.text('⚡', ML + 3, y + 5.5);
                 doc.setFont('helvetica', 'normal'); txt(MUTED);
                 const crisisLine = `${topCrisis.name}  (Turn ${topCrisis.turn}  ·  ${topCrisis.severity})`;
-                doc.text(crisisLine, ML + 9, y + 5.5);
+                doc.text(pdfText(crisisLine), ML + 4, y + 5.5);
                 y += 13;
             }
 
@@ -680,7 +678,7 @@ export class DebriefScreen {
                 y += 6;
             }
 
-            const bodyLines = doc.splitTextToSize(para.body, isDisclaimer ? CW - 8 : CW);
+            const bodyLines = doc.splitTextToSize(pdfText(para.body), isDisclaimer ? CW - 8 : CW);
 
             if (isDisclaimer) {
                 // Render as a muted italic disclaimer block

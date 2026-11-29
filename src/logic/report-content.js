@@ -32,6 +32,16 @@ export function avg(arr) {
 export const BENCHMARK_FORMULA = 'benchmark = max(0, expected demand + safety-stock target − stock on hand − stock on the way)';
 export const BENCHMARK_NOTE = 'The benchmark is a simple order-up-to rule, a reference point rather than an optimum: it covers one quarter of expected demand and ignores backlog and longer lead times, so a sound order can sit well away from it.';
 
+/** The PDF's built-in font has no minus sign, arrows or emoji: they print as garbage, so they are replaced or dropped. */
+export function pdfText(s) {
+    return String(s ?? '').replace(/−/g, '-').replace(/→/g, '->').replace(/[^\x20-\x7E\xA0-\xFF‘’“”–—•…\n]/g, '').trim();
+}
+
+/** Deviation from the benchmark as shown; no percentage exists when the benchmark order is 0 (older saves recorded +0.0%). */
+export function deviationText(q) {
+    return q.optimalOrder === 0 ? '—' : q.orderDeviation;
+}
+
 /** Mean bullwhip ratio over the chapters where it is defined; zeros count. null when no chapter has one. */
 export function bullwhipSummary(chapters = []) {
     return meanRatio(chapters.map(c => c.bullwhipRatio));
@@ -128,10 +138,10 @@ export function buildInsights(report, overall) {
 
     // 3. Orders far above the benchmark
     const overOrderTurns = quarters.filter(q => {
-        const dev = parseFloat(q.orderDeviation);
+        const dev = parseFloat(deviationText(q));
         return !isNaN(dev) && dev > 25;
     }).length;
-    if (quarters.length > 0 && overOrderTurns / quarters.length > 0.3) {
+    if (quarters.length > 0 && overOrderTurns / quarters.length > 1 / 3) {
         insights.push({
             icon: '📦',
             headline: `Orders more than 25% above the benchmark in ${overOrderTurns} of ${quarters.length} quarters`,
@@ -235,13 +245,16 @@ export function buildNarrative(report, overall, grade, industryName) {
 
     // Order sizes vs the benchmark
     if (qs.length) {
-        const deviations = qs.map(q => parseFloat(q.orderDeviation)).filter(v => !isNaN(v));
+        const deviations = qs.map(q => parseFloat(deviationText(q))).filter(v => !isNaN(v));
+        const noBenchmark = qs.filter(q => q.optimalOrder === 0).length;
         if (deviations.length) {
             const meanAbsDev = avg(deviations.map(Math.abs));
             paras.push({
                 heading: 'Orders vs. the Ordering Benchmark',
                 body:    `The decision audit table compares each order with the game's order-up-to benchmark. On average your ` +
-                         `orders were ${meanAbsDev.toFixed(1)}% away from it in absolute terms. ${BENCHMARK_FORMULA}. ` +
+                         `orders were ${meanAbsDev.toFixed(1)}% away from it in absolute terms` +
+                         (noBenchmark ? ` (leaving out ${noBenchmark} quarter${noBenchmark === 1 ? '' : 's'} where the benchmark was 0, so no percentage exists)` : '') +
+                         `. ${BENCHMARK_FORMULA}. ` +
                          `${BENCHMARK_NOTE} Quarters more than ±20% away are highlighted: they are the best places to test a ` +
                          `different decision on a replay.`,
             });

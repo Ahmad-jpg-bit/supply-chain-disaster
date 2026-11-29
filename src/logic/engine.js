@@ -880,15 +880,16 @@ export class GameEngine {
                 0,
                 _demandForecast + safetyStockTarget - _snapInventory - _snapInTransit
             );
+            // No percentage exists against a benchmark of 0
             const _rawDev = _optimalOrder > 0
                 ? (orderQuantity - _optimalOrder) / _optimalOrder * 100
-                : 0;
+                : null;
             DebriefCollector.recordDecision({
                 quarter:                  result.turn,
                 chapter:                  result.chapter,
                 playerOrder:              orderQuantity,
                 optimalOrder:             _optimalOrder,
-                orderDeviation:           (_rawDev >= 0 ? '+' : '') + _rawDev.toFixed(1) + '%',
+                orderDeviation:           _rawDev === null ? '—' : (_rawDev >= 0 ? '+' : '') + _rawDev.toFixed(1) + '%',
                 inventoryLevel:           result.inventory,
                 demandActual:             result.demand,
                 demandForecast:           _demandForecast,

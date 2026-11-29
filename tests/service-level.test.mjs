@@ -131,3 +131,20 @@ test('restoring a real snapshot: current records are unchanged; stripped legacy 
         assert.deepEqual(rebuilt.chapters.map(c => c.avgServiceLevel), current.chapters.map(c => c.avgServiceLevel));
     });
 });
+
+test('PDF text keeps no symbol the built-in font cannot print; a 0 benchmark has no deviation percentage', async () => {
+    const { pdfText, deviationText, buildInsights, buildNarrative, BENCHMARK_FORMULA } = await import('../src/logic/report-content.js');
+    assert.equal(pdfText(`↑↑ ${BENCHMARK_FORMULA} ⚡`).includes('−'), false);
+    assert.match(pdfText(BENCHMARK_FORMULA), /expected demand \+ safety-stock target - stock on hand/);
+    assert.equal(pdfText('— the quarter’s 25% …'), '— the quarter’s 25% …');
+    const quarters = [1, 2, 3].map(q => ({ quarter: q, optimalOrder: 0, orderDeviation: '+0.0%', playerOrder: 2000, serviceLevel: 1, demandActual: 1000 }));
+    assert.equal(deviationText(quarters[0]), '—', 'older saves recorded +0.0% against a 0 benchmark');
+    const report = { quarters: [...quarters, { quarter: 4, optimalOrder: 1000, orderDeviation: '+10.0%', playerOrder: 1100, serviceLevel: 1, demandActual: 1000 }], chapters: [], crisisEvents: [] };
+    assert.ok(!buildInsights(report, { percentage: 50 }).some(i => /above the benchmark/.test(i.headline)));
+    const body = buildNarrative(report, { percentage: 50, masteredCount: 0, totalConcepts: 1 }, { grade: 'C' }, 'FMCG').map(p => p.body).join(' ');
+    assert.match(body, /10\.0% away from it[\s\S]*leaving out 3 quarters where the benchmark was 0/);
+    withSeed(20261121, () => {
+        playCampaign(GameEngine, GAME_PHASES, { industryId: 'fmcg' });
+        for (const q of DebriefCollector.getFullReport().quarters) assert.equal(q.orderDeviation === '—', q.optimalOrder === 0);
+    });
+});
