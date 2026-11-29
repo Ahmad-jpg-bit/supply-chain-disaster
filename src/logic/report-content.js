@@ -200,7 +200,7 @@ export function buildNarrative(report, overall, grade, industryName) {
         heading: 'Overall Performance',
         body:    `You completed the ${industryName} simulation with a ${grade.grade} grade ` +
                  `(${overall.percentage}% concept score, ${overall.masteredCount} of ` +
-                 `${overall.totalConcepts} chapters mastered). The score reflects how well your responses to each ` +
+                 `${overall.totalConcepts} scored chapters mastered). The score reflects how well your responses to each ` +
                  `chapter's briefings matched that chapter's concept; it is a learning indicator inside this simulation, ` +
                  `not a professional assessment. ` +
                  (overall.percentage >= 75

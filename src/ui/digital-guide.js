@@ -62,7 +62,8 @@ export class DigitalGuide {
         const doc  = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
         const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
         const grade        = getGrade(overall.percentage);
-        const industryName = INDUSTRY_NAMES[industry] || industry;
+        const industryId = typeof industry === 'object' ? industry?.id : industry;
+        const industryName = INDUSTRY_NAMES[industryId] || industryId || '—';
         const allChapters  = [...CHAPTERS, ...(isExpansion ? EXPANSION_CHAPTERS : [])];
 
         // Page dimensions / margins
@@ -191,7 +192,7 @@ export class DigitalGuide {
         const statBoxes = [
             { label: 'FINAL CASH',         value: fmtMoney(cash) },
             { label: 'CONCEPT SCORE',     value: `${overall.percentage}%` },
-            { label: 'CHAPTERS MASTERED',   value: `${overall.masteredCount} / ${overall.totalConcepts}` },
+            { label: 'SCORED CHAPTERS MASTERED',   value: `${overall.masteredCount} / ${overall.totalConcepts}` },
             { label: 'PERFORMANCE GRADE',   value: `${grade.grade}  —  ${grade.title}` },
         ];
         statBoxes.forEach((s, i) => {
@@ -223,7 +224,7 @@ export class DigitalGuide {
         summaries.forEach((s) => {
             y = guardY(y, 12);
             const pct   = Math.max(0, Math.min(100, (s.score / s.maxScore) * 100));
-            const barW  = (pct / 100) * (CW - 58);
+            const barW  = (pct / 100) * (CW - 76);
             const label = s.chapterTitle.length > 32
                 ? s.chapterTitle.substring(0, 30) + '…'
                 : s.chapterTitle;
@@ -232,7 +233,7 @@ export class DigitalGuide {
             doc.text(label, ML, y);
 
             // Track
-            rgb([226, 232, 240]); doc.rect(ML + 60, y - 3.5, CW - 60, 5, 'F');
+            rgb([226, 232, 240]); doc.rect(ML + 60, y - 3.5, CW - 76, 5, 'F');
             // Fill
             if (barW > 0) {
                 rgb(s.mastered ? GREEN : BLUE);
@@ -322,11 +323,11 @@ export class DigitalGuide {
             y += 6;
 
             // Industry example: sourced real events are named as such, everything else is illustrative
-            const example = chData.realWorldExample && chData.realWorldExample[industry];
+            const example = chData.realWorldExample && chData.realWorldExample[industryId];
             if (example) {
                 y = guardY(y, 50);
                 doc.setFontSize(9); doc.setFont('helvetica', 'bold'); txt(DARK);
-                const source = chData.realWorldSource && chData.realWorldSource[industry];
+                const source = chData.realWorldSource && chData.realWorldSource[industryId];
                 doc.text(`${industryName}: ${source ? 'Real-World Example' : 'Illustrative Example'}`, ML, y);
                 y += 6;
 

@@ -2969,7 +2969,8 @@ export class Dashboard {
         const showMainResults = () => {
             const isPremium   = Entitlements.has(FEATURE.ADVANCED_REPORT);
             const industry    = this.engine.state.industry;
-            const isExpansion = true; // all chapters always available
+            // Certificate and guide say "all 10 chapters" only when all ten were played (not after a chapter jump)
+            const isExpansion = new Set(history.map(h => h.chapter)).size >= 10;
             // Certificate: Core feature; runs started when it was free keep it
             const certificateAllowed = Entitlements.has(FEATURE.CERTIFICATE) || Boolean(this._runGrant());
 

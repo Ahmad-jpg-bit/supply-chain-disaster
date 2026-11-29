@@ -190,3 +190,13 @@ test('guide, news feed and outbound mail carry no career claim, invented real-wo
     assert.match(read('play.html'), /background headlines are fictional/);
     assert.doesNotMatch(read('api/recall-cron.js'), /every fifth unit|35–50%/);
 });
+
+test('paid outputs use the industry the game passes (an object), and only claim ten chapters when ten were played', () => {
+    const cert = read('src/ui/certificate.js'), guide = read('src/ui/digital-guide.js'), dash = read('src/dashboard.js');
+    assert.match(cert, /const industryName {2}= industryLabel\(industry\);/);
+    assert.match(guide, /const industryId = typeof industry === 'object' \? industry\?\.id : industry;/);
+    assert.doesNotMatch(guide, /realWorld(Example|Source)\[industry\]/);
+    assert.match(dash, /const isExpansion = new Set\(history\.map\(h => h\.chapter\)\)\.size >= 10;/);
+    assert.match(read('src/ui/debrief-screen.js'), /Concept score: this chapter is not scored/);
+    assert.match(read('src/ui/debrief-screen.js'), /data\.pageNumber > 1/);
+});

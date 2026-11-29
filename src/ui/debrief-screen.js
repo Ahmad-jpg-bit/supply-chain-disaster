@@ -21,6 +21,10 @@ import { DebriefCollector } from '../game/debrief-collector.js';
 import { getIcon, iconify } from '../graphics/svg-icons.js';
 import { fmtPct, buildInsights as buildInsightsRaw, buildNarrative, bullwhipSummary, weightedServiceLevel, BENCHMARK_FORMULA, pdfText, deviationText, ratioNotes } from '../logic/report-content.js';
 import { SERVICE_NOTE, SERVICE_GAP_NOTE } from '../logic/service-level.js';
+import { CHAPTERS } from '../data/chapters.js';
+
+/** Concept scoring covers the eight base chapters (logic/mastery.js); a recorded 0 for chapters 9 and 10 is not a score. */
+const isScored = (ch) => CHAPTERS.some(c => c.id === ch.chapterId) || (ch.chapterId === undefined && ch.chapter <= CHAPTERS.length);
 
 /** True when any recorded quarter or chapter has no service figure. */
 const hasServiceGaps = (report) => (report?.quarters || []).some(q => !Number.isFinite(q.serviceLevel))
@@ -203,7 +207,7 @@ export class DebriefScreen {
                                             <span class="debrief-ch-num">Ch ${ch.chapter}</span>
                                             <span class="debrief-ch-title">${ch.chapterTitle}</span>
                                             <span class="debrief-ch-badge ${ch.mastered ? 'badge-mastered' : 'badge-learning'}">
-                                                ${ch.mastered ? 'Mastered' : 'Learning'}
+                                                ${!isScored(ch) ? 'Not scored' : ch.mastered ? 'Mastered' : 'Learning'}
                                             </span>
                                         </div>
                                         <div class="debrief-ch-bar-wrap">
@@ -377,7 +381,7 @@ export class DebriefScreen {
         const pillY = 207;
         [[`Financial: ${Math.round(financialPct)}%`, ML],
          [`Concept score: ${overall.percentage}%`, ML + 52],
-         [`${overall.masteredCount}/${overall.totalConcepts} chapters`, ML + 104]].forEach(([label, px]) => {
+         [`${overall.masteredCount}/${overall.totalConcepts} scored`, ML + 104]].forEach(([label, px]) => {
             rgb(DARK); doc.roundedRect(px, pillY, 48, 9, 2, 2, 'F');
             doc.setFontSize(7.5); doc.setFont('helvetica', 'normal'); txt(MUTED);
             doc.text(label, px + 24, pillY + 6, { align: 'center' });
@@ -409,7 +413,7 @@ export class DebriefScreen {
         const statBoxes = [
             { label: 'FINAL CASH',         value: fmtMoney(cash) },
             { label: 'ON-TIME SERVICE (WAITING ORDERS FIRST)', value: avgSvc !== null ? fmtPct(avgSvc) : '—' },
-            { label: 'CHAPTERS MASTERED',   value: `${overall.masteredCount} / ${overall.totalConcepts}` },
+            { label: 'SCORED CHAPTERS MASTERED',   value: `${overall.masteredCount} / ${overall.totalConcepts}` },
             { label: 'AVG BULLWHIP RATIO',  value: avgBW !== null ? avgBW.toFixed(2) : '—' },
         ];
 
@@ -459,14 +463,14 @@ export class DebriefScreen {
         summaries.forEach((s) => {
             y = guardY(y, 11);
             const pct   = Math.max(0, Math.min(100, (s.score / s.maxScore) * 100));
-            const barW  = (pct / 100) * (CW - 56);
+            const barW  = (pct / 100) * (CW - 76);
             const label = s.chapterTitle.length > 34
                 ? s.chapterTitle.substring(0, 32) + '…'
                 : s.chapterTitle;
 
             doc.setFontSize(7.5); doc.setFont('helvetica', 'normal'); txt(DARK);
             doc.text(label, ML, y);
-            rgb([226, 232, 240]); doc.rect(ML + 58, y - 3.5, CW - 60, 5, 'F');
+            rgb([226, 232, 240]); doc.rect(ML + 58, y - 3.5, CW - 76, 5, 'F');
             if (barW > 0) {
                 rgb(s.mastered ? GREEN : BLUE);
                 doc.rect(ML + 58, y - 3.5, barW, 5, 'F');
@@ -561,7 +565,8 @@ export class DebriefScreen {
                     }
                 }
             },
-            didDrawPage: () => { addHeader(); addFooter(++pageNum); },
+            // newPage() already drew the first page's header and footer; only pages the table adds need them
+            didDrawPage: (data) => { if (data.pageNumber > 1) { addHeader(); addFooter(++pageNum); } },
             margin: { left: ML, right: MR, top: 14, bottom: MB + 4 },
         });
 
@@ -592,18 +597,19 @@ export class DebriefScreen {
             doc.text(ch.chapterTitle, ML + 28, y + 8.5);
 
             // Mastery badge
-            const bColor = ch.mastered ? GREEN : AMBER;
+            const scored = isScored(ch);
+            const bColor = !scored ? MUTED : ch.mastered ? GREEN : AMBER;
             rgb(bColor);
             doc.roundedRect(W - MR - 24, y + 1, 24, 10, 2, 2, 'F');
             doc.setFontSize(7); doc.setFont('helvetica', 'bold'); txt(DARK);
-            doc.text(ch.mastered ? 'MASTERED' : 'LEARNING', W - MR - 12, y + 7.5, { align: 'center' });
+            doc.text(!scored ? 'NOT SCORED' : ch.mastered ? 'MASTERED' : 'LEARNING', W - MR - 12, y + 7.5, { align: 'center' });
 
             y += 16;
 
             // Score progress bar
             const pct = Math.round((ch.finalScore / 100) * 100);
             doc.setFontSize(7.5); doc.setFont('helvetica', 'normal'); txt(BODY);
-            doc.text(`Concept score: ${ch.finalScore}/100 (${pct}%)`, ML, y);
+            doc.text(scored ? `Concept score: ${ch.finalScore}/100 (${pct}%)` : 'Concept score: this chapter is not scored', ML, y);
             rgb([226, 232, 240]); doc.rect(ML + 52, y - 3.5, CW - 54, 4.5, 'F');
             if (pct > 0) {
                 rgb(ch.mastered ? GREEN : BLUE);

@@ -38,6 +38,12 @@ function fmtMoney(n) {
     }).format(n);
 }
 
+/** The game passes the industry object; older callers pass its id. */
+export const industryLabel = (industry) => {
+    const id = typeof industry === 'object' ? industry?.id : industry;
+    return INDUSTRY_NAMES[id] || id || '—';
+};
+
 export class CertificateGenerator {
     /**
      * @param {object} params
@@ -144,7 +150,7 @@ export class CertificateGenerator {
 
         const grade = getGrade(overall.percentage);
         const [gr, gg, gb] = hexToRgb(grade.color);
-        const industryName  = INDUSTRY_NAMES[industry] || industry;
+        const industryName  = industryLabel(industry);
 
         // ── Background ───────────────────────────────────────────────────────
         ctx.fillStyle = '#0f172a';
@@ -270,7 +276,7 @@ export class CertificateGenerator {
 
         ctx.fillStyle = '#475569';
         ctx.font = '11px "Inter", "Segoe UI", Arial, sans-serif';
-        ctx.fillText(`${overall.masteredCount} of ${overall.totalConcepts} chapters mastered`, infoX, 322);
+        ctx.fillText(`${overall.masteredCount} of ${overall.totalConcepts} scored chapters mastered`, infoX, 322);
 
         // ── Divider ──────────────────────────────────────────────────────────
         ctx.strokeStyle = 'rgba(255,255,255,0.06)';
