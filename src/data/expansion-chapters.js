@@ -16,12 +16,12 @@ export const EXPANSION_CHAPTERS = [
         ],
         realWorldExample: {
             electronics: 'A blocked shipping lane strands displays and chips in containers. A firm with a second route already priced and booked can switch sooner.',
-            fmcg: 'In January 2024, after attacks on shipping in the Red Sea, Maersk said it would send vessels due to pass through it around the Cape of Good Hope instead, for the foreseeable future.',
+            fmcg: 'On 5 January 2024, after attacks on shipping in the Red Sea, Maersk said it would divert its vessels due to pass through the area around the Cape of Good Hope for the foreseeable future.',
             pharma: 'A port strike delays temperature-sensitive drug shipments. A firm that arranged air freight capacity in advance has an option the others must scramble for.'
         },
         // Entries with a source are real events; all others are shown as illustrative examples
         realWorldSource: {
-            fmcg: { label: 'Al Jazeera, 5 January 2024', url: 'https://www.aljazeera.com/news/2024/1/5/shipping-giant-maersk-to-avoid-red-sea-routes-for-foreseeable-future' }
+            fmcg: { label: 'MarineLink, 5 January 2024', url: 'https://www.marinelink.com/news/maersk-diverts-vessels-red-sea-510583' }
         },
         turnsRange: [33, 36],
         activeNodes: ['ship', 'warehouse', 'truck'],

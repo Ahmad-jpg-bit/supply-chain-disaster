@@ -78,13 +78,13 @@ export const CHAPTERS = [
         realWorldExample: {
             electronics: 'In 2021 a major power outage disrupted production at Samsung’s chip plant in Austin, Texas. Samsung cited it in its first-quarter results as a reason semiconductor earnings fell, and said the line was back to normal in the second quarter.',
             fmcg: 'In March 2021 the container ship Ever Given ran aground and blocked the Suez Canal for six days. Cargo that depended on that route had to wait or take the longer way round Africa.',
-            pharma: 'In 2017 Hurricane Maria disrupted Baxter’s production in Puerto Rico and worsened US shortages of some intravenous fluids. The FDA permitted temporary imports from the company’s plants in other countries.'
+            pharma: 'In 2017, after Hurricane Maria, reduced output at Baxter’s Puerto Rico facility worsened some existing US drug shortages. The FDA arranged temporary imports of an intravenous solution product and an antibiotic from Baxter sites abroad.'
         },
         // Entries with a source are real events; all others are shown as illustrative examples
         realWorldSource: {
             electronics: { label: 'Samsung Electronics, first-quarter 2021 results', url: 'https://news.samsung.com/global/samsung-electronics-announces-first-quarter-2021-results' },
             fmcg: { label: 'University of Gothenburg, on the cost of the Suez Canal blockage', url: 'https://gu.se/en/news/the-cost-of-the-suez-canal-blockage' },
-            pharma: { label: 'US Food and Drug Administration, statement on IV fluid shortages, 2017', url: 'https://www.fda.gov/news-events/press-announcements/statement-fda-commissioner-scott-gottlieb-md-efforts-address-impact-iv-fluid-shortages-following' }
+            pharma: { label: 'US Food and Drug Administration, testimony to Congress, 24 October 2017', url: 'https://www.fda.gov/news-events/congressional-testimony/examining-hhs-public-health-preparedness-and-response-2017-hurricane-season-10242017' }
         },
         turnsRange: [13, 16],
         activeNodes: ['supplier', 'ship']
