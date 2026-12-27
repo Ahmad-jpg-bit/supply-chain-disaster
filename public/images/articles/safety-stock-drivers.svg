@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" height="330" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="330" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">What makes the safety stock so large?</text>
+<text x="20" y="72" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Ups and downs in weekly sales</text>
+<rect x="20" y="84" width="67" height="40" rx="4" fill="#94a3b8"/>
+<text x="98" y="111" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">276</text>
+<text x="20" y="164" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Late and early deliveries</text>
+<rect x="20" y="176" width="450" height="40" rx="4" fill="#c2410c"/>
+<text x="480" y="203" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">1,843</text>
+<text x="20" y="264" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Safety stock now: 76 filters</text>
+<text x="20" y="294" font-size="18" font-weight="600" fill="#0f766e" text-anchor="start">With a supplier who is always on time: 28</text>
+</svg>

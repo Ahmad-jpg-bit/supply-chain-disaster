@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 476" width="560" height="476" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="476" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">One batch, from shelf to shelf</text>
+<rect x="20" y="48" width="520" height="64" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="40" y="76" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">Raw materials issued: 312.00 USD</text>
+<text x="40" y="102" font-size="18" font-weight="400" fill="#1e293b" text-anchor="start">oils, lye and fragrance for 600 bars</text>
+<path d="M280 114L280 134" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M280 134L284.8 124.1L275.2 124.1Z" fill="#475569"/>
+<rect x="20" y="138" width="520" height="64" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="40" y="166" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">WIP, drying: 408.00 USD</text>
+<text x="40" y="192" font-size="18" font-weight="400" fill="#1e293b" text-anchor="start">+ 96.00 labour and overhead. Still 600 bars</text>
+<path d="M280 204L280 224" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M280 224L284.8 214.1L275.2 214.1Z" fill="#475569"/>
+<rect x="20" y="228" width="520" height="64" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="40" y="256" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">Inspection: 24 rejected, 576 good</text>
+<text x="40" y="282" font-size="18" font-weight="400" fill="#1e293b" text-anchor="start">value stays at 408.00 USD</text>
+<path d="M280 294L280 314" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M280 314L284.8 304.1L275.2 304.1Z" fill="#475569"/>
+<rect x="20" y="318" width="520" height="64" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="40" y="346" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">Wrapping: + 118.40 USD</text>
+<text x="40" y="372" font-size="18" font-weight="400" fill="#1e293b" text-anchor="start">wrappers, labour and overhead</text>
+<path d="M280 384L280 398" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M280 398L284.8 388.1L275.2 388.1Z" fill="#475569"/>
+<rect x="20" y="400" width="520" height="64" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="40" y="428" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">Finished goods: 576 bars, 526.40 USD</text>
+<text x="40" y="454" font-size="18" font-weight="400" fill="#1e293b" text-anchor="start">0.91 USD for each good bar</text>
+</svg>

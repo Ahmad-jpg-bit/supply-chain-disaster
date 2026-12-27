@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="420" fill="#ffffff"/>
+<rect x="12" y="12" width="536" height="396" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="32" y="46" font-size="20" font-weight="700" fill="#134e4a" text-anchor="start">3. Full ERP</text>
+<text x="32" y="74" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">+ ledger, payables, receivables,</text>
+<text x="32" y="98" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">   approvals, several companies</text>
+<rect x="32" y="116" width="496" height="276" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="52" y="150" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="start">2. Operations platform</text>
+<text x="52" y="178" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">+ production, planning, warehouse work,</text>
+<text x="52" y="202" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">   many sales channels</text>
+<rect x="52" y="220" width="456" height="112" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="72" y="254" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">1. Inventory app</text>
+<text x="72" y="282" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">items, locations, counts, barcodes,</text>
+<text x="72" y="306" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">purchase and sales orders</text>
+<text x="52" y="372" font-size="16" font-weight="600" fill="#9a3412" text-anchor="start">Levels 1 and 2: accounts usually in separate software</text>
+</svg>

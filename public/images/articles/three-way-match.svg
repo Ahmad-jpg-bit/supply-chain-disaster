@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="420" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">Three documents, one payment</text>
+<rect x="20" y="52" width="164" height="130" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="102" y="82" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">Order</text>
+<text x="102" y="110" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">288 sleeves</text>
+<text x="102" y="138" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">3.20 each</text>
+<text x="102" y="166" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">921.60</text>
+<rect x="198" y="52" width="164" height="130" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="280" y="82" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">Receipt</text>
+<text x="280" y="110" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">264 sleeves</text>
+<text x="280" y="138" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">counted</text>
+<text x="280" y="166" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">at the door</text>
+<rect x="376" y="52" width="164" height="130" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="458" y="82" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">Invoice</text>
+<text x="458" y="110" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">288 sleeves</text>
+<text x="458" y="138" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">3.35 each</text>
+<text x="458" y="166" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">964.80</text>
+<path d="M102 186L220 216" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M220 216L211.6 208.9L209.2 218.2Z" fill="#475569"/>
+<path d="M280 186L280 216" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M280 216L284.8 206.1L275.2 206.1Z" fill="#475569"/>
+<rect x="20" y="220" width="520" height="60" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="280" y="257" font-size="20" font-weight="700" fill="#134e4a" text-anchor="middle">You owe 264 × 3.20 = 844.80 USD</text>
+<text x="20" y="318" font-size="18" font-weight="700" fill="#9a3412" text-anchor="start">In question: 964.80 − 844.80 = 120.00 USD</text>
+<text x="20" y="350" font-size="18" font-weight="400" fill="#1e293b" text-anchor="start">24 sleeves that never came × 3.35 = 80.40</text>
+<text x="20" y="378" font-size="18" font-weight="400" fill="#1e293b" text-anchor="start">264 sleeves × 0.15 price rise = 39.60</text>
+</svg>

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Z03B7JFE1"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2Z03B7JFE1');
+  </script>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>How to Manage Inventory Across Multiple Warehouses | Supply Chain Disaster</title>
+  <meta name="description" content="A working method for two or more stock locations: balances, goods in transit, reservations, transfer quantities, counts and a month-end check, with numbers." />
+  <link rel="canonical" href="https://www.supplychaindisaster.com/multi-warehouse-inventory-management" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Ahmad Faruqi" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.supplychaindisaster.com/multi-warehouse-inventory-management" />
+  <meta property="og:title" content="How to Manage Inventory Across Multiple Warehouses" />
+  <meta property="og:description" content="A working method for two or more stock locations: balances, goods in transit, reservations, transfer quantities, counts and a month-end check, with numbers." />
+  <meta property="og:image" content="https://www.supplychaindisaster.com/og-image.png" />
+  <meta property="og:site_name" content="Supply Chain Disaster" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:author" content="Ahmad Faruqi" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Manage Inventory Across Multiple Warehouses" />
+  <meta name="twitter:description" content="A working method for two or more stock locations: balances, goods in transit, reservations, transfer quantities, counts and a month-end check, with numbers." />
+  <meta name="twitter:image" content="https://www.supplychaindisaster.com/og-image.png" />
+
+  <!-- JSON-LD: BlogPosting -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Manage Inventory Across Multiple Warehouses",
+  "description": "A working method for two or more stock locations: balances, goods in transit, reservations, transfer quantities, counts and a month-end check, with numbers.",
+  "datePublished": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Ahmad Faruqi",
+    "url": "https://www.linkedin.com/in/ahmad-f-549063193"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Supply Chain Disaster",
+    "url": "https://www.supplychaindisaster.com/"
+  },
+  "url": "https://www.supplychaindisaster.com/multi-warehouse-inventory-management",
+  "mainEntityOfPage": "https://www.supplychaindisaster.com/multi-warehouse-inventory-management",
+  "keywords": [
+    "multi warehouse inventory management",
+    "inventory across multiple locations",
+    "stock transfer between warehouses",
+    "goods in transit inventory",
+    "multi location inventory"
+  ]
+}
+  </script>
+
+  <link rel="alternate" type="application/rss+xml" title="Supply Chain Disaster RSS Feed" href="/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-no-ai-cta>
+<div class="page-wrapper">
+  <div class="page-content">
+    <header class="article-header">
+      <a href="/blog" class="article-back-link">&#8592; Back to Blog</a>
+      <span class="article-tag">Inventory Management</span>
+      <h1>How to Manage Inventory Across Multiple Warehouses</h1>
+      <p class="article-subtitle">The second building does not double the work. It adds a new place for stock to hide: the road between them.</p>
+      <div class="article-meta">
+        <span>Published December 28, 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span>Ahmad Faruqi</span>
+        <span class="article-meta-sep">·</span>
+        <span>13 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+
+      <p>With one warehouse, "do we have it?" has one answer. With two, the honest reply is "yes, but not here". The system says 845 bags in total. The customer standing in your north branch can have 25 of them today.</p>
+
+      <p>Most trouble with a second location comes from treating it as more shelves in the first one. It needs its own balance, its own reorder level and its own counts. It also needs a clear answer for stock that has left one door and not yet reached the other.</p>
+
+      <p>This guide sets that up step by step, with one product followed all the way through. Everything works on a spreadsheet. The last sections explain when a spreadsheet stops being enough.</p>
+
+      <div class="skip-note"><strong>Disclosure:</strong> This guide names a few software products as examples of what to look for. We have not tested them. Details come from the vendors' own pages, read on 27 December 2026. There are no affiliate links here, and no vendor paid for or reviewed this page.</div>
+
+      <h2>Start with five numbers for every item and place</h2>
+
+      <p>Take a hypothetical pet supplies company with a main warehouse and a smaller one in the north. These are its figures for one product, a bag of dog food, on a Monday morning.</p>
+
+      <table>
+        <thead>
+          <tr><th></th><th>Main</th><th>North</th><th>In transit</th><th>Company</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>On hand: physically there</td><td>640</td><td>85</td><td>120</td><td>845</td></tr>
+          <tr><td>Reserved: promised to customers</td><td>210</td><td>60</td><td>–</td><td>270</td></tr>
+          <tr><td>Available: on hand − reserved</td><td>430</td><td>25</td><td>–</td><td>455</td></tr>
+        </tbody>
+      </table>
+
+      <p>The other two numbers point to the future: <strong>on order</strong> from suppliers, and <strong>inbound</strong> from another location. Here, 120 bags are inbound to North.</p>
+
+      <figure style="margin:1.5rem 0 2rem">
+        <img src="/images/articles/multi-warehouse-balances.svg" width="560" height="400" alt="One product in three places. Main holds 640 bags, 210 reserved and 430 available. A truck carries 120 bags to North. North holds 85 bags, 60 reserved and 25 available. The company owns 845 bags but can promise only 455 from the shelf today." style="max-width:100%;height:auto;display:block;margin:0 auto" />
+        <figcaption style="font-size:0.9rem;color:#475569;margin-top:0.6rem">The truck is a location too. Leave it out and 120 bags seem to vanish for four days.</figcaption>
+      </figure>
+
+      <p>See what happens if you skip the detail. The company owns 845 bags and has promised 270, so a quick look suggests 575 are free. But 120 of those are on a truck. If a website shows 575 and someone orders 500 for tomorrow, you will be making phone calls.</p>
+
+      <p><strong>Rule one:</strong> show customers and salespeople the available figure for the place that will ship, never the company total.</p>
+
+      <h2>Give the truck a balance of its own</h2>
+
+      <p>Many businesses record a transfer as one event. They subtract 120 from Main and add 120 to North when the truck leaves. For four days North appears to have stock that it cannot find. Others wait until arrival, and Main shows bags that are already gone.</p>
+
+      <p>The fix is simple. Create a location called In transit. Every transfer becomes two moves:</p>
+
+      <ol>
+        <li><strong>Ship:</strong> Main to In transit, on the day it leaves.</li>
+        <li><strong>Receive:</strong> In transit to North, for the quantity actually counted at the door.</li>
+      </ol>
+
+      <p>When the truck arrives, North counts 117 bags, not 120. It receives 117. The other three stay in In transit, where they are visible. Somebody now has a question to answer: were they never loaded, damaged on the way, or miscounted? With a one-step transfer, those three bags would have become a mystery shortage at North's next count.</p>
+
+      <p>Anything still in transit after the normal journey time plus two days should appear on a list with a name beside it. A list without an owner is only decoration.</p>
+
+      <h2>A move log you can build today</h2>
+
+      <p>You do not need software to do this well at a small scale. Use one table with a row for each movement. Do not type balances. Calculate them.</p>
+
+      <table>
+        <thead>
+          <tr><th>Move</th><th>From</th><th>To</th><th>Quantity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Opening count</td><td>Opening</td><td>Main</td><td>700</td></tr>
+          <tr><td>Opening count</td><td>Opening</td><td>North</td><td>130</td></tr>
+          <tr><td>Supplier delivery</td><td>Supplier</td><td>Main</td><td>240</td></tr>
+          <tr><td>Customer orders</td><td>Main</td><td>Customer</td><td>176</td></tr>
+          <tr><td>Customer orders</td><td>North</td><td>Customer</td><td>45</td></tr>
+          <tr><td>Transfer shipped</td><td>Main</td><td>In transit</td><td>120</td></tr>
+          <tr><td>Damaged bags written off</td><td>Main</td><td>Adjustment</td><td>4</td></tr>
+        </tbody>
+      </table>
+
+      <p>In Excel, make this a table named <em>Moves</em> with an extra SKU column. The balance for any place is everything that came in, minus everything that went out:</p>
+
+      <pre><code>=SUMIFS(Moves[Quantity],Moves[SKU],A2,Moves[To],"Main")
+ -SUMIFS(Moves[Quantity],Moves[SKU],A2,Moves[From],"Main")</code></pre>
+
+      <p>For Main: 700 + 240 − 176 − 120 − 4 = 640. For North: 130 − 45 = 85. For In transit: 120. All three match the first table. Microsoft explains the <a href="https://support.microsoft.com/en-us/excel/functions/sumifs-function" target="_blank" rel="noopener" data-resource-key="ms-sumifs" data-link-kind="source" data-placement="body">SUMIFS function</a> if you have not used it before, and our <a href="/excel-supply-chain-management">Excel guide</a> covers tables and lookups.</p>
+
+      <p>The beauty of From and To columns is that stock cannot disappear. Every bag that leaves one place must arrive in another, even if that place is called Adjustment.</p>
+
+      <h2>Reserve stock at one location, not in general</h2>
+
+      <p>A reservation should name the item, the quantity, the order <em>and the location</em>. If it does not name a location, two branches can each believe the other will ship.</p>
+
+      <p>Decide your allocation rule once, in writing. For example:</p>
+
+      <table>
+        <thead>
+          <tr><th>Situation</th><th>Rule</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>One site can fill the whole order</td><td>Use the closest one</td><td>One parcel, one freight charge</td></tr>
+          <tr><td>Only the far site can fill it all</td><td>Ship from there if it meets the promised date</td><td>Still one parcel</td></tr>
+          <tr><td>No site can fill it all</td><td>Ask the customer: split, or wait for a transfer?</td><td>Two parcels cost more, so make it a choice</td></tr>
+          <tr><td>Two orders want the last units</td><td>Earliest promised date wins</td><td>A rule prevents arguments</td></tr>
+          <tr><td>Stock is held for a key account</td><td>Reserve it openly, with an end date</td><td>Hidden stock is worse than no stock</td></tr>
+        </tbody>
+      </table>
+
+      <p>The end date matters. Reservations that never expire slowly turn available stock into untouchable stock. Review anything older than 30 days.</p>
+
+      <h2>How much should you transfer?</h2>
+
+      <p>Refilling a branch is the same problem as buying from a supplier. Your main warehouse is the supplier, and the truck is the lead time.</p>
+
+      <p>North sells about 18 bags a day. A transfer takes four days from request to shelf. The company wants 30 bags of safety stock there.</p>
+
+      <h3>Step 1: when to send</h3>
+
+      <p>Trigger level = 18 × 4 + 30 = <strong>102 bags</strong>.</p>
+
+      <p>Compare that with North's position, which includes what is already coming: 85 on hand − 60 reserved + 120 in transit = <strong>145</strong>. Since 145 is above 102, North needs no emergency transfer. Someone looking only at the 25 available bags would have sent another truck.</p>
+
+      <h3>Step 2: how much to send</h3>
+
+      <p>Suppose the truck runs once a week. What you send must last until the next truck has come and been unpacked: seven days plus four.</p>
+
+      <p>Target level = 18 × (7 + 4) + 30 = <strong>228 bags</strong>. Transfer = 228 − 145 = 83. Bags come in cases of 12, so send seven cases, or <strong>84</strong>.</p>
+
+      <h3>Step 3: can Main afford it?</h3>
+
+      <p>Main has 430 available. If it needs 250 to protect its own customers until the next supplier delivery, it can release 180. Sending 84 is fine. If it were not, you would have to decide which customers matter more this week. That is a management decision, so do not let a formula make it silently.</p>
+
+      <p>If you have not set safety stock before, work through <a href="/reorder-points-safety-stock-guide">reorder points and safety stock</a> first, then come back and do it for each location.</p>
+
+      <h2>Transfer it, or buy more?</h2>
+
+      <p>A transfer feels free because no invoice arrives. It is not. Someone picks, packs, drives, receives and shelves goods you already own.</p>
+
+      <table>
+        <thead>
+          <tr><th>Question</th><th>Transfer</th><th>Buy for the branch</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Does another site have more than it will sell soon?</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Is the item needed before the supplier can deliver?</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Is it bulky or cheap, so that moving it costs a large share of its value?</td><td>Rarely</td><td>Usually</td></tr>
+          <tr><td>Does the branch sell enough to meet the supplier's minimum?</td><td>Not needed</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+
+      <p>If you move the same item between the same two sites every week, look again at where you receive it. Perhaps the supplier should deliver part of the order straight to North.</p>
+
+      <h2>Do you need this item in both places?</h2>
+
+      <p>Every additional location needs its own safety stock, and that adds up faster than people expect.</p>
+
+      <p>Suppose each site holds 30 bags to cover ups and downs in demand. That is 60 in total. If all orders shipped from one site instead, the ups and downs of the two regions would partly cancel out. Under the usual textbook assumptions (similar variation at both sites, not linked to each other, same lead time), one shared buffer needs about 30 × √2, or 43 bags.</p>
+
+      <p>The saving is 17 bags on this item. Across 800 items it can be a lot of cash. So stock fast sellers in both places and keep slow ones in one. Customers can wait a day for something you sell twice a month.</p>
+
+      <h2>Receiving and counting at each site</h2>
+
+      <p>Use the same steps at every door:</p>
+
+      <ol>
+        <li>Count before you compare with the document. People who see "120" tend to find 120.</li>
+        <li>Receive what arrived, not what was expected.</li>
+        <li>Put damaged goods in a marked area with its own location code, so they are not sold.</li>
+        <li>Record the move before the goods reach the shelf.</li>
+      </ol>
+
+      <p>Then count a few items at every location each week. Count stock in transit as well, by checking open transfers against the driver's paperwork. If one item is counted at both sites, do it on the same day, and hold transfers of that item until both counts are finished. Otherwise the same bag can be counted twice, or not at all.</p>
+
+      <p>Keep accuracy scores separate. A company average of 94% can hide a main warehouse at 98% and a branch at 80%. Our guide to <a href="/inventory-accuracy-stock-discrepancies">improving inventory accuracy</a> shows how to calculate the score and find causes.</p>
+
+      <h2>The month-end check</h2>
+
+      <p>For each location, this must be true:</p>
+
+      <p><strong>Opening + received + transfers in − shipped − transfers out ± adjustments = closing</strong></p>
+
+      <p>Then run three company-wide checks:</p>
+
+      <ul>
+        <li><strong>Transfers balance.</strong> Total transfers out equal total transfers in plus whatever is still on the road. Here, 120 out = 0 in + 120 in transit.</li>
+        <li><strong>The total agrees.</strong> Main + North + In transit = 845, the same as opening stock 830 + 240 received − 221 shipped − 4 written off.</li>
+        <li><strong>The accounts agree.</strong> Stock value in your system matches the books. Goods in transit between your own sites are still yours, so they stay in the value.</li>
+      </ul>
+
+      <p>If the second check fails, look for a transfer received twice or never received. That is where most of these differences start.</p>
+
+      <h2>Mistakes that get expensive</h2>
+
+      <table>
+        <thead>
+          <tr><th>Mistake</th><th>What follows</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Reordering from suppliers for each site alone</td><td>You buy 200 bags for North while 400 sit unsold at Main</td></tr>
+          <tr><td>Different item codes at different sites</td><td>Totals are wrong and nobody can prove it</td></tr>
+          <tr><td>Phone-call transfers with no document</td><td>Both sites believe the other one has the goods</td></tr>
+          <tr><td>One safety stock figure copied to every site</td><td>Too much in the quiet branch, too little in the busy one</td></tr>
+          <tr><td>Using adjustments to close open transfers</td><td>Real losses are hidden inside "corrections"</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Set it up in four weeks</h2>
+
+      <ul>
+        <li><strong>Week 1.</strong> Agree one item list and one unit for each item. Name every location, including In transit, Quarantine and Returns.</li>
+        <li><strong>Week 2.</strong> Count both sites on the same day and load opening balances. Start the move log.</li>
+        <li><strong>Week 3.</strong> Set trigger and target levels for your 20 fastest items at each site. Run one planned transfer day.</li>
+        <li><strong>Week 4.</strong> Start weekly counts. Do the month-end check. Review everything that spent too long in transit.</li>
+      </ul>
+
+      <h3>Five figures to watch</h3>
+
+      <ul>
+        <li><strong>Transfer accuracy:</strong> units received ÷ units shipped. Here 117 ÷ 120 = 97.5%.</li>
+        <li><strong>Transfers open too long:</strong> how many, and how old.</li>
+        <li><strong>Orders split across sites:</strong> a rising number means stock is in the wrong place.</li>
+        <li><strong>Emergency transfers:</strong> each one is a planning failure you paid freight for.</li>
+        <li><strong>Record accuracy by location.</strong></li>
+      </ul>
+
+      <h2>When a spreadsheet is no longer enough</h2>
+
+      <p>Consider software when two sites need to edit stock at the same moment, when online orders arrive faster than someone can type, or when you have a third location. Lot numbers and expiry dates at several sites are another strong signal.</p>
+
+      <p>Whatever you look at, check these points in a live demo:</p>
+
+      <ul>
+        <li><strong>Transfers have a middle state.</strong> <a href="https://www.inflowinventory.com/support/cloud/how-do-i-transfer-stock-between-locations" target="_blank" rel="noopener" data-resource-key="inflow-transfer" data-link-kind="source" data-placement="body">inFlow</a>, <a href="https://support.katanamrp.com/en/articles/5966914-what-is-a-stock-transfer" target="_blank" rel="noopener" data-resource-key="katana-transfer" data-link-kind="source" data-placement="body">Katana</a> and <a href="https://help.core.cin7.com/hc/en-us/articles/9034487790095-Stock-transfers" target="_blank" rel="noopener" data-resource-key="cin7-transfer" data-link-kind="source" data-placement="body">Cin7 Core</a> all document an "in transit" status. Fishbowl's cloud product listed transfer orders as coming soon when we looked.</li>
+        <li><strong>You can receive less than was sent.</strong> Ask what happens to the difference. In Katana's help, quantities are locked once a transfer is on its way, so ask how a short delivery is recorded.</li>
+        <li><strong>Reorder levels exist for each location,</strong> and a refill can be a transfer as well as a purchase.</li>
+        <li><strong>The mobile app works at every site.</strong> Some plans limit it to one.</li>
+      </ul>
+
+      <p>Our <a href="/inventory-management-software-small-business">small business software guide</a> compares location limits and prices. If you only need better scanning, see <a href="/barcode-inventory-management-implementation">how to introduce barcodes</a>.</p>
+
+      <div class="mission-briefing">
+        <p class="mission-briefing-label">Mission Briefing — Command Center</p>
+        <h2>Too Much Here, Nothing There</h2>
+        <p>Supply Chain Disaster asks you to place stock before you know where the trouble will be. FMCG Chapter 1 is free, with no account needed.</p>
+        <a href="/play" class="mission-btn">Play the first crisis &rarr;</a>
+      </div>
+
+      <h2>Where to begin tomorrow</h2>
+
+      <p>Create the In transit location. It takes five minutes, and it is the change that exposes the most. Then list every transfer you believe is on the road and ring both sites. If they disagree about even one, you have found the first thing to fix.</p>
+
+      <h2>Sources</h2>
+
+      <p>The pet supplies company and all quantities are invented for the example. Software pages were read on 27 December 2026.</p>
+
+      <ul>
+        <li>Stock transfer documentation: <a href="https://www.inflowinventory.com/support/cloud/how-do-i-transfer-stock-between-locations" target="_blank" rel="noopener" data-resource-key="inflow-transfer" data-link-kind="source" data-placement="source-list">inFlow</a>, <a href="https://support.katanamrp.com/en/articles/5966913-how-to-create-a-stock-transfer" target="_blank" rel="noopener" data-resource-key="katana-transfer-create" data-link-kind="source" data-placement="source-list">Katana</a>, <a href="https://help.core.cin7.com/hc/en-us/articles/9034487790095-Stock-transfers" target="_blank" rel="noopener" data-resource-key="cin7-transfer" data-link-kind="source" data-placement="source-list">Cin7 Core</a>, <a href="https://www.fishbowl.ai/pricing" target="_blank" rel="noopener" data-resource-key="fishbowl-pricing" data-link-kind="source" data-placement="source-list">Fishbowl plan table</a>.</li>
+        <li>Counting practice: <a href="https://www.gao.gov/products/gao-02-447g" target="_blank" rel="noopener" data-resource-key="gao-counts" data-link-kind="source" data-placement="source-list">US Government Accountability Office guide to physical counts</a>, which covers blind counts and controlling movements during a count.</li>
+        <li>Formula: <a href="https://support.microsoft.com/en-us/excel/functions/sumifs-function" target="_blank" rel="noopener" data-resource-key="ms-sumifs" data-link-kind="source" data-placement="source-list">Microsoft SUMIFS</a>.</li>
+      </ul>
+
+    </article>
+
+    <footer class="page-footer">
+      <p>&copy; 2026 Supply Chain Disaster. Built to teach supply chain strategy through play. &nbsp;&middot;&nbsp; <a href="/rss.xml" title="RSS Feed">RSS Feed</a></p>
+    </footer>
+
+  </div>
+</div>
+<script type="module" src="/src/blog.js"></script>
+</body>
+</html>

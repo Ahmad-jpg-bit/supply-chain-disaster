@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" width="560" height="350" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="350" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">40 confirmed errors, by cause</text>
+<text x="20" y="79" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Receiving</text>
+<rect x="190" y="54" width="294" height="36" rx="4" fill="#0f766e"/>
+<text x="494" y="79" font-size="18" font-weight="700" fill="#1e293b" text-anchor="start">14</text>
+<text x="20" y="127" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Unrecorded move</text>
+<rect x="190" y="102" width="210" height="36" rx="4" fill="#0f766e"/>
+<text x="410" y="127" font-size="18" font-weight="700" fill="#1e293b" text-anchor="start">10</text>
+<text x="20" y="175" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Picking</text>
+<rect x="190" y="150" width="147" height="36" rx="4" fill="#94a3b8"/>
+<text x="347" y="175" font-size="18" font-weight="700" fill="#1e293b" text-anchor="start">7</text>
+<text x="20" y="223" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Unit of measure</text>
+<rect x="190" y="198" width="105" height="36" rx="4" fill="#94a3b8"/>
+<text x="305" y="223" font-size="18" font-weight="700" fill="#1e293b" text-anchor="start">5</text>
+<text x="20" y="271" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Damage</text>
+<rect x="190" y="246" width="84" height="36" rx="4" fill="#94a3b8"/>
+<text x="284" y="271" font-size="18" font-weight="700" fill="#1e293b" text-anchor="start">4</text>
+<text x="20" y="326" font-size="18" font-weight="600" fill="#0f766e" text-anchor="start">The top two causes: 24 of 40, or 60%</text>
+</svg>

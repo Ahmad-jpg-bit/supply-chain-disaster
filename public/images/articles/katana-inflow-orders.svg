@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="400" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">The same chilli mash, seen two ways</text>
+<text x="20" y="66" font-size="18" font-weight="700" fill="#475569" text-anchor="start">By item</text>
+<rect x="20" y="78" width="520" height="80" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="40" y="110" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">55 on hand + 60 expected − 100 needed</text>
+<text x="40" y="140" font-size="18" font-weight="400" fill="#1e293b" text-anchor="start">= 15 kg left over. Nothing to buy.</text>
+<text x="20" y="196" font-size="18" font-weight="700" fill="#475569" text-anchor="start">By order, with A ranked first</text>
+<rect x="20" y="208" width="520" height="76" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="40" y="240" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Order A, due Friday: needs 40 kg</text>
+<text x="40" y="268" font-size="18" font-weight="600" fill="#0f766e" text-anchor="start">40 kg on the shelf. Start today.</text>
+<rect x="20" y="298" width="520" height="84" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="40" y="330" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Order B, due in three weeks: needs 60 kg</text>
+<text x="40" y="360" font-size="18" font-weight="600" fill="#9a3412" text-anchor="start">15 kg now, 45 kg from next Wednesday. Wait.</text>
+</svg>

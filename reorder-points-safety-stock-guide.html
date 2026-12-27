@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Z03B7JFE1"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2Z03B7JFE1');
+  </script>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>How to Set Reorder Points and Safety Stock | Supply Chain Disaster</title>
+  <meta name="description" content="Turn 12 weeks of sales and six deliveries into a reorder point you can defend. Two methods, worked numbers, and the items where the formula misleads you." />
+  <link rel="canonical" href="https://www.supplychaindisaster.com/reorder-points-safety-stock-guide" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Ahmad Faruqi" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.supplychaindisaster.com/reorder-points-safety-stock-guide" />
+  <meta property="og:title" content="How to Set Reorder Points and Safety Stock for Your Business" />
+  <meta property="og:description" content="Turn 12 weeks of sales and six deliveries into a reorder point you can defend. Two methods, worked numbers, and the items where the formula misleads you." />
+  <meta property="og:image" content="https://www.supplychaindisaster.com/og-image.png" />
+  <meta property="og:site_name" content="Supply Chain Disaster" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:author" content="Ahmad Faruqi" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Set Reorder Points and Safety Stock for Your Business" />
+  <meta name="twitter:description" content="Turn 12 weeks of sales and six deliveries into a reorder point you can defend. Two methods, worked numbers, and the items where the formula misleads you." />
+  <meta name="twitter:image" content="https://www.supplychaindisaster.com/og-image.png" />
+
+  <!-- JSON-LD: BlogPosting -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Set Reorder Points and Safety Stock for Your Business",
+  "description": "Turn 12 weeks of sales and six deliveries into a reorder point you can defend. Two methods, worked numbers, and the items where the formula misleads you.",
+  "datePublished": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Ahmad Faruqi",
+    "url": "https://www.linkedin.com/in/ahmad-f-549063193"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Supply Chain Disaster",
+    "url": "https://www.supplychaindisaster.com/"
+  },
+  "url": "https://www.supplychaindisaster.com/reorder-points-safety-stock-guide",
+  "mainEntityOfPage": "https://www.supplychaindisaster.com/reorder-points-safety-stock-guide",
+  "keywords": [
+    "reorder point",
+    "safety stock",
+    "how to calculate reorder point",
+    "safety stock formula lead time variability",
+    "min max inventory levels"
+  ]
+}
+  </script>
+
+  <link rel="alternate" type="application/rss+xml" title="Supply Chain Disaster RSS Feed" href="/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-no-ai-cta>
+<div class="page-wrapper">
+  <div class="page-content">
+    <header class="article-header">
+      <a href="/blog" class="article-back-link">&#8592; Back to Blog</a>
+      <span class="article-tag">Inventory Management</span>
+      <h1>How to Set Reorder Points and Safety Stock for Your Business</h1>
+      <p class="article-subtitle">Two numbers for each item: when to order, and how much bad luck you want to be ready for.</p>
+      <div class="article-meta">
+        <span>Published December 28, 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span>Ahmad Faruqi</span>
+        <span class="article-meta-sep">·</span>
+        <span>13 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+
+      <p>You reorder when the shelf looks low. Most of the time it works. Then a delivery comes two weeks late, or a customer takes three times the usual amount, and you are out of your best seller while the shelf beside it is full of something nobody wants.</p>
+
+      <p>A reorder point replaces "looks low" with a number. When stock falls to that number, you order. Safety stock is the part of the number that protects you when sales or suppliers misbehave.</p>
+
+      <p>You need no software and no statistics degree. You need 12 weeks of sales, the dates of your last few deliveries and about 20 minutes for your first item. We will use one hypothetical product, a replacement water filter that costs you 22 USD.</p>
+
+      <div class="skip-note"><strong>Disclosure:</strong> This guide names a few software products as examples of what to look for. We have not tested them. Details come from the vendors' own pages, read on 27 December 2026. There are no affiliate links here, and no vendor paid for or reviewed this page.</div>
+
+      <h2>The idea in one line</h2>
+
+      <p><strong>Reorder point = what you expect to sell while you wait + safety stock</strong></p>
+
+      <p>The waiting time is the lead time. It runs from the moment you notice you should order to the moment the goods are on the shelf, checked and ready to sell. It includes the two days the order waits for approval and the day the boxes stand in receiving. The supplier's "three weeks" is only part of it. Our <a href="/lead-time-calculator">lead time calculator</a> helps you add up the pieces.</p>
+
+      <h2>Step 1: collect two short lists</h2>
+
+      <p><strong>Weekly sales, last 12 weeks:</strong> 42, 55, 38, 61, 47, 50, 35, 58, 44, 53, 40, 53.</p>
+
+      <p><strong>Lead time in weeks, last six orders:</strong> 3, 4, 3, 5, 4, 5.</p>
+
+      <p>Clean them before you use them:</p>
+
+      <ul>
+        <li>If you were out of stock for a week, do not write zero. Nobody could buy it. Leave that week out or estimate it.</li>
+        <li>If one customer placed a once-in-a-lifetime order, take it out and make a note.</li>
+        <li>Use the date goods became sellable, not the date on the supplier's invoice.</li>
+      </ul>
+
+      <p>From the lists: average sales are 576 ÷ 12 = <strong>48 a week</strong>. Average lead time is 24 ÷ 6 = <strong>4 weeks</strong>. So you expect to sell 48 × 4 = <strong>192 filters</strong> while you wait.</p>
+
+      <p>If you ordered at exactly 192, you would run out about half the time. Safety stock deals with that.</p>
+
+      <h2>Step 2: choose a method</h2>
+
+      <h3>Method A: the worst case you have seen</h3>
+
+      <p>Multiply your highest weekly sales by your longest lead time. Then take away the average case.</p>
+
+      <p>61 × 5 = 305. Minus 192 gives a safety stock of <strong>113</strong> and a reorder point of <strong>305</strong>.</p>
+
+      <p>This needs only simple arithmetic, and you can explain it to anyone. Its weakness is that it assumes the best sales week repeats for five weeks in a row during the slowest delivery. That is cautious, and caution costs cash. Use it when you have little data or the item is cheap.</p>
+
+      <h3>Method B: use the normal ups and downs</h3>
+
+      <p>This method measures how much sales and lead time usually vary. In Excel, <code>=STDEV.S()</code> does it for a list of numbers. For the filter:</p>
+
+      <ul>
+        <li>weekly sales vary by about 8.3 units (standard deviation);</li>
+        <li>lead time varies by about 0.89 weeks.</li>
+      </ul>
+
+      <p>Next, choose how often you accept running out. A 95% <strong>cycle service level</strong> means that in 95 of 100 order cycles you do not run out before the delivery arrives. Statistics tables turn 95% into a multiplier, called z, of 1.65.</p>
+
+      <p>Then:</p>
+
+      <p><strong>Safety stock = z × √(lead time × sales variation² + average sales² × lead time variation²)</strong></p>
+
+      <table>
+        <thead>
+          <tr><th>Part</th><th>Calculation</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>From sales ups and downs</td><td>4 × 8.30²</td><td>276</td></tr>
+          <tr><td>From late deliveries</td><td>48² × 0.89²</td><td>1,843</td></tr>
+          <tr><td>Square root of the sum</td><td>√2,119</td><td>46.0</td></tr>
+          <tr><td>Safety stock</td><td>1.65 × 46.0, rounded up</td><td>76</td></tr>
+          <tr><td>Reorder point</td><td>192 + 76</td><td>268</td></tr>
+        </tbody>
+      </table>
+
+      <p>The table uses unrounded inputs, so a pocket calculator with 0.89 will give a slightly different figure. Our <a href="/excel-supply-chain-management">Excel guide</a> has the same formula as a ready-made spreadsheet cell.</p>
+
+      <p>Method B needs 37 fewer filters than Method A. At 22 USD each, that is 814 USD not sitting on a shelf, for one item.</p>
+
+      <h2>Step 3: see what is driving the number</h2>
+
+      <p>Look at the two parts again. Sales variation contributes 276. Late deliveries contribute 1,843.</p>
+
+      <figure style="margin:1.5rem 0 2rem">
+        <img src="/images/articles/safety-stock-drivers.svg" width="560" height="330" alt="Two bars showing what drives safety stock for the water filter. Variation in weekly sales contributes 276. Variation in supplier lead time contributes 1,843, almost seven times as much. With a perfectly reliable supplier, safety stock would fall from 76 to 28 filters." style="max-width:100%;height:auto;display:block;margin:0 auto" />
+        <figcaption style="font-size:0.9rem;color:#475569;margin-top:0.6rem">Most of this safety stock pays for an unreliable supplier, not for unpredictable customers.</figcaption>
+      </figure>
+
+      <p>Almost seven times as much of the uncertainty comes from the supplier. If deliveries always took exactly four weeks, you would need 1.65 × 8.30 × √4 = 27.4, so 28 filters. You are holding 48 extra units, worth 1,056 USD, because of late trucks.</p>
+
+      <p>That changes the conversation. A better sales forecast would hardly help. A supplier who keeps dates would. So would ordering earlier in the month, or a second source nearby. This one calculation can tell you where to spend your time.</p>
+
+      <h2>Step 4: choose the service level with money in mind</h2>
+
+      <p>Higher protection gets expensive quickly near the top.</p>
+
+      <table>
+        <thead>
+          <tr><th>Cycle service level</th><th>z</th><th>Safety stock</th><th>Cash tied up</th><th>Expect to run out about</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>90%</td><td>1.28</td><td>59</td><td>1,298 USD</td><td>Once in 10 orders</td></tr>
+          <tr><td>95%</td><td>1.65</td><td>76</td><td>1,672 USD</td><td>Once in 20 orders</td></tr>
+          <tr><td>98%</td><td>2.05</td><td>95</td><td>2,090 USD</td><td>Once in 50 orders</td></tr>
+          <tr><td>99%</td><td>2.33</td><td>108</td><td>2,376 USD</td><td>Once in 100 orders</td></tr>
+        </tbody>
+      </table>
+
+      <p>If you order this filter about 12 times a year, 95% means a stockout roughly every 20 months. 99% means one roughly every eight years, for another 704 USD of stock. Which is right depends on what happens when you run out.</p>
+
+      <ul>
+        <li><strong>Choose higher</strong> if customers leave, a production line stops or safety is involved.</li>
+        <li><strong>Choose lower</strong> if customers will wait, a substitute exists or the item goes out of date.</li>
+      </ul>
+
+      <p>Do not give every product 99%. Use two or three levels, and spend your cash on the items that would hurt.</p>
+
+      <p>One caution about words. Cycle service level counts order cycles, not units. A 95% level does not mean 5% of customers go home empty-handed. The share of demand you fill from stock, called fill rate, is usually higher, as <a href="https://scm.ncsu.edu/scm-articles/article/reorder-point-formula-inventory-management-models-a-tutorial" target="_blank" rel="noopener" data-resource-key="ncsu-rop" data-link-kind="source" data-placement="body">NC State University explains</a>. If a supplier or a program quotes "service level", ask which one it means.</p>
+
+      <h2>Step 5: compare with the right stock figure</h2>
+
+      <p>Your reorder point is 268. This morning there are 190 filters on the shelf. Should you order?</p>
+
+      <p>Not necessarily. You also have 120 on order and 15 promised to customers who are waiting. The number to compare is your <strong>inventory position</strong>:</p>
+
+      <p>190 on hand + 120 on order − 15 owed = <strong>295</strong></p>
+
+      <p>295 is above 268, so wait. People who look only at the shelf order again every morning until the first delivery arrives, and then wonder where all the stock came from.</p>
+
+      <h2>If you order on a fixed day</h2>
+
+      <p>Many small businesses do not watch stock all day. They order every second Monday. Then your buffer must cover the wait <em>plus</em> the two weeks until your next chance to order.</p>
+
+      <p>Instead of a trigger, use a target:</p>
+
+      <ul>
+        <li>Time to cover: 4 weeks lead time + 2 weeks between orders = 6 weeks.</li>
+        <li>Expected sales: 48 × 6 = 288.</li>
+        <li>Safety stock over six weeks: 1.65 × √(6 × 8.30² + 1,843) = 78.4, so 79.</li>
+        <li>Target level: 288 + 79 = <strong>367</strong>.</li>
+      </ul>
+
+      <p>On Monday your position is 295, so order 367 − 295 = <strong>72</strong>. If the supplier only accepts orders of 100, order 100. You will start the next period 28 above target, which is fine for a filter and not for fresh food.</p>
+
+      <h2>When the formula misleads you</h2>
+
+      <p>Method B assumes regular sales that vary around a steady average. Several kinds of item break that assumption.</p>
+
+      <h3>Slow and lumpy items</h3>
+
+      <p>Suppose a pump sold 0, 0, 6, 0, 0, 0, 8, 0, 0, 5, 0, 0 over 12 weeks. With a steady four-week lead time and a 95% target, the formula gives a reorder point of 17. Yet the most you sold in any four weeks in a row was 13.</p>
+
+      <p>For items like this, look at real blocks of time. Write down the total for each four-week window and cover the largest one you want to be ready for. Forecasters have special methods for this pattern, such as <a href="https://otexts.com/fpp3/practical.html#sec-counts" target="_blank" rel="noopener" data-resource-key="fpp3-croston" data-link-kind="source" data-placement="body">Croston's method</a>, but that same textbook warns that its forecasts are biased. For an expensive pump, asking the three customers who buy it may beat any formula.</p>
+
+      <h3>Seasonal items</h3>
+      <p>Twelve weeks that end in August tell you nothing useful about December. Use the same season last year, adjusted for growth, and change the reorder point before the season starts. "Before" means at least one lead time earlier.</p>
+
+      <h3>New items</h3>
+      <p>There is no history. Borrow from a similar product, order small, and review every two weeks. Write down that the number is a guess, so nobody treats it as a fact later.</p>
+
+      <h3>Items that expire or go out of fashion</h3>
+      <p>Extra safety stock can turn into waste. Check that the total you would hold can be sold within its shelf life. If not, accept a lower service level and order more often.</p>
+
+      <h3>Growing or shrinking sales</h3>
+      <p>An average of the last 12 weeks is always late when sales are climbing. Use the last four to six weeks, or your forecast, for the expected part.</p>
+
+      <h3>One supplier, one factory, one port</h3>
+      <p>The formula covers normal delays. It does not cover a fire, a strike or a closed border. That is a question of <a href="/adaptive-inventory-policies">risk and alternative sources</a>, not standard deviations.</p>
+
+      <h2>Which method for which item?</h2>
+
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Method</th><th>Review</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Steady seller, important</td><td>B, 95% to 98%</td><td>Monthly</td></tr>
+          <tr><td>Steady seller, cheap</td><td>A</td><td>Twice a year</td></tr>
+          <tr><td>Slow or lumpy, expensive</td><td>Largest block of demand, or order on request</td><td>Quarterly</td></tr>
+          <tr><td>Seasonal</td><td>B with last season's data</td><td>Before each season</td></tr>
+          <tr><td>New</td><td>Small order and a written guess</td><td>Every two weeks</td></tr>
+          <tr><td>Short shelf life</td><td>B at 90%, checked against expiry</td><td>Weekly</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Mistakes that cost the most</h2>
+
+      <table>
+        <thead>
+          <tr><th>Mistake</th><th>What happens</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Using "two weeks of stock" for everything</td><td>Too much of the reliable items, too little of the risky ones</td></tr>
+          <tr><td>Mixing days and weeks</td><td>Safety stock is wrong by a factor of more than two</td></tr>
+          <tr><td>Using the promised lead time, not the real one</td><td>You run out while the order is "on its way"</td></tr>
+          <tr><td>Setting levels once and forgetting them</td><td>Last year's bestseller fills this year's shelf</td></tr>
+          <tr><td>Raising safety stock after every stockout</td><td>Stock only ever goes up, and the cause is never found</td></tr>
+          <tr><td>Good formulas on bad stock records</td><td>The right order at the wrong time</td></tr>
+        </tbody>
+      </table>
+
+      <p>If your records are often wrong, <a href="/inventory-accuracy-stock-discrepancies">fix them first</a>. A reorder point can only react to the balance it is given.</p>
+
+      <h2>What software does with your numbers</h2>
+
+      <p>Most inventory systems let you type in a reorder point and then alert you. Some will suggest one. Ask how it is worked out, because the methods are not the same.</p>
+
+      <p>Katana, for example, publishes <a href="https://support.katanamrp.com/en/articles/15552497-ai-replenishment-s-safety-stock-formula-and-recommendations" target="_blank" rel="noopener" data-resource-key="katana-safety-stock" data-link-kind="source" data-placement="body">the formula behind its AI replenishment tool</a>. It calculates three figures and uses the largest: a statistical one with z at 1.65, one for slow sellers, and a floor of seven days of sales. Sensible, but the variation of supplier lead time, which was the biggest driver in our example, does not appear in that formula. inFlow offers <a href="https://www.inflowinventory.com/support/cloud/is-there-a-way-to-reorder-items-that-are-low-in-stock" target="_blank" rel="noopener" data-resource-key="inflow-reorder" data-link-kind="source" data-placement="body">a report that recommends reorder points</a>, and its reorder list compares them with stock after open orders.</p>
+
+      <p>So whatever you use, calculate five items by hand and compare. If you cannot explain the difference, ask the vendor. A spreadsheet can do all of this for a few hundred items. Move on when you have several locations, several people buying, or <a href="/automated-purchase-orders-inventory-replenishment">want orders drafted for you</a>.</p>
+
+      <h2>Your checklist</h2>
+
+      <ol>
+        <li>List your 20 most important items.</li>
+        <li>For each, collect 12 weeks of sales and the last six real lead times.</li>
+        <li>Mark items that are seasonal, new, lumpy or short-lived.</li>
+        <li>Calculate Method B for the steady ones and Method A for the rest where it fits.</li>
+        <li>Check which part is bigger: sales or lead time.</li>
+        <li>Compare with your current levels, and change the five largest gaps first.</li>
+        <li>Put a review date beside every number.</li>
+      </ol>
+
+      <h3>How to know if it is working</h3>
+      <ul>
+        <li>Stockouts per month on the 20 items.</li>
+        <li>Average days late, by supplier.</li>
+        <li>Stock value of the 20 items.</li>
+        <li>Rush orders and extra freight.</li>
+      </ul>
+
+      <p>Watch the first and third together. Fewer stockouts with the same stock value means your numbers are better. Fewer stockouts with far more stock means you only bought peace of mind.</p>
+
+      <div class="mission-briefing">
+        <p class="mission-briefing-label">Mission Briefing — Command Center</p>
+        <h2>Set a Level, Then Meet Reality</h2>
+        <p>Supply Chain Disaster gives you demand that moves and deliveries that slip. Order too much or too little and see the cost. FMCG Chapter 1 is free, with no account needed.</p>
+        <a href="/play" class="mission-btn">Play the first crisis &rarr;</a>
+      </div>
+
+      <h2>One last thought</h2>
+
+      <p>Safety stock is a price you pay for uncertainty. When the number looks too high, the first question should not be "can we risk less?" It should be "what is making this so uncertain, and who can we call?"</p>
+
+      <h2>Sources</h2>
+
+      <p>The filter, the pump and all sales and delivery figures are invented. The formula assumes that sales and lead times vary independently and follow roughly normal patterns. Pages were read on 27 December 2026.</p>
+
+      <ul>
+        <li><a href="https://scm.ncsu.edu/scm-articles/article/safety-stock-analysis-inventory-management-models-a-tutorial" target="_blank" rel="noopener" data-resource-key="ncsu-ss" data-link-kind="source" data-placement="source-list">Safety stock tutorial</a> and <a href="https://scm.ncsu.edu/scm-articles/article/reorder-point-formula-inventory-management-models-a-tutorial" target="_blank" rel="noopener" data-resource-key="ncsu-rop" data-link-kind="source" data-placement="source-list">reorder point tutorial</a>, NC State University Supply Chain Resource Cooperative.</li>
+        <li><a href="https://otexts.com/fpp3/practical.html#sec-counts" target="_blank" rel="noopener" data-resource-key="fpp3-croston" data-link-kind="source" data-placement="source-list">Time series of counts</a>, in <em>Forecasting: Principles and Practice</em>, R. Hyndman and G. Athanasopoulos.</li>
+        <li><a href="https://support.katanamrp.com/en/articles/15552497-ai-replenishment-s-safety-stock-formula-and-recommendations" target="_blank" rel="noopener" data-resource-key="katana-safety-stock" data-link-kind="source" data-placement="source-list">Safety stock formula</a>, Katana help centre.</li>
+      </ul>
+
+    </article>
+
+    <footer class="page-footer">
+      <p>&copy; 2026 Supply Chain Disaster. Built to teach supply chain strategy through play. &nbsp;&middot;&nbsp; <a href="/rss.xml" title="RSS Feed">RSS Feed</a></p>
+    </footer>
+
+  </div>
+</div>
+<script type="module" src="/src/blog.js"></script>
+</body>
+</html>

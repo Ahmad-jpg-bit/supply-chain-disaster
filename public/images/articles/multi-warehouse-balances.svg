@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="400" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">One product, three places, 845 bags</text>
+<rect x="20" y="52" width="250" height="160" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="145" y="84" font-size="19" font-weight="700" fill="#1e293b" text-anchor="middle">Main</text>
+<text x="145" y="116" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">640 on hand</text>
+<text x="145" y="144" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">− 210 reserved</text>
+<text x="145" y="186" font-size="20" font-weight="700" fill="#0f766e" text-anchor="middle">430 available</text>
+<rect x="290" y="52" width="250" height="160" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="415" y="84" font-size="19" font-weight="700" fill="#1e293b" text-anchor="middle">North</text>
+<text x="415" y="116" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">85 on hand</text>
+<text x="415" y="144" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">− 60 reserved</text>
+<text x="415" y="186" font-size="20" font-weight="700" fill="#0f766e" text-anchor="middle">25 available</text>
+<rect x="130" y="254" width="300" height="72" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="280" y="284" font-size="19" font-weight="700" fill="#1e293b" text-anchor="middle">In transit to North</text>
+<text x="280" y="312" font-size="16" font-weight="400" fill="#9a3412" text-anchor="middle">120 bags, nobody can sell them yet</text>
+<path d="M100 216L160 250" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M160 250L153.7 241.0L149.0 249.3Z" fill="#475569"/>
+<path d="M400 250L460 218" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M460 218L449.0 218.4L453.5 226.9Z" fill="#475569"/>
+<text x="20" y="362" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Owned: 640 + 85 + 120 = 845</text>
+<text x="20" y="388" font-size="18" font-weight="600" fill="#0f766e" text-anchor="start">Can be promised today: 430 + 25 = 455</text>
+</svg>

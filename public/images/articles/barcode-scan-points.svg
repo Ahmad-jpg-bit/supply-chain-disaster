@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520" width="560" height="520" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="520" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">Six moments to scan</text>
+<rect x="20" y="48" width="520" height="60" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="40" y="86" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">1. Receiving</text>
+<text x="195" y="86" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">purchase order, then each carton</text>
+<path d="M280 109L280 124" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M280 124L284.8 114.1L275.2 114.1Z" fill="#475569"/>
+<rect x="20" y="126" width="520" height="60" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="40" y="164" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">2. Put-away</text>
+<text x="195" y="164" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">item, then shelf</text>
+<path d="M280 187L280 202" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M280 202L284.8 192.1L275.2 192.1Z" fill="#475569"/>
+<rect x="20" y="204" width="520" height="60" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="40" y="242" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">3. Picking</text>
+<text x="195" y="242" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">shelf, then item</text>
+<path d="M280 265L280 280" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M280 280L284.8 270.1L275.2 270.1Z" fill="#475569"/>
+<rect x="20" y="282" width="520" height="60" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="40" y="320" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">4. Dispatch</text>
+<text x="195" y="320" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">order, then parcel label</text>
+<rect x="20" y="360" width="520" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="40" y="398" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">5. Returns</text>
+<text x="195" y="398" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">item, into a holding area</text>
+<rect x="20" y="438" width="520" height="60" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="40" y="476" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">6. Counting</text>
+<text x="195" y="476" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">shelf, then every item on it</text>
+</svg>
