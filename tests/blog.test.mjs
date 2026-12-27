@@ -39,9 +39,9 @@ const results = catalog.posts.map(post => {
     return { post, src, html, report, root: parse(html, PARSE), srcRoot: parse(src, PARSE) };
 });
 
-test('catalog: all 71 articles, newest first, unique slugs and canonical URLs', () => {
-    assert.equal(catalog.posts.length, 71);
-    assert.equal(new Set(catalog.posts.map(p => p.slug)).size, 71);
+test('catalog: all 76 articles, newest first, unique slugs and canonical URLs', () => {
+    assert.equal(catalog.posts.length, 76);
+    assert.equal(new Set(catalog.posts.map(p => p.slug)).size, 76);
     for (let i = 1; i < catalog.posts.length; i++) assert.ok(catalog.posts[i - 1].published >= catalog.posts[i].published);
 });
 
@@ -171,7 +171,7 @@ test('alternate template (div header/content, two .article-cta blocks, hand-writ
     assert.equal(r.root.querySelector('.article-content').tagName, 'DIV');
 });
 
-test('blog index: 6 pages cover all 71 articles once; canonical/prev/next; structured data lists all posts', () => {
+test('blog index: 7 pages cover all 76 articles once; canonical/prev/next; structured data lists all posts', () => {
     const src = readFileSync('blog.html', 'utf8');
     const seen = [];
     let page1;
@@ -184,13 +184,13 @@ test('blog index: 6 pages cover all 71 articles once; canonical/prev/next; struc
         assert.equal(Boolean(root.querySelector('link[rel="next"]')), n < B.pageCount(catalog));
         seen.push(...root.querySelectorAll('.ab-listing .ab-card-title a').map(a => a.getAttribute('href')));
         const blog = ldBlocks(root).filter(d => d['@type'] === 'Blog');
-        if (n === 1) assert.equal(blog[0].blogPost.length, 71); else assert.equal(blog.length, 0);
+        if (n === 1) assert.equal(blog[0].blogPost.length, 76); else assert.equal(blog.length, 0);
         const cat = JSON.parse(root.querySelector('#ab-catalog').text);
-        assert.equal(cat.length, 71);
+        assert.equal(cat.length, 76);
         assert.doesNotMatch(root.querySelector('#ab-catalog').text, /</, 'catalog JSON cannot close its <script>');
     }
-    assert.equal(seen.length, 71);
-    assert.equal(new Set(seen).size, 71);
+    assert.equal(seen.length, 76);
+    assert.equal(new Set(seen).size, 76);
     assert.throws(() => B.transformIndex(page1, catalog, 1), B.BlogStructureError, 'refuses an already filled index');
 });
 

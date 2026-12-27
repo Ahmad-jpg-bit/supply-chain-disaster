@@ -125,6 +125,11 @@ export default defineConfig({
                 'best-mrp-software-small-manufacturers': resolve(__dirname, 'best-mrp-software-small-manufacturers.html'),
                 'when-to-replace-excel-inventory-management': resolve(__dirname, 'when-to-replace-excel-inventory-management.html'),
                 'best-supply-chain-courses-certifications': resolve(__dirname, 'best-supply-chain-courses-certifications.html'),
+                'katana-mrp-review': resolve(__dirname, 'katana-mrp-review.html'),
+                'inflow-inventory-review': resolve(__dirname, 'inflow-inventory-review.html'),
+                'fishbowl-inventory-review': resolve(__dirname, 'fishbowl-inventory-review.html'),
+                'cin7-review': resolve(__dirname, 'cin7-review.html'),
+                'netsuite-erp-review': resolve(__dirname, 'netsuite-erp-review.html'),
                 // staged releases: pages that are not live yet are not built (releases/calendar.json)
                 ...gatedArticleInputs(__dirname, resolve, buildProcessState()),
                 'business-simulation-games-for-students': resolve(__dirname, 'business-simulation-games-for-students.html'),
