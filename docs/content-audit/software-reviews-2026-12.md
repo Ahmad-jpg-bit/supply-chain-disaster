@@ -42,3 +42,8 @@ Pages: `/katana-mrp-review`, `/inflow-inventory-review`, `/fishbowl-inventory-re
 
 ## Recheck
 Vendor prices and plans quarterly; Fishbowl's cloud comparison page before every edit. Before any affiliate link goes live, replace the disclosure text on the affected page.
+
+## Release record
+- Released 27 December 2026 with the owner's approval. Commit `0175192`, deployment `dpl_EQbqWtbMT5u1tUczC4aYK2X27KKf`, branch `content/software-reviews-2026-12` (not merged to `master`). This branch is now the source of the live www site.
+- Rollback: `dpl_GHTWJqjnuwe7iy14ZUwBUk4fw3co`.
+- Checked live: every built page matches the live copy (one old URL redirects, as before); reviews, edited guides and blog pages at 375 and 1280 px without errors; homepage, checkout, cloud-save and statistics services respond; the game opens and accepts a first-quarter plan (it uses the same files as before the release).
