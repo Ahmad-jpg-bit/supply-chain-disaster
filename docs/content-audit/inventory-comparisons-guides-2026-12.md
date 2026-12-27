@@ -81,3 +81,9 @@ Desk review by the same author process (AI-assisted), not by a second person or 
 ## Recheck
 
 Vendor prices and beta labels: by the end of March 2027, or earlier if a release is delayed by more than a month.
+
+## Release record
+- Released 28 December 2026 with the owner's approval. Commit `f6584ae`, deployment `dpl_6nFtwzVT6FxMHuCpJDx2DuiJemjq`, branch `content/software-reviews-2026-12` (not merged to `master`). This branch stays the source of the live www site.
+- Rollback: `dpl_EQbqWtbMT5u1tUczC4aYK2X27KKf`.
+- Two earlier deploy attempts failed on a network error and created nothing.
+- Checked live: 106 of 107 built pages match the live copy (one old URL redirects, as before); sitemap 97 URLs; all 11 diagrams load; game page, checkout, cloud-save and statistics services respond.
