@@ -120,6 +120,11 @@ export default defineConfig({
                 'office-peripheral-procurement-checklist': resolve(__dirname, 'office-peripheral-procurement-checklist.html'),
                 'supply-chain-audiobooks': resolve(__dirname, 'supply-chain-audiobooks.html'),
                 'small-business-purchasing-process': resolve(__dirname, 'small-business-purchasing-process.html'),
+                'inventory-management-software-small-business': resolve(__dirname, 'inventory-management-software-small-business.html'),
+                'inventory-management-software-small-manufacturers': resolve(__dirname, 'inventory-management-software-small-manufacturers.html'),
+                'best-mrp-software-small-manufacturers': resolve(__dirname, 'best-mrp-software-small-manufacturers.html'),
+                'when-to-replace-excel-inventory-management': resolve(__dirname, 'when-to-replace-excel-inventory-management.html'),
+                'best-supply-chain-courses-certifications': resolve(__dirname, 'best-supply-chain-courses-certifications.html'),
                 // staged releases: pages that are not live yet are not built (releases/calendar.json)
                 ...gatedArticleInputs(__dirname, resolve, buildProcessState()),
                 'business-simulation-games-for-students': resolve(__dirname, 'business-simulation-games-for-students.html'),
