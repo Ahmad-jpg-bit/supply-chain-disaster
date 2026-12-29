@@ -141,6 +141,9 @@ export default defineConfig({
                 'reorder-points-safety-stock-guide': resolve(__dirname, 'reorder-points-safety-stock-guide.html'),
                 'automated-purchase-orders-inventory-replenishment': resolve(__dirname, 'automated-purchase-orders-inventory-replenishment.html'),
                 'barcode-inventory-management-implementation': resolve(__dirname, 'barcode-inventory-management-implementation.html'),
+                'inventory-management-software-wholesalers-distributors': resolve(__dirname, 'inventory-management-software-wholesalers-distributors.html'),
+                'inventory-management-software-ecommerce': resolve(__dirname, 'inventory-management-software-ecommerce.html'),
+                'warehouse-management-software-small-business': resolve(__dirname, 'warehouse-management-software-small-business.html'),
                 // staged releases: pages that are not live yet are not built (releases/calendar.json)
                 ...gatedArticleInputs(__dirname, resolve, buildProcessState()),
                 'business-simulation-games-for-students': resolve(__dirname, 'business-simulation-games-for-students.html'),

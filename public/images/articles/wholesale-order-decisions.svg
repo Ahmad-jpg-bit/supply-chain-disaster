@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" width="560" height="470" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="470" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">60 cases ordered. 38 in stock. Limit 5,000.</text>
+<text x="20" y="66" font-size="18" font-weight="400" fill="#475569" text-anchor="start">Already owed by this customer: 4,100 USD</text>
+<rect x="20" y="84" width="520" height="96" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="40" y="116" font-size="19" font-weight="700" fill="#1e293b" text-anchor="start">Send all 60 cases</text>
+<text x="40" y="142" font-size="18" font-weight="400" fill="#1e293b" text-anchor="start">60 × 21.00 = 1,260 USD</text>
+<text x="40" y="168" font-size="18" font-weight="600" fill="#9a3412" text-anchor="start">New balance 5,360. Over by 360.</text>
+<text x="280" y="212" font-size="18" font-weight="700" fill="#475569" text-anchor="middle">or split the order</text>
+<path d="M180 222L120 244" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M120 244L130.9 245.1L127.7 236.1Z" fill="#475569"/>
+<path d="M380 222L440 244" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M440 244L432.3 236.1L429.1 245.1Z" fill="#475569"/>
+<rect x="20" y="248" width="250" height="148" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="145" y="280" font-size="19" font-weight="700" fill="#1e293b" text-anchor="middle">Now: 38 cases</text>
+<text x="145" y="308" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">38 × 21.00 = 798</text>
+<text x="145" y="340" font-size="18" font-weight="700" fill="#0f766e" text-anchor="middle">Balance 4,898</text>
+<text x="145" y="368" font-size="18" font-weight="400" fill="#0f766e" text-anchor="middle">Inside the limit</text>
+<rect x="290" y="248" width="250" height="148" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="415" y="280" font-size="19" font-weight="700" fill="#1e293b" text-anchor="middle">Later: 22 cases</text>
+<text x="415" y="308" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">22 × 21.00 = 462</text>
+<text x="415" y="340" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">Wait for stock</text>
+<text x="415" y="368" font-size="18" font-weight="400" fill="#1e3a8a" text-anchor="middle">and for a payment</text>
+<text x="20" y="428" font-size="18" font-weight="600" fill="#9a3412" text-anchor="start">Check: do the later 22 keep the 60-case price?</text>
+<text x="20" y="454" font-size="17" font-weight="400" fill="#475569" text-anchor="start">At the list price they would cost 66 USD more.</text>
+</svg>

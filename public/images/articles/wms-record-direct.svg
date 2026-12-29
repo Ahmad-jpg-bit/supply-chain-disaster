@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" width="560" height="460" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="460" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">The same job, two kinds of software</text>
+<text x="125" y="66" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">It records</text>
+<text x="415" y="66" font-size="18" font-weight="700" fill="#0f766e" text-anchor="middle">It directs</text>
+<text x="280" y="98" font-size="17" font-weight="700" fill="#475569" text-anchor="middle">Put-away</text>
+<rect x="20" y="106" width="250" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="145" y="136" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">Where did you put it?</text>
+<rect x="290" y="106" width="250" height="48" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="415" y="136" font-size="18" font-weight="600" fill="#1e293b" text-anchor="middle">Put it in B-04.</text>
+<text x="280" y="190" font-size="17" font-weight="700" fill="#475569" text-anchor="middle">Picking</text>
+<rect x="20" y="198" width="250" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="145" y="228" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">Here are 5 items.</text>
+<rect x="290" y="198" width="250" height="48" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="415" y="228" font-size="18" font-weight="600" fill="#1e293b" text-anchor="middle">Go to A-02. Scan it.</text>
+<text x="280" y="282" font-size="17" font-weight="700" fill="#475569" text-anchor="middle">Refilling</text>
+<rect x="20" y="290" width="250" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="145" y="320" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">The shelf is empty.</text>
+<rect x="290" y="290" width="250" height="48" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="415" y="320" font-size="18" font-weight="600" fill="#1e293b" text-anchor="middle">Refill A-02 now.</text>
+<text x="280" y="374" font-size="17" font-weight="700" fill="#475569" text-anchor="middle">Counting</text>
+<rect x="20" y="382" width="250" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="145" y="412" font-size="18" font-weight="400" fill="#1e293b" text-anchor="middle">Count everything Sunday.</text>
+<rect x="290" y="382" width="250" height="48" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="415" y="412" font-size="18" font-weight="600" fill="#1e293b" text-anchor="middle">Count 6 bins today.</text>
+</svg>

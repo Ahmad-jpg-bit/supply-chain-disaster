@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="440" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">Six units, two channels, 15 minutes of delay</text>
+<text x="20" y="62" font-size="17" font-weight="400" fill="#475569" text-anchor="start">What each customer sees before the update</text>
+<rect x="20" y="84" width="250" height="278" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="145" y="114" font-size="19" font-weight="700" fill="#1e293b" text-anchor="middle">No buffer</text>
+<text x="38" y="152" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">Shop shows</text>
+<text x="252" y="152" font-size="18" font-weight="700" fill="#1e293b" text-anchor="end">6</text>
+<text x="38" y="188" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">Amazon shows</text>
+<text x="252" y="188" font-size="18" font-weight="700" fill="#1e293b" text-anchor="end">6</text>
+<text x="38" y="224" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">Shop sells</text>
+<text x="252" y="224" font-size="18" font-weight="700" fill="#1e293b" text-anchor="end">3</text>
+<text x="38" y="260" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">Amazon sells</text>
+<text x="252" y="260" font-size="18" font-weight="700" fill="#1e293b" text-anchor="end">4</text>
+<text x="145" y="316" font-size="19" font-weight="700" fill="#9a3412" text-anchor="middle">7 sold, 6 exist</text>
+<text x="145" y="344" font-size="17" font-weight="400" fill="#9a3412" text-anchor="middle">one order cancelled</text>
+<rect x="290" y="84" width="250" height="278" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="415" y="114" font-size="19" font-weight="700" fill="#1e293b" text-anchor="middle">Buffer of 3 on Amazon</text>
+<text x="308" y="152" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">Shop shows</text>
+<text x="522" y="152" font-size="18" font-weight="700" fill="#1e293b" text-anchor="end">6</text>
+<text x="308" y="188" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">Amazon shows</text>
+<text x="522" y="188" font-size="18" font-weight="700" fill="#1e293b" text-anchor="end">3</text>
+<text x="308" y="224" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">Shop sells</text>
+<text x="522" y="224" font-size="18" font-weight="700" fill="#1e293b" text-anchor="end">3</text>
+<text x="308" y="260" font-size="17" font-weight="400" fill="#1e293b" text-anchor="start">Amazon sells</text>
+<text x="522" y="260" font-size="18" font-weight="700" fill="#1e293b" text-anchor="end">3</text>
+<text x="415" y="316" font-size="19" font-weight="700" fill="#0f766e" text-anchor="middle">6 sold, 6 exist</text>
+<text x="415" y="344" font-size="17" font-weight="400" fill="#0f766e" text-anchor="middle">every order ships</text>
+<text x="20" y="396" font-size="18" font-weight="600" fill="#1e293b" text-anchor="start">Buffer = busiest hourly sales × delay in hours</text>
+<text x="20" y="424" font-size="18" font-weight="400" fill="#475569" text-anchor="start">12 an hour × 0.25 of an hour = 3 units</text>
+</svg>
