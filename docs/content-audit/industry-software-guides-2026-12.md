@@ -174,3 +174,10 @@ All example businesses are invented and labelled. Every total is recalculated in
 | `zoho-replenishment` | https://www.zoho.com/us/inventory/help/items/replenishments.html | WMS guide |
 | `zoho-returns` | https://www.zoho.com/us/inventory/help/sales-returns/sales-returns-overview.html | Ecommerce guide |
 | `zoho-shopify` | https://www.zoho.com/us/inventory/help/marketplaces/shopify.html | Ecommerce guide, Multi-warehouse section |
+
+## Release record
+- Released 29 December 2026, 23:42 Pakistan time, with the site owner's approval. Commit `3d51836`, deployment `dpl_B8vN9vDGuNZRYC63QWuEZYTqNUAx`, branch `content/industry-software-guides-2026-12` (not merged to `master`). This branch is now the source of the live www site.
+- Rollback: `dpl_6nFtwzVT6FxMHuCpJDx2DuiJemjq`.
+- Checked live: 109 of 110 built pages match the live copy (one old URL redirects, as before); sitemap 100 URLs; the three new diagrams load; eight pages checked at 375 and 1280 pixels; game page, checkout, cloud-save and statistics services respond.
+- Outstanding: specialist answers, vendor answers to the gaps listed above, and a separate site-wide review of disclosure statements.
+- Recheck vendor prices by the end of March 2027.
