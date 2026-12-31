@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Z03B7JFE1"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2Z03B7JFE1');
+  </script>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Spare Parts Inventory: What to Stock and How Many | Supply Chain Disaster</title>
+  <meta name="description" content="Decide which spare parts to stock, how many to keep and what to let go, with worked examples for slow parts, expensive parts, repairs and service vans." />
+  <link rel="canonical" href="https://www.supplychaindisaster.com/spare-parts-inventory-management" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Ahmad Faruqi" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.supplychaindisaster.com/spare-parts-inventory-management" />
+  <meta property="og:title" content="Spare Parts Inventory Management: What to Stock and What to Let Go" />
+  <meta property="og:description" content="Decide which spare parts to stock, how many to keep and what to let go, with worked examples for slow parts, expensive parts, repairs and service vans." />
+  <meta property="og:image" content="https://www.supplychaindisaster.com/og-image.png" />
+  <meta property="og:site_name" content="Supply Chain Disaster" />
+  <meta property="article:published_time" content="2026-12-31" />
+  <meta property="article:author" content="Ahmad Faruqi" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Spare Parts Inventory Management: What to Stock and What to Let Go" />
+  <meta name="twitter:description" content="Decide which spare parts to stock, how many to keep and what to let go, with worked examples for slow parts, expensive parts, repairs and service vans." />
+  <meta name="twitter:image" content="https://www.supplychaindisaster.com/og-image.png" />
+
+  <!-- JSON-LD: BlogPosting -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Spare Parts Inventory Management: What to Stock and What to Let Go",
+  "description": "Decide which spare parts to stock, how many to keep and what to let go, with worked examples for slow parts, expensive parts, repairs and service vans.",
+  "datePublished": "2026-12-31",
+  "author": {
+    "@type": "Person",
+    "name": "Ahmad Faruqi",
+    "url": "https://www.linkedin.com/in/ahmad-f-549063193"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Supply Chain Disaster",
+    "url": "https://www.supplychaindisaster.com/"
+  },
+  "url": "https://www.supplychaindisaster.com/spare-parts-inventory-management",
+  "mainEntityOfPage": "https://www.supplychaindisaster.com/spare-parts-inventory-management",
+  "keywords": [
+    "spare parts inventory management",
+    "critical spare parts",
+    "how many spare parts to keep",
+    "MRO inventory",
+    "van stock management"
+  ]
+}
+  </script>
+
+  <link rel="alternate" type="application/rss+xml" title="Supply Chain Disaster RSS Feed" href="/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-no-ai-cta>
+<div class="page-wrapper">
+  <div class="page-content">
+    <header class="article-header">
+      <a href="/blog" class="article-back-link">&#8592; Back to Blog</a>
+      <span class="article-tag">Inventory Management</span>
+      <h1>Spare Parts Inventory Management: What to Stock and What to Let Go</h1>
+      <p class="article-subtitle">A shelf full of parts and a stopped machine often live in the same building. Start with the machine.</p>
+      <div class="article-meta">
+        <span>Published December 31, 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span>Ahmad Faruqi</span>
+        <span class="article-meta-sep">·</span>
+        <span>11 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+
+      <p>It is 4 a.m. and the bakery's main oven has stopped. The broken part is a small igniter. It costs less than the bread going stale beside it. The shelf in the workshop holds forty parts, neatly labelled, for a mixer that was sold three years ago.</p>
+
+      <p>Many collections of spare parts look like this. Nobody decided to build them. Parts arrived after a breakdown, or came with a machine, or were bought "just in case". So there is money on the shelf and the wrong thing on the floor.</p>
+
+      <p>This guide helps you decide what to stock, how many, and what to stop keeping. It is for people who look after equipment: a small factory, a bakery, a farm, a property company, or a service firm with vans. Materials that go into the products you sell are a different subject, covered in <a href="/raw-materials-wip-finished-goods-inventory">raw materials, work in progress and finished goods</a>.</p>
+
+      <div class="skip-note"><strong>Disclosure:</strong> This page contains no affiliate links. We have not tested any of the software named here. This is desk research. Product details come from the vendors' own pages, read on 31 December 2026. The worked examples have not been reviewed by a maintenance or reliability specialist, so check them with yours before you change what you keep.</div>
+
+      <h2>Why the usual stock rules do not fit</h2>
+
+      <p>Ordinary stock exists to be sold. A spare exists so that something else keeps running. That changes what "good" looks like.</p>
+
+      <table>
+        <thead><tr><th></th><th>A product you sell every week</th><th>A spare part</th></tr></thead>
+        <tbody>
+          <tr><td>Demand</td><td>Regular, with ups and downs</td><td>Zero for months, then one. Often called intermittent demand</td></tr>
+          <tr><td>What an average tells you</td><td>Roughly what next week will bring</td><td>Little. "0.06 a week" never happens</td></tr>
+          <tr><td>Cost of running out</td><td>The profit on a sale</td><td>A stopped machine, whatever the part costs</td></tr>
+          <tr><td>No movement for two years</td><td>Dead stock</td><td>Perhaps the part doing its job</td></tr>
+          <tr><td>Main question</td><td>How many a week?</td><td>What happens if we do not have it?</td></tr>
+        </tbody>
+      </table>
+
+      <p>Some maintenance items do move steadily: filters, belts, lubricant, light bulbs. Treat those like any other product and use a normal <a href="/reorder-points-safety-stock-guide">reorder point</a>. The rest of this page is about the others.</p>
+
+      <h2>Start with the machines, not the shelves</h2>
+
+      <p>Counting the shelf first tells you what you own. It does not tell you what you need. So begin on the floor.</p>
+
+      <ol>
+        <li>List your machines. Mark the ones that stop the business when they stop.</li>
+        <li>For those, list the parts that have failed before and the parts the manufacturer names as wearing out.</li>
+        <li>Ask the people who repair them. They know which part always goes on a Friday.</li>
+        <li>Only then match the list with the shelf.</li>
+      </ol>
+
+      <p>You will find three groups: parts you need and have, parts you need and do not have, and parts nobody can connect to a machine. The second group is the reason to do this. The third often pays for it.</p>
+
+      <h2>Three questions for each part</h2>
+
+      <p>Researchers sort spare parts by several features, and importance, supply time and value <a href="https://doi.org/10.1016/j.ifacol.2021.08.118" target="_blank" rel="noopener" data-resource-key="spares-review" data-link-kind="source" data-placement="body">appear again and again</a>. For a small team, three questions cover most of it.</p>
+
+      <h3>1. What happens if we do not have it?</h3>
+      <p>Does the whole site stop, one machine, or nothing much? Is there a workaround, such as a second machine or a manual step? Is anyone put at risk? Give each part a letter: A stops the business or affects safety, B slows it down, C can wait.</p>
+
+      <h3>2. How quickly can we get one?</h3>
+      <p>Phone and ask. Do not trust the catalogue. A cheap part that takes ten weeks is a bigger worry than an expensive one held ten minutes away. Ask if it is still made.</p>
+
+      <h3>3. Can we see the failure coming?</h3>
+      <p>Belts crack and bearings get noisy. If an inspection gives you four weeks' warning and the part takes two, you may not need to stock it. If it fails without warning, you do not have that choice.</p>
+
+      <p>Notice what is missing: price. A part's price decides how carefully you count, not whether it matters. This is why sorting parts by value alone goes wrong.</p>
+
+      <h2>Four possible decisions</h2>
+
+      <table>
+        <thead><tr><th>Decision</th><th>Choose it when</th><th>Watch out for</th></tr></thead>
+        <tbody>
+          <tr><td>Stock it</td><td>It is an A part, slow to get, and fails without warning</td><td>Rubber, batteries and grease age on the shelf</td></tr>
+          <tr><td>Order when needed</td><td>You can wait, or it is held nearby</td><td>"Nearby" at 4 a.m. on a Sunday</td></tr>
+          <tr><td>Supplier holds it</td><td>It is expensive and several of their customers need it</td><td>Get in writing how many they keep and how fast they deliver</td></tr>
+          <tr><td>Replace on a schedule</td><td>It wears at a known rate</td><td>Buy it with the service booking, not after the failure</td></tr>
+        </tbody>
+      </table>
+
+      <p>If supply looks shaky, for example because a maker is closing a product line, move the part up the list before the last ones are sold. Ask about a compatible part while you still have a working one to compare.</p>
+
+      <h2>How many should you keep?</h2>
+
+      <p>Take a hypothetical bearing. Across your machines you use about three a year, at unpredictable times. A new one takes six weeks to arrive, and you order a replacement each time you use one.</p>
+
+      <p>On average you use 3 × 6 ÷ 52 = <strong>0.35</strong> bearings while you wait for a delivery. That sounds like one is plenty.</p>
+
+      <table>
+        <thead><tr><th>Bearings you keep</th><th>Chance one is on the shelf when a machine needs it</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>71%</td></tr>
+          <tr><td>2</td><td>95%</td></tr>
+          <tr><td>3</td><td>99.5%</td></tr>
+        </tbody>
+      </table>
+
+      <figure style="margin:1.5rem 0 2rem">
+        <img src="/images/articles/spare-bearing-availability.svg" width="560" height="330" alt="Bar chart of the chance that a bearing is on the shelf when needed. Keeping one gives 71 percent, keeping two gives 95 percent and keeping three gives 99.5 percent." style="max-width:100%;height:auto;display:block;margin:0 auto" />
+        <figcaption style="font-size:0.9rem;color:#475569;margin-top:0.6rem">One on the shelf leaves you short about three times in ten. The second one makes the biggest difference.</figcaption>
+      </figure>
+
+      <p>Keep one, and nearly three failures in ten will find an empty shelf. The reason is that failures do not space themselves politely. A second one can come during the six weeks when the first is being replaced.</p>
+
+      <p>How we got there: if failures are random and independent, the number of bearings on order at any moment follows what statisticians call a Poisson distribution. With two in stock, you are covered if none or one is on order. That is e<sup>−0.346</sup> × (1 + 0.346) = 95%. A simulation of 200,000 failures gave the same three results.</p>
+
+      <h3>Two traps in the arithmetic</h3>
+
+      <p><strong>Trap 1: answering a different question.</strong> Some calculators report the chance that no more than one bearing is used in six weeks. That is also 95%, for a stock of <em>one</em>. It sounds like the same thing. But if exactly one was used, your shelf is empty, and the next failure finds nothing. Always ask what a percentage measures.</p>
+
+      <p><strong>Trap 2: using the normal reorder formula.</strong> Put this bearing into the formula for steady products, with a 95% target, and you get a reorder point of about 1.3. You can't keep 1.3 bearings. Round down and you are covered 71% of the time, round up and it is 95%. For large, regular demand, rounding is a detail. Here it is the whole decision. The formula also assumes demand that varies smoothly around an average, and this demand does not.</p>
+
+      <p>The table has limits as well. Failures may not be random: machines of the same age wear out together, and a bad batch of oil can ruin several bearings at once. It also assumes that the supplier always takes six weeks. If the time varies, plan with a slower one.</p>
+
+      <h2>The expensive part you may never use</h2>
+
+      <p>A gearbox costs 2,400 USD. One like it fails about once every four years, and the usual delivery is 16 weeks. In an emergency the supplier can send one faster for 600 USD extra, but you would still lose four more days than with a spare on the shelf. A lost day costs you 900 USD. All these figures are invented.</p>
+
+      <table>
+        <thead><tr><th>Choice</th><th>Calculation</th><th>Average cost a year</th></tr></thead>
+        <tbody>
+          <tr><td>Keep a spare</td><td>2,400 × 20% for cash, space and ageing</td><td>480 USD</td></tr>
+          <tr><td>Do without</td><td>0.25 failures × (4 × 900 + 600)</td><td>1,050 USD</td></tr>
+        </tbody>
+      </table>
+
+      <p>The spare wins. But look at the weak point: who knows that it fails every four years? So turn the question round. When would both choices cost the same?</p>
+
+      <p>480 ÷ 4,200 = 0.114 failures a year, or <strong>one every 8.75 years</strong>.</p>
+
+      <p>Now you only have to judge whether it fails more often than every eight or nine years. Your mechanic can answer that, even if nobody can give you an exact rate.</p>
+
+      <p>Three warnings:</p>
+
+      <ul>
+        <li><strong>Safety and legal duties come first.</strong> If a missing part could hurt someone, or break a rule you must follow, this sum does not decide it.</li>
+        <li>The 20% is an assumption. Use your own cost of money and space.</li>
+        <li>Averages hide bad years. Four lost days in your busiest month may cost far more than 3,600 USD.</li>
+      </ul>
+
+      <h2>Parts that go away and come back</h2>
+
+      <p>Pumps, motors and circuit boards are often repaired, not thrown away. Then one number is not enough. You need three:</p>
+
+      <ul>
+        <li><strong>Good:</strong> ready to fit.</li>
+        <li><strong>Failed:</strong> waiting for someone to send it.</li>
+        <li><strong>Away:</strong> at the repair shop, with a date.</li>
+      </ul>
+
+      <p>"We have three pumps" means nothing if two are broken and one is in another city. Use coloured tags and three boxes on the shelf. A common weak spot is the failed pump that sits for six weeks because nobody owns the job of sending it. For your sums, the wait for a repaired part is the time to send it <em>plus</em> the repair <em>plus</em> the way back.</p>
+
+      <h2>Parts in vans</h2>
+
+      <p>Each van is a small stock room with wheels. Give it its own list and its own count, as you would for <a href="/multi-warehouse-inventory-management">a second location</a>.</p>
+
+      <p>Build the list from jobs, not from memory:</p>
+
+      <ol>
+        <li>Take the last 100 jobs and list the parts used in each.</li>
+        <li>Parts used in many jobs go on every van.</li>
+        <li>Parts that one technician needs go on that van only.</li>
+        <li>Everything else stays in the store, or with the supplier.</li>
+      </ol>
+
+      <p>For example, a valve is used in 20 of 100 jobs, never more than one per job. A technician does eight jobs a week and refills every Monday. On average that takes 1.6 valves. Carry two and they last the week about 80% of the time. Carry three and it is 94%. Four gives 99%.</p>
+
+      <p>Refill from what was recorded as used, not from what looks low. And count one van a week, so that no van goes unchecked for long.</p>
+
+      <h2>What to let go</h2>
+
+      <p>A part that hasn't moved for three years may be a vital spare or pure clutter. The date alone can't tell you. One <a href="https://www.plantengineering.com/leveraging-the-mro-storerooms-silver-bullet/" target="_blank" rel="noopener" data-resource-key="plant-engineering" data-link-kind="source" data-placement="body">storeroom consultant's advice</a> is to list items without use for three years and have someone who knows the equipment review them, in small groups.</p>
+
+      <p>Ask in this order:</p>
+
+      <ol>
+        <li>Do we still have the machine it fits?</li>
+        <li>If yes, go back to the three questions. Keep it if the answers say so, and write why on the label.</li>
+        <li>If no, can it be returned, sold to another user, or used for scrap?</li>
+        <li>Before it leaves, get a second signature from someone who repairs things.</li>
+      </ol>
+
+      <p>That last step takes a minute. It protects you from the tidy-up that throws away the only spare for a 1994 compressor. To stop the pile growing back, add one line to the checklist for selling a machine: "What happens to its parts?"</p>
+
+      <h2>The night shift problem</h2>
+
+      <p>Your records are perfect until somebody takes a part at 3 a.m. and tells nobody. Locking the store does not solve it. The part will simply be hidden in a toolbox next time.</p>
+
+      <p>Make recording easier than not recording. Put a clipboard or scanner at the door. Ask for three things only: part, quantity, machine. The machine matters, as it tells you later which one eats your budget. Then count A parts every month and the rest twice a year. Our <a href="/inventory-accuracy-stock-discrepancies">stock accuracy guide</a> shows how to trace a difference to its cause.</p>
+
+      <h2>Which kind of software?</h2>
+
+      <p>A spreadsheet is fine for one store, a few hundred parts and two or three people. Beyond that, three different types of product claim to help. Pick the type first.</p>
+
+      <h3>Maintenance software</h3>
+      <p>This links parts to machines and repair jobs. It suits a factory or property team. The catch is that parts are often not in the cheapest plan.</p>
+
+      <table>
+        <thead><tr><th>Product</th><th>Where parts appear in the published plans</th><th>Published price, per user a month</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.getmaintainx.com/pricing" target="_blank" rel="noopener" data-resource-key="maintainx-pricing" data-link-kind="source" data-placement="body">MaintainX</a></td><td>Parts inventory and purchase orders are listed from Premium, not in Essential</td><td>Premium 65 USD billed annually, 75 monthly</td></tr>
+          <tr><td><a href="https://upkeep.com/pricing/" target="_blank" rel="noopener" data-resource-key="upkeep-pricing" data-link-kind="source" data-placement="body">UpKeep</a></td><td>Parts and costing from Premium. The plan page lists purchase order management under Enterprise, while the <a href="https://upkeep.com/product/inventory-management/" target="_blank" rel="noopener" data-resource-key="upkeep-inventory" data-link-kind="source" data-placement="body">product page</a> describes draft orders without naming a plan. Ask</td><td>Premium 55 USD. Enterprise by quote</td></tr>
+          <tr><td><a href="https://fiixsoftware.com/cmms/pricing/" target="_blank" rel="noopener" data-resource-key="fiix-pricing" data-link-kind="source" data-placement="body">Fiix</a></td><td>The free plan lists inventory and parts. Cycle counts and purchasing are listed under Professional. Ask what the lower plans leave out</td><td>Free, with limited users. Basic 45 USD, Professional 75 USD</td></tr>
+          <tr><td><a href="https://maintainly.com/pricing" target="_blank" rel="noopener" data-resource-key="maintainly-pricing" data-link-kind="source" data-placement="body">Maintainly</a></td><td>Parts, barcodes and counts are a paid add-on</td><td>Add-on 7 USD, on plans at 12 or 24 USD billed yearly. The page also shows lower regional prices</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Field service software</h3>
+      <p>This runs customer jobs, and stock may be a side feature or a second product. ServiceTitan's help pages describe <a href="https://help.servicetitan.com/construction/docs/truck-inventory-replenishment-overview" target="_blank" rel="noopener" data-resource-key="servicetitan-truck" data-link-kind="source" data-placement="body">refilling trucks from the materials used on invoices</a>. Housecall Pro's help centre points many users to <a href="https://help.housecallpro.com/en/articles/2154660-effective-strategies-for-inventory-tracking-and-reporting" target="_blank" rel="noopener" data-resource-key="housecall-inventory" data-link-kind="source" data-placement="body">QuickBooks Online Plus for stock tracking</a>, and also describes <a href="https://help.housecallpro.com/en/articles/10431432-ply-inventory-management-integration-overview" target="_blank" rel="noopener" data-resource-key="housecall-ply" data-link-kind="source" data-placement="body">a connection to Ply</a>, which needs its own account. Ask to see one part leave one van on one job, and what the stock figure says afterwards.</p>
+
+      <h3>Simple stock trackers</h3>
+      <p>These count things and show where they are. That may be all you need. They will not tell you which machine a part fits unless you type it in. Our <a href="/inventory-management-software-small-business">small-business software guide</a> covers this group.</p>
+
+      <p>The products above are examples of how each type is sold. We don't rank or recommend them.</p>
+
+      <h2>A four-week start</h2>
+
+      <table>
+        <thead><tr><th>Week</th><th>Do this</th><th>You end up with</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>List the machines that stop the business, and their known weak parts</td><td>One page per machine</td></tr>
+          <tr><td>2</td><td>Answer the three questions. Phone suppliers for real delivery times</td><td>A, B or C for each part</td></tr>
+          <tr><td>3</td><td>Count the shelf and match it with the list. Order the missing A parts</td><td>The gap closed, and a box of mysteries</td></tr>
+          <tr><td>4</td><td>Review the box with the people who repair things. Put a sign-out sheet at the door</td><td>Less clutter and a record you can trust</td></tr>
+        </tbody>
+      </table>
+
+      <h3>How to know if it is working</h3>
+      <ul>
+        <li>Hours lost waiting for a part. This is the one that counts.</li>
+        <li>How often an A part was on the shelf when it was needed.</li>
+        <li>Rush deliveries a month.</li>
+        <li>Value of parts not linked to any machine.</li>
+      </ul>
+
+      <div class="mission-briefing">
+        <p class="mission-briefing-label">Mission Briefing — Command Center</p>
+        <h2>Pay for Protection, or Take the Risk?</h2>
+        <p>Every spare on a shelf is a small bet on what might go wrong. Supply Chain Disaster makes you place that kind of bet with a limited budget. FMCG Chapter 1 is free, with no account needed.</p>
+        <a href="/play" class="mission-btn">Play the first crisis &rarr;</a>
+      </div>
+
+      <h2>One last thought</h2>
+
+      <p>A good parts shelf is a little boring. Everything on it has a machine, a reason and a name. If you can't say why a part is there, that is the next one to pick up.</p>
+
+      <h2>Sources and method</h2>
+
+      <p>The bakery, the bearing, the gearbox and the valve are invented. The bearing table assumes random, independent failures, a fixed six-week delivery and one replacement ordered each time a bearing is used. The valve figures assume that jobs are independent. We checked both by script. Vendor pages were read on 31 December 2026, and prices change.</p>
+
+      <ul>
+        <li><a href="https://doi.org/10.1016/j.ifacol.2021.08.118" target="_blank" rel="noopener" data-resource-key="spares-review" data-link-kind="source" data-placement="source-list">Advances in spare parts classification and forecasting for inventory control</a>, S. Bhalla, E. Alfnes, H. Hvolby and F. Sgarbossa, 2021. A review of earlier studies.</li>
+        <li><a href="https://www.plantengineering.com/leveraging-the-mro-storerooms-silver-bullet/" target="_blank" rel="noopener" data-resource-key="plant-engineering" data-link-kind="source" data-placement="source-list">Leveraging the MRO storeroom's 'silver bullet'</a>, A. Gager, Plant Engineering. One consultant's experience.</li>
+        <li>Vendor pages: <a href="https://www.getmaintainx.com/pricing" target="_blank" rel="noopener" data-resource-key="maintainx-pricing" data-link-kind="source" data-placement="source-list">MaintainX pricing</a>, <a href="https://upkeep.com/pricing/" target="_blank" rel="noopener" data-resource-key="upkeep-pricing" data-link-kind="source" data-placement="source-list">UpKeep pricing</a> and <a href="https://upkeep.com/product/inventory-management/" target="_blank" rel="noopener" data-resource-key="upkeep-inventory" data-link-kind="source" data-placement="source-list">inventory</a>, <a href="https://fiixsoftware.com/cmms/pricing/" target="_blank" rel="noopener" data-resource-key="fiix-pricing" data-link-kind="source" data-placement="source-list">Fiix pricing</a>, <a href="https://maintainly.com/pricing" target="_blank" rel="noopener" data-resource-key="maintainly-pricing" data-link-kind="source" data-placement="source-list">Maintainly pricing</a>, <a href="https://help.servicetitan.com/construction/docs/truck-inventory-replenishment-overview" target="_blank" rel="noopener" data-resource-key="servicetitan-truck" data-link-kind="source" data-placement="source-list">ServiceTitan trucks</a>, Housecall Pro on <a href="https://help.housecallpro.com/en/articles/2154660-effective-strategies-for-inventory-tracking-and-reporting" target="_blank" rel="noopener" data-resource-key="housecall-inventory" data-link-kind="source" data-placement="source-list">tracking</a> and <a href="https://help.housecallpro.com/en/articles/10431432-ply-inventory-management-integration-overview" target="_blank" rel="noopener" data-resource-key="housecall-ply" data-link-kind="source" data-placement="source-list">Ply</a>.</li>
+      </ul>
+
+    </article>
+
+    <footer class="page-footer">
+      <p>&copy; 2026 Supply Chain Disaster. Built to teach supply chain strategy through play. &nbsp;&middot;&nbsp; <a href="/rss.xml" title="RSS Feed">RSS Feed</a></p>
+    </footer>
+
+  </div>
+</div>
+<script type="module" src="/src/blog.js"></script>
+</body>
+</html>

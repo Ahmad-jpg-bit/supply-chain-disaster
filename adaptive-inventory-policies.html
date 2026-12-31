@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
   <title>How to Build Adaptive Inventory Policies for Disruptions | Supply Chain Disaster</title>
-  <meta name="description" content="Traditional inventory management relies on fixed reorder points and static safety stock calculations. These methods fail during volatility because they can..." />
+  <meta name="description" content="Learn how to turn supplier risk signals into safety stock and order recommendations, with tested Python examples and clear limits." />
   <link rel="canonical" href="https://www.supplychaindisaster.com/adaptive-inventory-policies" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Ahmad Faruqi" />
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.supplychaindisaster.com/adaptive-inventory-policies" />
   <meta property="og:title" content="How to Build Adaptive Inventory Policies for Disruptions" />
-  <meta property="og:description" content="Traditional inventory management relies on fixed reorder points and static safety stock calculations. These methods fail during volatility because they can..." />
+  <meta property="og:description" content="Learn how to turn supplier risk signals into safety stock and order recommendations, with tested Python examples and clear limits." />
   <meta property="og:image" content="https://www.supplychaindisaster.com/og-image.png" />
   <meta property="og:site_name" content="Supply Chain Disaster" />
   <meta property="article:published_time" content="2026-04-16" />
@@ -32,7 +32,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How to Build Adaptive Inventory Policies for Disruptions" />
-  <meta name="twitter:description" content="Traditional inventory management relies on fixed reorder points and static safety stock calculations. These methods fail during volatility because they can..." />
+  <meta name="twitter:description" content="Learn how to turn supplier risk signals into safety stock and order recommendations, with tested Python examples and clear limits." />
   <meta name="twitter:image" content="https://www.supplychaindisaster.com/og-image.png" />
 
   <!-- JSON-LD: BlogPosting -->
@@ -41,9 +41,9 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "How to Build Adaptive Inventory Policies for Disruptions",
-    "description": "Traditional inventory management relies on fixed reorder points and static safety stock calculations. These methods fail during volatility because they can...",
+    "description": "Learn how to turn supplier risk signals into safety stock and order recommendations, with tested Python examples and clear limits.",
     "datePublished": "2026-04-16",
-    "dateModified": "2026-04-16",
+    "dateModified": "2026-12-31",
     "author": {
       "@type": "Person",
       "name": "Ahmad Faruqi",
@@ -91,7 +91,7 @@
       <a href="/blog" class="article-back-link">&#8592; Back to Blog</a>
       <span class="article-tag">Operations</span>
       <h1>How to Build Adaptive Inventory Policies for Disruptions</h1>
-      <p class="article-subtitle">A step-by-step tutorial for implementing predictive risk management that adjusts stock levels automatically</p>
+      <p class="article-subtitle">How to turn supplier warning signs into safety stock and order recommendations that a person can check</p>
       <div class="article-meta">
         <span>April 16, 2026</span>
         <span class="article-meta-sep">·</span>
@@ -104,67 +104,136 @@
     <article class="article-content">
       
 
-      <p>This tutorial walks through building an inventory system that detects supplier risks and adjusts safety stock within 24 hours, covering predictive analytics, dynamic reorder points, and real-time dashboards.</p>
+      <p>This tutorial shows how to combine supplier warning signs, lead time estimates and demand forecasts into order recommendations. The code is a small teaching example, not a finished system.</p>
       <h2>What You Will Build: A Predictive Risk Management System</h2>
-      <p>By completing this tutorial, you will implement <strong>adaptive inventory policies</strong> that automatically adjust stock levels based on real-time disruption signals. Your system will integrate predictive analytics with dynamic reorder points, enabling proactive responses to <strong>supply chain disruptions</strong> before they cascade into stockouts or production halts.</p>
-      <p>Success criteria: Your inventory management system will dynamically modify safety stock levels within 24 hours of detecting elevated supplier risk, reduce manual intervention by 60%, and maintain service levels above 95% during simulated disruption scenarios. You will have a working dashboard that visualizes risk signals alongside inventory recommendations.</p>
+      <p>By completing this tutorial, you will build a small prototype of <strong>adaptive inventory policies</strong>. It turns supplier warning signs into a risk score, uses a revised lead time to recalculate safety stock, and recommends an order. It cannot predict every disruption or guarantee that you will not run out.</p>
+      <p>Success criteria: your small prototype will recalculate safety stock when a supplier's expected lead time changes, and explain each recommendation in terms of lead time, demand and stock on order. A person approves every change.</p>
       <h2>Prerequisites and Setup Checklist</h2>
       <p>Before starting, verify you have the following in place. Missing items will cause implementation delays.</p>
-      <ul><li><strong>Data infrastructure:</strong> Access to 12+ months of historical inventory data, supplier lead times, and demand patterns in a queryable format (SQL database, data warehouse, or structured exports)</li><li><strong>Analytics platform:</strong> Python 3.9+ with pandas, scikit-learn, and prophet libraries installed, or equivalent enterprise platform (SAP IBP, Oracle SCM Cloud, or similar)</li><li><strong>Supplier visibility:</strong> Real-time or daily feeds from at least 3 external risk monitoring sources (weather APIs, geopolitical risk indices, supplier financial health scores)</li><li><strong>Integration access:</strong> API credentials for your ERP or inventory management system with write permissions for reorder parameters</li><li><strong>Stakeholder alignment:</strong> Documented approval from procurement and finance to implement dynamic inventory thresholds</li></ul>
-      <p><strong>Time estimate:</strong> 15-25 hours over 2-3 weeks for initial implementation. Ongoing refinement requires 2-4 hours weekly for the first quarter.</p>
+      <ul><li><strong>Data infrastructure:</strong> At least 12 months of historical inventory data, or two full years if you want the forecast to learn a yearly season, supplier lead times, and demand patterns in a queryable format (SQL database, data warehouse, or structured exports)</li><li><strong>Analytics platform:</strong> Python 3 with the pandas and prophet libraries installed (we ran the examples on Python 3.14 with pandas 3.0 and Prophet 1.6, and have not tested older versions), or equivalent enterprise platform (SAP IBP, Oracle SCM Cloud, or similar)</li><li><strong>Supplier visibility:</strong> Real-time or daily feeds from at least 3 external risk monitoring sources (weather APIs, geopolitical risk indices, supplier financial health scores)</li><li><strong>Integration access:</strong> API credentials for your ERP or inventory management system with write permissions for reorder parameters</li><li><strong>Stakeholder alignment:</strong> Documented approval from procurement and finance to implement dynamic inventory thresholds</li></ul>
+      <p><strong>Time estimate:</strong> It depends mostly on your data and on access to your ERP. Connecting and testing live systems is a separate project from running these examples.</p>
       <h2>Step 1: Establish Your Risk Signal Architecture</h2>
       <p><strong>Action:</strong> Create a unified risk scoring system that aggregates multiple disruption indicators into actionable signals.</p>
       <p>Open your analytics environment and create a new project directory called <code>adaptive_inventory</code>. Within this directory, create a configuration file named <code>risk_sources.yaml</code> that defines your external data feeds.</p>
-      <p>``<code> risk_sources:   weather:     provider: "openweathermap"     refresh_interval: 3600     weight: 0.25   geopolitical:     provider: "internal_feed"     refresh_interval: 86400     weight: 0.30   supplier_financial:     provider: "dnb_api"     refresh_interval: 604800     weight: 0.25   logistics:     provider: "freightos"     refresh_interval: 14400     weight: 0.20 </code>``</p>
+      <pre><code class="language-yaml">risk_sources:
+  weather:
+    provider: "openweathermap"
+    refresh_interval: 3600      # seconds: hourly
+    weight: 0.25
+  geopolitical:
+    provider: "internal_feed"
+    refresh_interval: 86400     # daily
+    weight: 0.30
+  supplier_financial:
+    provider: "dnb_api"
+    refresh_interval: 604800    # weekly
+    weight: 0.25
+  logistics:
+    provider: "freightos"
+    refresh_interval: 14400     # every four hours
+    weight: 0.20</code></pre>
       <p><strong>Expected result:</strong> A configuration file that maps each risk category to its data source, update frequency, and relative importance in your overall risk calculation.</p>
       <p><strong>Checkpoint:</strong> Verify each API endpoint responds with valid data. Run a test query against each source and confirm you receive structured responses within acceptable latency (under 5 seconds for real-time sources).</p>
       <p><strong>Common failure:</strong> API authentication errors often occur when credentials are stored incorrectly. Store all API keys in environment variables, not in configuration files. If you receive 401 errors, regenerate credentials and verify your IP address is whitelisted.</p>
       <h2>Step 2: Build the Supplier Risk Scoring Model</h2>
       <p><strong>Action:</strong> Develop a composite risk score for each supplier that updates automatically as new signals arrive.</p>
       <p>Create a Python module called <code>risk_scoring.py</code> with the following structure. This module normalizes disparate risk signals into a 0-100 scale where higher values indicate greater disruption probability.</p>
-      <p>``` import pandas as pd from typing import Dict</p>
-      <p>class SupplierRiskScorer:     def __init__(self, weights: Dict[str, float]):         self.weights = weights</p>
-      <p>    def calculate_composite_score(self, signals: Dict[str, float]) -> float:         """Calculate weighted risk score from multiple signal sources."""         weighted_sum = sum(             signals.get(source, 0) * weight              for source, weight in self.weights.items()         )         return min(100, max(0, weighted_sum))</p>
-      <p>    def classify_risk_tier(self, score: float) -> str:         if score >= 70:             return "critical"         elif score >= 45:             return "elevated"         elif score >= 25:             return "moderate"         return "low" ```</p>
-      <p><strong>Expected result:</strong> Each supplier receives a daily updated risk score and tier classification. Scores above 70 trigger immediate review; scores between 45-70 activate precautionary inventory increases.</p>
+      <pre><code class="language-python">class SupplierRiskScorer:
+    def __init__(self, weights: dict):
+        self.weights = weights
+
+    def calculate_composite_score(self, signals: dict) -&gt; float:
+        """Weighted 0-100 score. Stops if a feed is missing."""
+        missing = set(self.weights) - set(signals)
+        if missing:
+            raise ValueError(f"No current data for: {sorted(missing)}")
+        return sum(signals[name] * weight for name, weight in self.weights.items())
+
+    def classify_risk_tier(self, score: float) -&gt; str:
+        if score &gt;= 70:
+            return "critical"
+        if score &gt;= 45:
+            return "elevated"
+        if score &gt;= 25:
+            return "moderate"
+        return "low"</code></pre>
+      <p><strong>Expected result:</strong> Each supplier receives a daily risk score and tier. The score is only as fresh as its slowest feed: in this file the financial score is refreshed weekly. The weights and tier limits are examples to replace with your own. A score of 70 or more triggers an immediate review. From 45 to 70, a buyer reviews the expected lead time, which Step 3 uses.</p>
       <p><strong>Checkpoint:</strong> Run the scorer against your top 10 suppliers using historical data from a known disruption period. Verify that suppliers who experienced delays during that period receive higher risk scores than those who performed normally.</p>
       <h2>Step 3: Implement Dynamic Safety Stock Calculations</h2>
       <p><strong>Action:</strong> Replace static safety stock formulas with risk-adjusted calculations that respond to supplier conditions.</p>
-      <p>Traditional safety stock uses fixed service level targets and historical demand variability. Your adaptive system will modify these inputs based on current risk signals. Create <code>safety_stock.py</code> with the following logic.</p>
-      <p>``` import numpy as np from scipy import stats</p>
-      <p>def calculate_adaptive_safety_stock(     avg_demand: float,     demand_std: float,     lead_time_days: float,     base_service_level: float,     risk_score: float,     risk_multiplier_max: float = 1.5 ) -> float:     """Calculate safety stock with risk-based adjustment."""     # Increase service level target as risk rises     risk_adjustment = 1 + (risk_score / 100) <em> (risk_multiplier_max - 1)     adjusted_service_level = min(0.99, base_service_level </em> risk_adjustment)</p>
-      <p>    # Calculate z-score for adjusted service level     z_score = stats.norm.ppf(adjusted_service_level)</p>
-      <p>    # Standard safety stock formula with adjustment     safety_stock = z_score <em> demand_std </em> np.sqrt(lead_time_days)</p>
-      <p>    return round(safety_stock, 0) ```</p>
-      <p><strong>Expected result:</strong> Safety stock levels automatically increase when supplier risk scores rise, providing buffer against potential disruptions without requiring manual intervention.</p>
-      <p><strong>Checkpoint:</strong> Compare calculated safety stock for a supplier at risk score 20 versus risk score 75. The higher-risk calculation should show a 25-40% increase in recommended safety stock.</p>
-      <p><strong>Common failure:</strong> Excessive safety stock recommendations occur when risk multipliers are set too high. Start with <code>risk_multiplier_max = 1.5</code> and adjust based on actual disruption frequency and carrying cost tolerance.</p>
+      <p>A supplier problem usually reaches you as a longer or less predictable delivery time. So that is where the risk score should act. Do not multiply the service level: a 95% target cannot be multiplied by 1.4.</p>
+      <p>Create <code>safety_stock.py</code>. It uses the same formula as our <a href="/reorder-points-safety-stock-guide">reorder point guide</a>, which counts variation in both demand and lead time.</p>
+      <pre><code class="language-python">from math import sqrt
+from statistics import NormalDist
+
+
+def safety_stock(daily_demand, daily_demand_std,
+                 lead_time_days, lead_time_std_days, service_level=0.95):
+    """Units to hold for ordinary variation in demand and lead time."""
+    z = NormalDist().inv_cdf(service_level)
+    from_demand = lead_time_days * daily_demand_std ** 2
+    from_lead_time = daily_demand ** 2 * lead_time_std_days ** 2
+    return z * sqrt(from_demand + from_lead_time)
+
+
+for name, days, variation in [("Normal", 20, 3), ("Elevated risk", 26, 6)]:
+    stock = safety_stock(100, 20, days, variation)
+    reorder_point = 100 * days + stock
+    print(name, "| safety stock", round(stock), "| reorder point", round(reorder_point))</code></pre>
+      <p>The example is hypothetical. You sell about 100 units a day, varying by 20. Deliveries normally take 20 days, varying by 3. A supplier moves to the elevated tier, and your buyer now expects 26 days, varying by 6.</p>
+      <table>
+        <thead><tr><th>Situation</th><th>Lead time</th><th>Safety stock</th><th>Reorder point</th></tr></thead>
+        <tbody>
+          <tr><td>Normal</td><td>20 days, varying by 3</td><td>515</td><td>2,515</td></tr>
+          <tr><td>Elevated risk</td><td>26 days, varying by 6</td><td>1,001</td><td>3,601</td></tr>
+        </tbody>
+      </table>
+      <p><strong>The service level is an assumption.</strong> Both rows use a 95% cycle service level. If the conditions below hold, that means no stockout in about 95 of 100 order cycles. It does not mean that 95% of customers are served. The risk score does not change it. Our reorder point guide rounds the 95% multiplier to 1.65, so by hand you would get 517 and 1,005.</p>
+      <p><strong>How the two kinds of variation count.</strong> The formula adds them before taking the square root. In the normal case, variation in demand contributes 20 × 20² = 8,000 and variation in delivery time contributes 100² × 3² = 90,000, so the supplier causes most of the uncertainty. When risk rises, the reorder point goes up by 1,086 units: 600 because you expect to wait six days longer, and 486 because the wait is less certain.</p>
+      <p>The new lead time is a person's estimate, not something the score calculates. Write down who made it and when it will be reviewed.</p>
+      <p><strong>Checkpoint:</strong> Run the file. It should print the four numbers in the table.</p>
+      <p><strong>Limits:</strong> This is a simplified planning method. It does not guarantee that stock will be there, and no inventory specialist has reviewed this example. The formula assumes that demand and lead time vary independently and roughly follow a normal distribution. It covers delays. It does not cover a supplier that stops completely. For that, decide how many days you need to survive and multiply by daily demand: 30 days at 100 a day is 3,000 units. Compare that cost with a second supplier.</p>
       <h2>Step 4: Connect Predictive Analytics to Demand Forecasting</h2>
       <p><strong>Action:</strong> Integrate machine learning forecasts that account for disruption scenarios into your inventory planning.</p>
-      <p>​<a href="https://www.netsuite.com/portal/resource/articles/inventory-management/supply-chain-trends.shtml" rel="noopener noreferrer" target="_blank">Early adopters of AI in supply chains report 34% cost reduction</a> in overall operations. Your implementation will use probabilistic forecasting to generate demand scenarios rather than single-point estimates.</p>
-      <p>Install the Prophet library if not already available: <code>pip install prophet</code>. Create <code>demand_forecast.py</code> with scenario generation capabilities.</p>
-      <p>``` from prophet import Prophet import pandas as pd</p>
-      <p>def generate_demand_scenarios(     historical_data: pd.DataFrame,     forecast_horizon: int = 90,     scenarios: int = 100 ) -> pd.DataFrame:     """Generate probabilistic demand forecasts."""     model = Prophet(         interval_width=0.95,         yearly_seasonality=True,         weekly_seasonality=True     )     model.fit(historical_data)</p>
-      <p>    future = model.make_future_dataframe(periods=forecast_horizon)     forecast = model.predict(future)</p>
-      <p>    # Generate scenario samples from prediction intervals     scenario_results = []     for i in range(scenarios):         scenario = forecast['yhat'] + np.random.normal(             0,              (forecast['yhat_upper'] - forecast['yhat_lower']) / 4,             len(forecast)         )         scenario_results.append(scenario)</p>
-      <p>    return pd.DataFrame(scenario_results).T ```</p>
-      <p><strong>Expected result:</strong> Instead of a single demand forecast, your system generates 100 possible demand trajectories. Inventory decisions consider the range of outcomes, not just the most likely scenario.</p>
-      <p><strong>Checkpoint:</strong> Visualize the scenario fan chart. The 95th percentile scenario should be 15-30% higher than the median for volatile SKUs, and 5-10% higher for stable items.</p>
+      <p>Use a forecast for the demand you expect during the lead time. Safety stock, from Step 3, then covers the uncertainty around it.</p>
+      <p>Install the Prophet library if it is not already available: <code>pip install prophet</code>. Create <code>demand_forecast.py</code>.</p>
+      <pre><code class="language-python">import pandas as pd
+from prophet import Prophet
+
+
+def forecast_daily_demand(history: pd.DataFrame, days: int) -&gt; pd.Series:
+    """history has two columns: ds (date) and y (units sold that day).
+    Returns the expected units for each of the next `days` days."""
+    model = Prophet()
+    model.fit(history)
+    future = model.make_future_dataframe(periods=days, include_history=False)
+    return model.predict(future)["yhat"].clip(lower=0)</code></pre>
+      <p>Two settings matter. <code>include_history=False</code> returns future days only. Prophet's default also returns every past day, and it is easy to add up the wrong rows. Seasonality is left on automatic, so Prophet learns a yearly pattern only when it has at least two years of history.</p>
+      <p><strong>Expected result:</strong> One expected quantity for each future day.</p>
+      <p><strong>Checkpoint:</strong> Hide the last few weeks of history, forecast them, and compare the result with what was sold. Also compare it with a simple method, such as the same weeks last year. Keep the simpler method if it does as well.</p>
       <h2>Step 5: Create the Adaptive Reorder Logic</h2>
       <p><strong>Action:</strong> Build the decision engine that combines risk scores, demand forecasts, and current inventory to generate purchase recommendations.</p>
-      <p>This module represents the core of your <strong>adaptive inventory policies</strong> implementation. It evaluates multiple inputs and produces specific, actionable order quantities.</p>
-      <p>``` class AdaptiveReorderEngine:     def __init__(self, config: dict):         self.min_order_qty = config.get('min_order_qty', 1)         self.max_order_multiplier = config.get('max_order_multiplier', 3.0)</p>
-      <p>    def calculate_reorder_recommendation(         self,         current_stock: float,         safety_stock: float,         demand_scenarios: pd.DataFrame,         lead_time_days: int,         risk_tier: str     ) -> dict:         """Generate adaptive reorder recommendation."""         # Use appropriate percentile based on risk tier         percentile_map = {             'low': 50,             'moderate': 65,             'elevated': 80,             'critical': 95         }         target_percentile = percentile_map.get(risk_tier, 65)</p>
-      <p>        # Calculate demand during lead time at target percentile         lead_time_demand = demand_scenarios.iloc[:lead_time_days].sum()         target_demand = np.percentile(lead_time_demand, target_percentile)</p>
-      <p>        # Calculate order quantity         reorder_point = target_demand + safety_stock         order_qty = max(0, reorder_point - current_stock)</p>
-      <p>        return {             'order_quantity': order_qty,             'reorder_point': reorder_point,             'risk_tier': risk_tier,             'confidence_level': target_percentile         } ```</p>
-      <p><strong>Expected result:</strong> The engine produces order recommendations that automatically shift toward higher confidence levels as risk increases, without requiring manual threshold adjustments.</p>
+      <p>This step compares what you have with what you need. Create <code>reorder.py</code>.</p>
+      <pre><code class="language-python">from math import ceil
+
+
+def recommend_order(on_hand, on_order, backorders,
+                    lead_time_demand, safety_stock, min_order_qty=1):
+    """Units to order now, or 0 if enough is on hand or on the way."""
+    reorder_point = lead_time_demand + safety_stock
+    position = on_hand + on_order - backorders
+    if position &gt;= reorder_point:
+        return 0
+    return max(min_order_qty, ceil(reorder_point - position))</code></pre>
+      <p>Stock already on order must be counted. Without it, a daily run orders the same shortage again every day until the first delivery arrives.</p>
+      <p><strong>Checkpoint:</strong> With 1,000 on hand, 1,000 on order, 2,000 expected demand during the lead time and 515 safety stock, the answer is 515. With 1,515 on order, it is 0.</p>
+      <p><strong>Expected result:</strong> A recommended quantity for a person to check. The function does not know about budgets, storage space, shelf life or price breaks. If you check stock weekly instead of daily, add a week to the time you cover.</p>
       <h2>Step 6: Integrate with Your ERP System</h2>
       <p><strong>Action:</strong> Connect your adaptive engine to production systems for automated execution or approval workflows.</p>
       <p>Most ERP systems (SAP, Oracle, Microsoft Dynamics) expose APIs for modifying inventory parameters. Create an integration layer that translates your recommendations into system-specific formats.</p>
-      <p>For SAP integration, use the BAPI\_MATERIAL\_SAVEDATA function module. For Oracle SCM Cloud, use the REST API endpoint <code>/fscmRestApi/resources/11.13.18.05/inventoryOrganizationItems</code>. Document your specific integration approach in <code>erp_integration.py</code>.</p>
-      <p><strong>Critical configuration:</strong> Implement approval thresholds. Orders below 120% of normal quantity can execute automatically. Orders between 120-200% require manager approval. Orders above 200% require director-level sign-off.</p>
-      <p><strong>Expected result:</strong> Recommendations flow from your analytics system to your ERP within 15 minutes of risk signal updates. Approved orders generate purchase requisitions automatically.</p>
+      <p>For SAP integration, one option is the <code>BAPI_MATERIAL_SAVEDATA</code> function module. For Oracle, find the item resource in the <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/fasrp/rest-endpoints.html" rel="noopener noreferrer" target="_blank">REST API documentation</a> for your release. Ask your ERP team which fields may be changed and test outside production first. Document your specific integration approach in <code>erp_integration.py</code>.</p>
+      <p><strong>Critical configuration:</strong> Implement approval thresholds. For example, a manager could approve orders above 120% of the normal quantity, and a director those above 200%. Until you have checked the results for some time, have a person approve every order.</p>
+      <p><strong>Expected result:</strong> Recommendations reach your ERP after each scheduled run. Approved orders generate purchase requisitions automatically.</p>
       <p><strong>Checkpoint:</strong> Run a test order for a non-critical SKU in your development environment. Verify the order appears in your ERP with correct quantities, supplier assignment, and approval routing.</p>
       <h2>Step 7: Build the Monitoring Dashboard</h2>
       <p><strong>Action:</strong> Create visibility into system performance and risk conditions for operational oversight.</p>
@@ -174,25 +243,37 @@
       <p><strong>Expected result:</strong> Operations teams can identify at-risk positions within 30 seconds of viewing the dashboard. Drill-down capabilities allow investigation of specific suppliers or SKUs.</p>
       <h2>Step 8: Implement Feedback Loops for Continuous Learning</h2>
       <p><strong>Action:</strong> Configure your system to learn from outcomes and improve recommendations over time.</p>
-      <p>Adaptive systems require feedback to remain effective. <a href="https://www.ketteq.com/blog/the-definitive-guide-to-adaptive-supply-chain-planning-2" rel="noopener noreferrer" target="_blank">Adaptive supply chain planning with AI enables minimal disruption response</a> by continuously adjusting based on observed outcomes.</p>
+      <p>Adaptive systems require feedback to remain useful. Compare what the system expected with what happened, and change it when the two differ.</p>
       <p>Create a weekly automated process that compares predictions to actuals. Store these comparisons in a feedback table.</p>
-      <p>``<code> CREATE TABLE prediction_feedback (     sku_id VARCHAR(50),     supplier_id VARCHAR(50),     prediction_date DATE,     predicted_risk_score DECIMAL(5,2),     actual_disruption BOOLEAN,     disruption_severity VARCHAR(20),     safety_stock_recommended DECIMAL(10,2),     actual_stockout BOOLEAN,     overstock_days INT,     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ); </code>``</p>
-      <p><strong>Expected result:</strong> After 8-12 weeks of operation, your system accumulates sufficient feedback to retrain risk scoring weights and improve accuracy by 15-25%.</p>
+      <pre><code class="language-sql">CREATE TABLE prediction_feedback (
+    sku_id VARCHAR(50),
+    supplier_id VARCHAR(50),
+    prediction_date DATE,
+    predicted_risk_score DECIMAL(5,2),
+    actual_disruption BOOLEAN,
+    disruption_severity VARCHAR(20),
+    safety_stock_recommended DECIMAL(10,2),
+    actual_stockout BOOLEAN,
+    overstock_days INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);</code></pre>
+      <p>This is written for databases such as PostgreSQL. SQL Server has no <code>BOOLEAN</code> type, so use <code>BIT</code> there and check the date types too.</p>
+      <p><strong>Expected result:</strong> A record of what was predicted and what happened. Real disruptions are rare, so it can take a long time to collect enough of them to justify changing the weights.</p>
       <h2>Configuration and Customization Parameters</h2>
       <p>Your implementation includes several adjustable parameters. Start with these defaults and modify based on your operational context.</p>
-      <ul><li><strong>Risk weight distribution:</strong> Weather 25%, geopolitical 30%, financial health 25%, logistics 20%. Adjust based on your industry exposure. Manufacturing with overseas suppliers should increase geopolitical weight.</li><li><strong>Service level targets:</strong> Base level of 95% is appropriate for most B2B operations. Consumer-facing companies may require 97-99%.</li><li><strong>Risk multiplier ceiling:</strong> Default 1.5x prevents excessive stockpiling. High-margin products can tolerate 2.0x; low-margin commodities should use 1.25x.</li><li><strong>Forecast horizon:</strong> 90 days balances accuracy with planning visibility. Extend to 180 days for long lead-time items.</li><li><strong>Scenario count:</strong> 100 scenarios provides statistical stability. Increase to 500 for critical SKUs where precision matters.</li></ul>
+      <ul><li><strong>Risk weight distribution:</strong> Weather 25%, geopolitical 30%, financial health 25%, logistics 20%. Adjust based on your industry exposure. Manufacturing with overseas suppliers should increase geopolitical weight.</li><li><strong>Service level targets:</strong> The examples use 95%. Choose your own level by comparing the cost of extra stock with the cost of running out, as in <a href="/reorder-points-safety-stock-guide">Step 4 of the reorder point guide</a>.</li><li><strong>Lead time estimates:</strong> Agree one lead time and one variation for each risk tier with your buyer. Review them after every late delivery.</li><li><strong>Forecast horizon:</strong> Cover at least the lead time plus the time until your next order. Longer forecasts are less certain.</li><li><strong>Forecast check:</strong> Compare forecasts with actual sales every month, and look for errors that always fall on the same side.</li></ul>
       <p><strong>Must-change settings:</strong> Replace all placeholder API credentials with your production keys. Update the ERP integration module with your specific system endpoints. Configure approval routing to match your organizational hierarchy.</p>
       <h2>Verification and Testing Procedures</h2>
       <p>Before production deployment, execute these validation steps to confirm system reliability.</p>
-      <p><strong>Test 1: Historical backtesting.</strong> Run your system against data from a known disruption period (tariff changes, weather events, supplier bankruptcies). Verify that risk scores elevated 5-10 days before disruption impact and that recommended inventory increases would have prevented stockouts.</p>
+      <p><strong>Test 1: Historical backtesting.</strong> Run your system against data from a known disruption period (tariff changes, weather events, supplier bankruptcies). Record when the score rose, how long before the problem that was, and whether an order placed then could have arrived in time.</p>
       <p><strong>Test 2: Stress testing.</strong> Simulate simultaneous risk elevation across 30% of suppliers. Confirm the system generates appropriate recommendations without exceeding budget constraints or warehouse capacity limits.</p>
       <p><strong>Test 3: Integration verification.</strong> Execute end-to-end flow from risk signal ingestion through ERP order creation. Verify data integrity at each handoff point.</p>
-      <p><strong>Success definition:</strong> System correctly identifies 80%+ of simulated disruptions with lead time sufficient for mitigation. False positive rate remains below 15%. All integration points transfer data without corruption or loss.</p>
+      <p><strong>Success definition:</strong> Set your own targets for missed disruptions and false alarms before you run the test, and record both. All integration points transfer data without corruption or loss.</p>
       <h2>Common Errors and Resolution Guide</h2>
       <p><strong>Error: "Risk scores stuck at zero for all suppliers"</strong></p>
       <p>Cause: API connections failing silently without raising exceptions. Fix: Add explicit connection testing and alerting to your data ingestion pipeline. Implement fallback to cached data when live feeds are unavailable.</p>
       <p><strong>Error: "Safety stock recommendations exceeding warehouse capacity"</strong></p>
-      <p>Cause: Risk multipliers set too aggressively or capacity constraints not configured. Fix: Add warehouse capacity as a hard constraint in your reorder engine. Implement prioritization logic that allocates limited space to highest-value or highest-risk SKUs first.</p>
+      <p>Cause: Lead time estimates set too high or capacity limits not configured. Fix: Add warehouse capacity as a hard constraint in your reorder engine. Implement prioritization logic that allocates limited space to highest-value or highest-risk SKUs first.</p>
       <p><strong>Error: "ERP integration returns 'Invalid material number'"</strong></p>
       <p>Cause: SKU mapping mismatch between analytics system and ERP master data. Fix: Create a reconciliation process that validates all SKU codes against ERP before generating recommendations. Flag unmapped items for manual review.</p>
       <p><strong>Error: "Forecast accuracy degrading over time"</strong></p>
@@ -202,7 +283,7 @@
       <h2>Next Steps and System Extensions</h2>
       <p>With your core adaptive inventory system operational, consider these enhancements to expand capabilities.</p>
       <p><strong>Multi-echelon optimization:</strong> Extend your model to coordinate inventory across distribution centers, not just at individual locations. This prevents suboptimal local decisions that create system-wide inefficiencies.</p>
-      <p><strong>Supplier collaboration portal:</strong> Share relevant risk signals with strategic suppliers to enable coordinated response. <a href="https://supplychaindisaster.com" rel="noopener noreferrer" target="_blank">Supply Chain Disaster</a> provides supplier visibility tools that can integrate with your risk scoring system for enhanced early warning capabilities.</p>
+      <p><strong>Supplier collaboration portal:</strong> Share relevant risk signals with strategic suppliers to enable coordinated response. Agree what you will share, how often, and who acts on it.</p>
       <p><strong>Financial impact modeling:</strong> Connect inventory recommendations to cost models that quantify the trade-off between carrying costs and stockout risks. Present recommendations with ROI projections to accelerate approval.</p>
       <p>Put these frameworks to the test in the simulation at supplychaindisaster.com.</p>
       
@@ -211,17 +292,17 @@
         <h3>What is Supply Chain Resilience (SCRES)?</h3>
       <p>Supply Chain Resilience refers to an organization's ability to anticipate, prepare for, respond to, and recover from supply chain disruptions. It encompasses proactive risk identification, adaptive capacity building, and rapid recovery mechanisms. Effective SCRES combines visibility into supplier networks, flexible inventory policies, and contingency planning to maintain operations during adverse events.</p>
       <h3>Why is building supply chain resilience important for businesses?</h3>
-      <p>Disruptions cost organizations revenue, customer relationships, and market position. <a href="https://www.netsuite.com/portal/resource/articles/inventory-management/supply-chain-trends.shtml" rel="noopener noreferrer" target="_blank">Companies implementing AI-driven supply chain strategies report 32% improvement in planning capabilities</a>, directly translating to faster disruption response. Without resilience capabilities, organizations react to problems after damage occurs rather than mitigating impact proactively.</p>
+      <p>Disruptions cost organizations revenue, customer relationships, and market position. Without resilience capabilities, organizations react to problems after damage occurs rather than mitigating impact proactively.</p>
       <h3>How can companies improve their supply chain resilience?</h3>
       <p>Start with visibility: you cannot manage risks you cannot see. Implement supplier monitoring systems that track financial health, geographic exposure, and operational performance. Build adaptive inventory policies that adjust automatically to changing conditions. Develop alternative sourcing relationships before you need them. Test your response capabilities through simulation exercises.</p>
       <h3>When should organizations implement resilience strategies in their supply chains?</h3>
       <p>Implement resilience strategies before disruptions occur, not in response to them. The optimal time is during periods of relative stability when you have resources and attention available for systematic improvement. Organizations that wait until crisis hits find themselves making rushed decisions with incomplete information and limited options.</p>
       <h3>Which strategies are most effective for enhancing supply chain resilience?</h3>
-      <p>The most effective strategies combine multiple approaches: predictive analytics for early warning, adaptive inventory policies for buffer management, supplier diversification for risk distribution, and real-time visibility for rapid response. <a href="https://www.netsuite.com/portal/resource/articles/inventory-management/supply-chain-trends.shtml" rel="noopener noreferrer" target="_blank">35% of companies now use AI to identify potential disruptions</a>, representing a shift from reactive to proactive risk management.</p>
+      <p>The most effective strategies combine multiple approaches: predictive analytics for early warning, adaptive inventory policies for buffer management, supplier diversification for risk distribution, and real-time visibility for rapid response.</p>
       <h3>What role does collaboration play in supply chain resilience?</h3>
       <p>Collaboration extends visibility and response capabilities beyond organizational boundaries. Sharing risk information with suppliers enables coordinated mitigation. Joint contingency planning with logistics partners ensures capacity availability during demand surges. Customer communication during disruptions preserves relationships even when service levels temporarily decline. Resilient supply chains function as networks, not isolated entities.</p>
       <h3>Sources</h3>
-      <ol><li><a href="https://www.netsuite.com/portal/resource/articles/inventory-management/supply-chain-trends.shtml" rel="noopener noreferrer" target="_blank">https://www.netsuite.com/portal/resource/articles/inventory-management/supply-chain-trends.shtml</a></li><li><a href="https://www.ketteq.com/blog/the-definitive-guide-to-adaptive-supply-chain-planning-2" rel="noopener noreferrer" target="_blank">https://www.ketteq.com/blog/the-definitive-guide-to-adaptive-supply-chain-planning-2</a></li><li><a href="https://supplychaindisaster.com" rel="noopener noreferrer" target="_blank">https://supplychaindisaster.com</a></li></ol>
+      <ol><li><a href="https://web.mit.edu/2.810/www/files/readings/King_SafetyStock.pdf" rel="noopener noreferrer" target="_blank">Peter L. King, Crack the Code: Understanding safety stock and mastering its equations</a></li><li><a href="https://facebook.github.io/prophet/docs/quick_start.html" rel="noopener noreferrer" target="_blank">Prophet documentation: Quick Start</a></li><li><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/fasrp/rest-endpoints.html" rel="noopener noreferrer" target="_blank">Oracle Supply Chain and Manufacturing REST API: all endpoints</a></li></ol>
       <p>​</p>
       </div>
 

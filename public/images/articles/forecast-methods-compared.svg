@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="400" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">Which forecast keeps up with the climb?</text>
+<text x="20" y="60" font-size="17" font-weight="400" fill="#475569" text-anchor="start">Units sold, January to June of year 3</text>
+<line x1="56" y1="330" x2="424" y2="330" stroke="#e2e8f0"/>
+<text x="46" y="336" font-size="16" font-weight="400" fill="#475569" text-anchor="end">60</text>
+<line x1="56" y1="261" x2="424" y2="261" stroke="#e2e8f0"/>
+<text x="46" y="267" font-size="16" font-weight="400" fill="#475569" text-anchor="end">90</text>
+<line x1="56" y1="192" x2="424" y2="192" stroke="#e2e8f0"/>
+<text x="46" y="198" font-size="16" font-weight="400" fill="#475569" text-anchor="end">120</text>
+<line x1="56" y1="123" x2="424" y2="123" stroke="#e2e8f0"/>
+<text x="46" y="129" font-size="16" font-weight="400" fill="#475569" text-anchor="end">150</text>
+<text x="60" y="358" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">Jan</text>
+<text x="132" y="358" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">Feb</text>
+<text x="204" y="358" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">Mar</text>
+<text x="276" y="358" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">Apr</text>
+<text x="348" y="358" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">May</text>
+<text x="420" y="358" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">Jun</text>
+<polyline points="60,242.6 132,244.9 204,251.8 276,235.7 348,221.9 420,171.3" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<circle cx="60" cy="242.6" r="4.5" fill="#c2410c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="132" cy="244.9" r="4.5" fill="#c2410c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="204" cy="251.8" r="4.5" fill="#c2410c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="276" cy="235.7" r="4.5" fill="#c2410c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="348" cy="221.9" r="4.5" fill="#c2410c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="420" cy="171.3" r="4.5" fill="#c2410c" stroke="#ffffff" stroke-width="2"/>
+<polyline points="60,244.9 132,251.8 204,221.9 276,173.6 348,136.8 420,109.2" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="60" cy="244.9" r="4.5" fill="#0d9488" stroke="#ffffff" stroke-width="2"/>
+<circle cx="132" cy="251.8" r="4.5" fill="#0d9488" stroke="#ffffff" stroke-width="2"/>
+<circle cx="204" cy="221.9" r="4.5" fill="#0d9488" stroke="#ffffff" stroke-width="2"/>
+<circle cx="276" cy="173.6" r="4.5" fill="#0d9488" stroke="#ffffff" stroke-width="2"/>
+<circle cx="348" cy="136.8" r="4.5" fill="#0d9488" stroke="#ffffff" stroke-width="2"/>
+<circle cx="420" cy="109.2" r="4.5" fill="#0d9488" stroke="#ffffff" stroke-width="2"/>
+<polyline points="60,235.7 132,265.6 204,208.1 276,189.7 348,118.4 420,125.3" fill="none" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="60" cy="235.7" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+<circle cx="132" cy="265.6" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+<circle cx="204" cy="208.1" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+<circle cx="276" cy="189.7" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+<circle cx="348" cy="118.4" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+<circle cx="420" cy="125.3" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+<text x="434" y="103" font-size="16" font-weight="600" fill="#1e293b" text-anchor="start">Last year</text>
+<text x="434" y="122" font-size="16" font-weight="600" fill="#1e293b" text-anchor="start">+ growth: 156</text>
+<text x="434" y="147" font-size="16" font-weight="700" fill="#1e293b" text-anchor="start">Actual: 149</text>
+<text x="434" y="173" font-size="16" font-weight="600" fill="#1e293b" text-anchor="start">3-month</text>
+<text x="434" y="192" font-size="16" font-weight="600" fill="#1e293b" text-anchor="start">average: 129</text>
+<text x="20" y="388" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Scale starts at 60. One invented product, six months.</text>
+</svg>

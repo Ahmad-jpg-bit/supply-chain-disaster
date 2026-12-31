@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Z03B7JFE1"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2Z03B7JFE1');
+  </script>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Seasonal Inventory Planning: How Much to Buy | Supply Chain Disaster</title>
+  <meta name="description" content="Choose a seasonal order when you can buy only once. Compare missed sales, leftovers and cash in one table, then work back to the date you must order." />
+  <link rel="canonical" href="https://www.supplychaindisaster.com/seasonal-inventory-planning" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Ahmad Faruqi" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.supplychaindisaster.com/seasonal-inventory-planning" />
+  <meta property="og:title" content="Seasonal Inventory Planning: How Much to Buy When You Order Once" />
+  <meta property="og:description" content="Choose a seasonal order when you can buy only once. Compare missed sales, leftovers and cash in one table, then work back to the date you must order." />
+  <meta property="og:image" content="https://www.supplychaindisaster.com/og-image.png" />
+  <meta property="og:site_name" content="Supply Chain Disaster" />
+  <meta property="article:published_time" content="2026-12-31" />
+  <meta property="article:author" content="Ahmad Faruqi" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Seasonal Inventory Planning: How Much to Buy When You Order Once" />
+  <meta name="twitter:description" content="Choose a seasonal order when you can buy only once. Compare missed sales, leftovers and cash in one table, then work back to the date you must order." />
+  <meta name="twitter:image" content="https://www.supplychaindisaster.com/og-image.png" />
+
+  <!-- JSON-LD: BlogPosting -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Seasonal Inventory Planning: How Much to Buy When You Order Once",
+  "description": "Choose a seasonal order when you can buy only once. Compare missed sales, leftovers and cash in one table, then work back to the date you must order.",
+  "datePublished": "2026-12-31",
+  "author": {
+    "@type": "Person",
+    "name": "Ahmad Faruqi",
+    "url": "https://www.linkedin.com/in/ahmad-f-549063193"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Supply Chain Disaster",
+    "url": "https://www.supplychaindisaster.com/"
+  },
+  "url": "https://www.supplychaindisaster.com/seasonal-inventory-planning",
+  "mainEntityOfPage": "https://www.supplychaindisaster.com/seasonal-inventory-planning",
+  "keywords": [
+    "seasonal inventory planning",
+    "seasonal stock planning",
+    "how much stock to order for Christmas",
+    "newsvendor model example",
+    "residual inventory"
+  ]
+}
+  </script>
+
+  <link rel="alternate" type="application/rss+xml" title="Supply Chain Disaster RSS Feed" href="/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-no-ai-cta>
+<div class="page-wrapper">
+  <div class="page-content">
+    <header class="article-header">
+      <a href="/blog" class="article-back-link">&#8592; Back to Blog</a>
+      <span class="article-tag">Inventory Management</span>
+      <h1>Seasonal Inventory Planning: How Much to Buy When You Order Once</h1>
+      <p class="article-subtitle">One order, placed months ahead, for a season that lasts a few weeks. Here is how to choose the number.</p>
+      <div class="article-meta">
+        <span>Published December 31, 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span>Ahmad Faruqi</span>
+        <span class="article-meta-sep">·</span>
+        <span>9 min read</span>
+      </div>
+    </header>
+
+    <article class="article-content">
+
+      <p>It is hot, the door is propped open, and you have to decide how many garden heaters to buy. The factory needs the order this week. Nobody will want one until November. If you order too few, you will spend December saying sorry. If you order too many, you will trip over them until next autumn.</p>
+
+      <p>A reorder point can't help here. It answers "when should I order again?", and there is no again. You get one order, months ahead, for a season that lasts a few weeks.</p>
+
+      <p>This guide works through that single decision: how many to buy, how much cash it ties up, when to order, and what to do when the season does not go to plan. One hypothetical shop, one product, and arithmetic you can copy.</p>
+
+      <h2>First, is it really seasonal?</h2>
+
+      <p>Take monthly sales for at least two years. Divide each month by the average month of the same year. A result of 2.0 means twice the normal month.</p>
+
+      <ul>
+        <li><strong>The same months are high in both years:</strong> treat it as seasonal.</li>
+        <li><strong>High in one year only:</strong> look for a cause. It may have been a promotion, one big customer or a warm week.</li>
+        <li><strong>A mild rise and fall, with sales all year:</strong> you can reorder during the season. Use the <a href="/demand-forecasting-small-business">forecasting guide</a> instead.</li>
+      </ul>
+
+      <p>Twelve weeks of sales cannot answer the question, however carefully you study them. They cover less than a quarter of the year. One full year shows that sales rose last winter, not that they rise every winter. Two years are a start. Our <a href="/supply-chain-data-literacy">data literacy tutorial</a> has more on this.</p>
+
+      <h2>What last season really tells you</h2>
+
+      <p>Last year's sales are not last year's demand. Two things bend them:</p>
+
+      <ul>
+        <li><strong>You sold out.</strong> If the last heater went on 10 December, sales stopped but customers did not. Demand was higher than your figure. Estimate the missing weeks and mark them as an estimate.</li>
+        <li><strong>You cut the price.</strong> Units sold at 40% off in January are not demand at full price. Count them separately.</li>
+      </ul>
+
+      <p>So write down three numbers for last season: units sold at full price, units sold after the markdown, and the date you ran out. If you have only one number, start keeping the other two this year.</p>
+
+      <h2>Write several outcomes, not one forecast</h2>
+
+      <p>"We will sell 475" sounds precise and hides the problem. Nobody knows. Write three to five possible seasons and give each a chance. Base them on past years, early orders and what has changed since. They are a judgment. Ask a colleague to argue with them.</p>
+
+      <p>For the heater, the shop settles on this:</p>
+
+      <table>
+        <thead><tr><th>Customers want</th><th>300</th><th>400</th><th>500</th><th>600</th><th>700</th></tr></thead>
+        <tbody>
+          <tr><td>Chance</td><td>15%</td><td>30%</td><td>30%</td><td>15%</td><td>10%</td></tr>
+        </tbody>
+      </table>
+
+      <p>The weighted average is 475. Keep it in mind, because it will turn out not to be the best order.</p>
+
+      <h2>What does each mistake cost?</h2>
+
+      <p>The heater costs 18 USD, sells for 34 and can be cleared for 10 in January.</p>
+
+      <ul>
+        <li><strong>One too few</strong> loses the profit on a sale: 34 − 18 = <strong>16 USD</strong>.</li>
+        <li><strong>One too many</strong> loses the clearance gap: 18 − 10 = <strong>8 USD</strong>.</li>
+      </ul>
+
+      <p>Running short hurts twice as much as having one left. So it pays to lean towards buying more. How far? Divide the first cost by the sum of both:</p>
+
+      <p>16 ÷ (16 + 8) = <strong>0.67</strong></p>
+
+      <p>Buy enough to cover demand about two times in three. In the table above, 400 covers 45% of seasons and 500 covers 75%. The first quantity that reaches 67% is <strong>500</strong>.</p>
+
+      <p>This is a standard method for one-time orders, known as the newsvendor model. <a href="https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/6952be57b43aa185119c6f114908bcc5_MIT15_772JF14_Newsboy.pdf" target="_blank" rel="noopener" data-resource-key="mit-newsvendor" data-link-kind="source" data-placement="body">MIT's course notes</a> derive the same ratio. Before you use it, make the two costs honest:</p>
+
+      <ul>
+        <li>Add storage, clearance work and disposal to the cost of a leftover.</li>
+        <li>If you will keep leftovers until next year, the cost is a year of storage and tied-up cash, plus the risk that nobody wants them.</li>
+        <li>If a customer who finds an empty shelf also takes the rest of the basket elsewhere, a missed sale costs more than 16.</li>
+      </ul>
+
+      <h2>Then look at the cash</h2>
+
+      <p>The ratio finds the best average. It doesn't know what is in your bank account. This table does more work.</p>
+
+      <table>
+        <thead><tr><th>Order</th><th>Cash needed</th><th>Average profit</th><th>Profit in the weakest season</th><th>Chance some customers miss out</th><th>Average left over</th></tr></thead>
+        <tbody>
+          <tr><td>300</td><td>5,400</td><td>4,800</td><td>4,800</td><td>85%</td><td>0</td></tr>
+          <tr><td>400</td><td>7,200</td><td>6,040</td><td>4,000</td><td>55%</td><td>15</td></tr>
+          <tr><td><strong>500</strong></td><td><strong>9,000</strong></td><td><strong>6,560</strong></td><td><strong>3,200</strong></td><td><strong>25%</strong></td><td><strong>60</strong></td></tr>
+          <tr><td>600</td><td>10,800</td><td>6,360</td><td>2,400</td><td>10%</td><td>135</td></tr>
+          <tr><td>700</td><td>12,600</td><td>5,800</td><td>1,600</td><td>0%</td><td>225</td></tr>
+        </tbody>
+      </table>
+
+      <p>Money is in USD. Profit means sales plus clearance, minus the cost of the heaters. Rent, wages and storage are not included.</p>
+
+      <figure style="margin:1.5rem 0 2rem">
+        <img src="/images/articles/seasonal-order-profit.svg" width="560" height="400" alt="Bar chart of average profit for five order sizes. 300 heaters earn 4,800 USD, 400 earn 6,040, 500 earn 6,560, 600 earn 6,360 and 700 earn 5,800. The step from 400 to 500 adds 520 USD of profit and needs 1,800 USD more cash." style="max-width:100%;height:auto;display:block;margin:0 auto" />
+        <figcaption style="font-size:0.9rem;color:#475569;margin-top:0.6rem">The top of the curve is quite flat. Being 100 units off costs less than you may fear.</figcaption>
+      </figure>
+
+      <p>Read it from the top. Each step up needs another 1,800 USD.</p>
+
+      <ul>
+        <li>From 300 to 400, average profit rises by 1,240.</li>
+        <li>From 400 to 500, it rises by 520.</li>
+        <li>From 500 to 600, it <em>falls</em> by 200, and the chance of disappointing someone is still 10%.</li>
+      </ul>
+
+      <p>So 500 is best on average, but 400 is not a silly answer. It needs 1,800 USD less in August and gives up 520 of average profit. In a weak season it earns 800 more. If that 1,800 is also your October wages, choose 400.</p>
+
+      <p>Think about the worst case too. Order 500, sell 300, and 200 heaters that cost 3,600 USD are standing in the store room in January. Clearing them brings back 2,000. Can you wait that long for it?</p>
+
+      <p>Then fit the answer to real life. Suppliers have minimum orders and carton sizes. If the minimum is 600, the question becomes "600 or none?", and the table already has the answer: 6,360 on average, 2,400 in a weak season.</p>
+
+      <h2>Can you avoid deciding everything now?</h2>
+
+      <p>One option is to split the order. Buy part of it early, watch the first weeks, then decide on the rest. The second part usually costs more, because it comes from a nearer supplier or by a faster route.</p>
+
+      <p>Suppose a local wholesaler can supply up to 200 heaters in a week for 23 USD. You order 400 now. If early sales are strong, you buy more and still make 34 − 23 = 11 USD on each.</p>
+
+      <p>If you could read the season perfectly after a few weeks, average profit would be 6,920 USD. That beats the best single order by 360, with 1,800 USD less paid up front. You will not read it perfectly, so treat 6,920 as a ceiling. But it shows what a second chance is worth, and how much extra you could pay for one. Use the <a href="/supplier-total-cost-comparison">supplier cost comparison</a> to include freight and duties.</p>
+
+      <p>Before you rely on it, ask the local wholesaler what happens in December. If everyone is calling, "a week" may not mean a week. Ask whether they will hold stock for you, until when, and for what fee.</p>
+
+      <h2>Work backwards to the order date</h2>
+
+      <p>Selling starts on 1 November 2027. Count back:</p>
+
+      <table>
+        <thead><tr><th>Step</th><th>Days</th><th>Must start by</th></tr></thead>
+        <tbody>
+          <tr><td>Receive, check and put on the shelf</td><td>7</td><td>25 October</td></tr>
+          <tr><td>Travel, including customs</td><td>35</td><td>20 September</td></tr>
+          <tr><td>Production</td><td>30</td><td>21 August</td></tr>
+          <tr><td>Buffer for things going wrong</td><td>14</td><td>7 August</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>86</strong></td><td><strong>Order by 7 August 2027</strong></td></tr>
+        </tbody>
+      </table>
+
+      <p>That is a Saturday, so the real deadline is Friday the 6th. Small things like this are why you count.</p>
+
+      <p>Then ask the supplier four questions, in writing:</p>
+
+      <ol>
+        <li>What is your last order date for delivery by 25 October?</li>
+        <li>Do you close during these weeks? What is the last production day, and when do you restart?</li>
+        <li>Is your usual lead time still true in your busy season?</li>
+        <li>What happens if part of the order is late: do you ship the rest?</li>
+      </ol>
+
+      <p>A closure in the middle of your 86 days moves everything. Do not copy holiday dates from last year. Some of them move.</p>
+
+      <p>If this supplier is often late, a longer buffer is cheaper than a missed season. Our <a href="/adaptive-inventory-policies">guide to supplier risk and lead times</a> shows how to turn "they have been slow lately" into days.</p>
+
+      <h2>During the season</h2>
+
+      <p>Write a simple plan before it starts, then compare it every Monday. Say you ordered 500 and expect 20% of the season's sales in the first three weeks. That is 100 heaters.</p>
+
+      <table>
+        <thead><tr><th>Sold after three weeks</th><th>Season is heading for</th><th>What to consider</th></tr></thead>
+        <tbody>
+          <tr><td>130</td><td>130 ÷ 0.20 = 650</td><td>Buy the second batch now. Stop advertising and discounting. Keep back units already promised</td></tr>
+          <tr><td>100</td><td>500</td><td>Nothing. Check again next week</td></tr>
+          <tr><td>70</td><td>70 ÷ 0.20 = 350</td><td>Cancel anything not yet shipped. Plan a small markdown early, not a huge one late</td></tr>
+        </tbody>
+      </table>
+
+      <p>Three weeks is a small sample, and one cold weekend can distort it. Look at the direction over two checks before you do anything you can't undo.</p>
+
+      <p>Set two dates in advance, while you are calm:</p>
+
+      <ul>
+        <li><strong>Last reorder date.</strong> The end of the season, minus the delivery time, minus the weeks you need to sell the goods. After this date, being out of stock is fine.</li>
+        <li><strong>First markdown date.</strong> A modest cut while people still want the product may clear more than a deep cut when they no longer do.</li>
+      </ul>
+
+      <h2>After the season: stop January from repeating December</h2>
+
+      <p>Suppose you sold all 500 between November and January. In February your system averages the last three months, sees about 167 a month, and suggests a large order for a product nobody wants until autumn.</p>
+
+      <p>Before that happens:</p>
+
+      <ul>
+        <li>Take seasonal items off automatic ordering, and give them a date to return. The <a href="/automated-purchase-orders-inventory-replenishment">automation guide</a> covers who should approve what.</li>
+        <li>For items that sell all year with a Christmas peak, leave the peak weeks out of the average.</li>
+        <li>Count what is left and decide now: clear it, return it or store it. "We will see" is also storage.</li>
+      </ul>
+
+      <p>Then spend half an hour writing down what you will not remember in August. When did you run out? What did customers ask for that you did not have? How late was the delivery? Which week did sales turn? This page is worth more than next year's trend report.</p>
+
+      <h2>If you make the product or sell a service</h2>
+
+      <p><strong>Manufacturers</strong> can build stock over the quiet months. That spreads the work, but each month of waiting costs space and cash. Build the certain part of demand first, such as confirmed orders and the 300 you would sell in a weak season. Leave the uncertain part until last. Buy shared parts early and finish the product late if you can.</p>
+
+      <p><strong>Service businesses</strong> have a season for parts. A heating engineer needs igniters in the first cold week. Repeat parts can follow this guide. Rare ones belong in the <a href="/spare-parts-inventory-management">spare parts guide</a>.</p>
+
+      <h2>What this method leaves out</h2>
+
+      <ul>
+        <li>The chances are your judgment. If they are wrong, so is the answer. Try the table again with more weight on 300 and see whether you would still choose 500.</li>
+        <li>It treats products one at a time. If cash is limited, compare what the last 1,800 USD earns in each product.</li>
+        <li>It covers one season. Goods that keep their value until next year are a different, easier decision.</li>
+        <li>It assumes the whole order arrives on time. A late order can turn good stock into leftovers.</li>
+      </ul>
+
+      <h2>One page to copy</h2>
+
+      <ol>
+        <li>Product, season start, season end.</li>
+        <li>Last season: sold at full price, sold after markdown, date sold out.</li>
+        <li>Three to five demand outcomes with a chance for each.</li>
+        <li>Cost of one too few. Cost of one too many. The ratio.</li>
+        <li>Table: cash, average profit, weakest season, left over.</li>
+        <li>Quantity chosen, and why, in one sentence.</li>
+        <li>Order-by date, with the supplier's closures checked.</li>
+        <li>Second-chance supplier, price and last date.</li>
+        <li>Weekly plan, last reorder date, first markdown date.</li>
+        <li>Review date after the season.</li>
+      </ol>
+
+      <div class="mission-briefing">
+        <p class="mission-briefing-label">Mission Briefing — Command Center</p>
+        <h2>Order Before You Know</h2>
+        <p>In Supply Chain Disaster you commit cash to stock, then demand shows its hand. Too much or too little both leave a mark. FMCG Chapter 1 is free, with no account needed.</p>
+        <a href="/play" class="mission-btn">Play the first crisis &rarr;</a>
+      </div>
+
+      <h2>One last thought</h2>
+
+      <p>A good seasonal order can still end with ten heaters in the store room, or with a customer who leaves without one. The question to ask in February is whether you would make the same choice again with what you knew in August.</p>
+
+      <h2>Sources and method</h2>
+
+      <p>The shop, the heater, the prices and the chances are invented. We calculated the tables with a script. No inventory specialist has reviewed this page. This is general information, not financial advice for your business.</p>
+
+      <ul>
+        <li><a href="https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/6952be57b43aa185119c6f114908bcc5_MIT15_772JF14_Newsboy.pdf" target="_blank" rel="noopener" data-resource-key="mit-newsvendor" data-link-kind="source" data-placement="source-list">The Newsvendor Problem</a>, MIT OpenCourseWare, D-Lab: Supply Chains, read on 31 December 2026.</li>
+        <li><a href="https://www2.isye.gatech.edu/people/faculty/Steven_Hackman/Hava/NewsvendorExample.html" target="_blank" rel="noopener" data-resource-key="gatech-newsvendor" data-link-kind="source" data-placement="source-list">Newsvendor example</a> for a retailer of seasonal goods, Georgia Institute of Technology, read on 31 December 2026.</li>
+      </ul>
+
+    </article>
+
+    <footer class="page-footer">
+      <p>&copy; 2026 Supply Chain Disaster. Built to teach supply chain strategy through play. &nbsp;&middot;&nbsp; <a href="/rss.xml" title="RSS Feed">RSS Feed</a></p>
+    </footer>
+
+  </div>
+</div>
+<script type="module" src="/src/blog.js"></script>
+</body>
+</html>

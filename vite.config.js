@@ -144,6 +144,9 @@ export default defineConfig({
                 'inventory-management-software-wholesalers-distributors': resolve(__dirname, 'inventory-management-software-wholesalers-distributors.html'),
                 'inventory-management-software-ecommerce': resolve(__dirname, 'inventory-management-software-ecommerce.html'),
                 'warehouse-management-software-small-business': resolve(__dirname, 'warehouse-management-software-small-business.html'),
+                'demand-forecasting-small-business': resolve(__dirname, 'demand-forecasting-small-business.html'),
+                'seasonal-inventory-planning': resolve(__dirname, 'seasonal-inventory-planning.html'),
+                'spare-parts-inventory-management': resolve(__dirname, 'spare-parts-inventory-management.html'),
                 // staged releases: pages that are not live yet are not built (releases/calendar.json)
                 ...gatedArticleInputs(__dirname, resolve, buildProcessState()),
                 'business-simulation-games-for-students': resolve(__dirname, 'business-simulation-games-for-students.html'),

@@ -351,6 +351,8 @@ MAPE: =AVERAGE(D2:D13)</code></pre>
         <p>Percentage errors are undefined when actual demand is zero and explode when it is near zero, so MAPE is a poor fit for intermittent or low-volume items. A common alternative is a weighted error, total absolute error divided by total actual demand: <code>=SUMPRODUCT(ABS(B2:B13-C2:C13))/SUM(B2:B13)</code>. Worked check: actuals 100, 120, 80 and forecasts 90, 130, 100 give errors of 10%, 8.33% and 25%, a MAPE of 14.4%, and a weighted error of 40 / 300 = 13.3%. There is no universal "good" MAPE; compare against a benchmark on the same data. See section 5.8 of <em>Forecasting: Principles and Practice</em> for scaled errors such as MASE.</p>
       </div>
 
+      <p>To see four methods tested side by side on one product, and the winner turned into an order, read our <a href="/demand-forecasting-small-business">forecasting guide</a>.</p>
+
       <hr>
 
       <h2 id="safety-stock">2. Safety Stock &amp; Reorder Point Calculation</h2>

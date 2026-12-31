@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="560" height="400" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#1e293b" text-anchor="start">Average profit for each order size</text>
+<text x="20" y="60" font-size="17" font-weight="400" fill="#475569" text-anchor="start">USD, one garden heater season</text>
+<path d="M40 320V161q0 -4 4 -4h72q4 0 4 4V320z" fill="#94a3b8"/>
+<text x="80" y="148" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">4,800</text>
+<text x="80" y="344" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">300</text>
+<path d="M140 320V119q0 -4 4 -4h72q4 0 4 4V320z" fill="#94a3b8"/>
+<text x="180" y="106" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">6,040</text>
+<text x="180" y="344" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">400</text>
+<path d="M240 320V101q0 -4 4 -4h72q4 0 4 4V320z" fill="#0d9488"/>
+<text x="280" y="88" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">6,560</text>
+<text x="280" y="344" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">500</text>
+<path d="M340 320V108q0 -4 4 -4h72q4 0 4 4V320z" fill="#94a3b8"/>
+<text x="380" y="95" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">6,360</text>
+<text x="380" y="344" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">600</text>
+<path d="M440 320V127q0 -4 4 -4h72q4 0 4 4V320z" fill="#94a3b8"/>
+<text x="480" y="114" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">5,800</text>
+<text x="480" y="344" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">700</text>
+<line x1="30" y1="320" x2="530" y2="320" stroke="#94a3b8"/>
+<text x="280" y="366" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">heaters ordered</text>
+<text x="20" y="392" font-size="17" font-weight="600" fill="#1e293b" text-anchor="start">400 to 500: 1,800 more cash, 520 more average profit</text>
+</svg>
