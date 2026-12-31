@@ -46,3 +46,9 @@ The old formula was `(Buffer_Days × Daily_Consumption) / (Lead_Time × Variance
 - **`Optimal_Buffer_Days` on the just-in-time page.** Not changed. It multiplies a probability by a cost ratio, so the result is not really a number of days, and it is not shown to be the cheapest buffer.
 - The Columbus Global page (431%, 22%, 54%) refuses automated requests and was not checked.
 - Five pages still list this site's homepage as a source: `/bayesian-inference-vs-traditional`, `/cybersecurity-vs-financial-risk`, `/digital-automation-supply-chain`, `/scres-strategies-redundancy`, `/supply-chain-decision-making-framework`.
+
+## Release record
+
+- Released 1 January 2027, 00:04 Pakistan time, with the site owner's approval. Commit `3f30ae9`, deployment `dpl_G1Wn8coxeBom5qeiQCCaev4f3F3G`, branch `content/older-page-fixes-2027-01` (not merged to `master`). This branch is now the source of the live www site.
+- Rollback: `dpl_A9d7mgRuuG9QLkLoZUScuKCCVn2Z`.
+- Before release: 380 of 380 tests and a production build. Live: 112 of 113 built pages match (one old URL redirects, as before), sitemap matches, eight pages checked at two widths, game page, checkout, cloud-save and statistics services respond.
