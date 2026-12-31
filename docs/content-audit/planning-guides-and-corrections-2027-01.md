@@ -41,3 +41,10 @@ Added to the approved text of `/adaptive-inventory-policies`, as the owner asked
 - Two pages list this site's homepage among their sources: `/digital-supply-chain-risk-management`, `/scres-strategies-redundancy`.
 - Unsourced 57%, 90% and Fowler statements on `/supply-chain-data-literacy-signs`, `/information-technology-supply-chain` and `/supply-chain-talent-gap`.
 - The site-wide vendor disclosure question is unchanged.
+
+## Release record
+
+- Released 31 December 2026, 23:29 Pakistan time, with the site owner's approval. Commit `24ced46`, deployment `dpl_A9d7mgRuuG9QLkLoZUScuKCCVn2Z`, branch `content/forecasting-seasonal-spares-2027-01` (not merged to `master`). This branch is now the source of the live www site.
+- Rollback: `dpl_B8vN9vDGuNZRYC63QWuEZYTqNUAx`.
+- Before release: 377 of 377 tests, production build, 3,574 internal links on 113 pages with none broken.
+- Checked live: 112 of 113 built pages match the live copy (one old URL redirects, as before); sitemap 103 URLs; all links on the seven articles work; twelve changed pages checked at 375 and 1280 pixels; game page, checkout, cloud-save and statistics services respond.
