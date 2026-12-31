@@ -124,3 +124,22 @@ test('new guides: disclosure, sources, metadata, links and sitemap', () => {
     const inbound = { 'reorder-points-safety-stock-guide': NEW, 'excel-supply-chain-management': [FC], 'best-mrp-software-small-manufacturers': [FC], 'automated-purchase-orders-inventory-replenishment': [SE], 'inventory-management-software-ecommerce': [SE], 'inventory-management-software-small-business': [SP], 'inventory-accuracy-stock-discrepancies': [SP] };
     for (const [s, to] of Object.entries(inbound)) for (const o of to) assert.equal(read(s).split(`href="/${o}"`).length, 2, `${s} -> ${o}`);
 });
+
+test('no article shows raw Markdown code marks or escapes to readers', () => {
+    for (const f of readdirSync('.').filter(x => x.endsWith('.html') && /class="article-header"/.test(readFileSync(x, 'utf8')))) {
+        const visible = readFileSync(f, 'utf8').replace(/<(script|style|pre)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '');
+        assert.doesNotMatch(visible, /`|\\[_$]/, f);
+    }
+});
+
+test('older pages: figures without a source stay removed', () => {
+    const gone = { 'information-technology-supply-chain': /76% of manufacturers|57% of supply|96% of tech/, 'supply-chain-data-literacy-signs': /Only 53%|57% of supply|80% of (organizations|retailers)/, 'supply-chain-talent-gap': /Karyl Fowler|62% of leaders|38% (of|are)|ADEC/, 'jit-vulnerability-framework': /average of 12 days|48-72 hours|15-30%/, 'digital-supply-chain-risk-management': /55\.6%/, 'predictive-risk-complex-adaptive-systems': /80% of implementation|48% increase|89% faster|platforms like/ };
+    for (const [s, re] of Object.entries(gone)) assert.doesNotMatch(text(s), re, s);
+});
+
+test('JIT vulnerability score: units cancel, example adds up, and a lower score always means more risk', () => {
+    const t = text('jit-vulnerability-framework');
+    assert.match(t, /Vulnerability_Score = Buffer_Days \/ \(Lead_Time × Variance_Coefficient\)/);
+    assert.equal(3 / (20 * 0.2), 0.75); assert.match(t, /score is 3 \/ 4 = 0\.75/);
+    assert.doesNotMatch(t, /Buffer_Days × Daily_Consumption|score above 0\.8|Raise yellow threshold/);
+});
