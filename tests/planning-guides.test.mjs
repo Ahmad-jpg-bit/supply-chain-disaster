@@ -143,3 +143,18 @@ test('JIT vulnerability score: units cancel, example adds up, and a lower score 
     assert.equal(3 / (20 * 0.2), 0.75); assert.match(t, /score is 3 \/ 4 = 0\.75/);
     assert.doesNotMatch(t, /Buffer_Days × Daily_Consumption|score above 0\.8|Raise yellow threshold/);
 });
+
+test('JIT buffer example: each row adds up and three days is the cheapest buffer', () => {
+    const late = [1, 1, 2, 2, 3, 4], years = 2, loss = 2000, hold = 4000 * 0.3;
+    for (let d = 1; d <= 4; d++) {
+        const reach = late.filter(x => x >= d).length / years;
+        assert.deepEqual(row('jit-vulnerability-framework', String(d)), [String(d), reach.toFixed(1), n(reach * loss), n(hold), reach * loss > hold ? 'Yes' : 'No']);
+    }
+    const total = (b) => b * hold + sum(late.map(x => Math.max(0, x - b))) / years * loss;
+    assert.equal([0, 1, 2, 3, 4, 5, 6].sort((a, b) => total(a) - total(b))[0], 3);
+    assert.doesNotMatch(text('jit-vulnerability-framework'), /Optimal_Buffer_Days|cost-optimized/);
+});
+
+test('no article lists our own homepage as a source', () => {
+    for (const f of readdirSync('.').filter(x => x.endsWith('.html'))) assert.doesNotMatch(readFileSync(f, 'utf8'), /<li><a href="https?:\/\/(www\.)?supplychaindisaster\.com\/?"/, f);
+});
